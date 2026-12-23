@@ -8,7 +8,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "audit": "tsx scripts/audit.ts"
+    "audit": "tsx scripts/audit.ts",
+    "prove": "tsx scripts/second-opinion.ts",
+    "eval:read": "tsx scripts/eval-read.ts",
+    "eval:plain": "tsx scripts/eval-plain.ts"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^5.3.1",

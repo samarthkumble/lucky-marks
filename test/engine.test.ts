@@ -4,6 +4,8 @@ import { Rat } from '../src/engine/rational.js';
 import { check, cover, original, repair, screen, sheet, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
 import { accept } from '../src/engine/ai.js';
+import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
+import { compare, PLAIN } from '../scripts/second-opinion.js';
 
 const env = (o: Record<string, string | number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Rat.of(v)]));
 const val = (src: string, o = {}) => String(run(src, env(o)));
@@ -87,4 +89,41 @@ describe("reading the AI's reply", () => {
   it('stops when a number was changed', () => expect(() => accept({ ...good, slots: [{ ...good.slots[0], value: 4 }, good.slots[1]] }, typed)).toThrow(/changed the wording/));
   it('passes on a polite refusal', () => expect(() => accept({ ok: false, why_not: 'This is an essay.' }, typed)).toThrow('This is an essay.'));
   it('survives rubbish', () => { for (const x of [null, 'hi', {}, { ok: true }, { ...good, right: 'process.exit(1)' }]) expect(() => accept(x, typed)).toThrow(); });
+});
+
+describe('repair finds the smallest change', () => {
+  const at = (id: string, n: Record<string, string>) => { const q = ready(id).question; return { ...q, slots: q.slots.map((s) => ({ ...s, value: n[s.name] ?? s.value })) }; };
+  it('changes one number when one is enough, and says it is proved', () => {
+    const f = repair(at('hcf', { a: '12', b: '18' }))!;
+    expect(f.numbers).toEqual({ a: '12', b: '20' }); expect(f.changed).toBe(1); expect(f.proved).toBe(true); expect(f.tried).toBeGreaterThan(50);
+  });
+  it('holds a number the teacher wants to keep', () => { const f = repair(at('hcf', { a: '12', b: '18' }), { hold: ['a'] })!; expect(f.numbers.a).toBe('12'); expect(f.report.lucky).toBe(0); });
+  it('admits when holding a number makes it impossible', () => {
+    // With 18 held, every partner from 4 to 17 lets some shortcut through. Checked by hand.
+    const f = repair(at('hcf', { a: '12', b: '18' }), { hold: ['b'] })!; expect(f.report.lucky).toBe(1); expect(f.proved).toBe(false);
+  });
+  it('keeps the right answer when asked', () => {
+    const q = at('hcf', { a: '12', b: '18' }), f = repair(q, { answer: true })!;
+    expect(String(f.report.answer)).toBe('6'); expect(f.report.lucky).toBe(0);
+  });
+  it('keeps two-digit numbers two digits long', () => { const f = repair(at('percent', { a: '10', b: '90' }), { digits: true })!; expect(f.numbers.b!.length).toBe(2); expect(f.numbers.a!.length).toBe(2); expect(f.report.lucky).toBe(0); });
+  it('never claims a proof when something still gets through', () => { const f = repair(ready('negative').question)!; expect(f.report.lucky).toBe(1); expect(f.proved).toBe(false); });
+  it('returns null or the same question when everything is held', () => { const q = ready('hcf').question; expect(repair(q, { hold: ['a', 'b'] })!.changed).toBe(0); });
+});
+
+describe('the second program', () => {
+  it('agrees on 1,500 random questions', () => { const r = compare(1500, 7); expect(r.wrong).toEqual([]); expect(r.repairs).toBeGreaterThan(80); });
+  it('would notice a mistake', () => {
+    const real = PLAIN.hcf!.wrong.subtract!; PLAIN.hcf!.wrong.subtract = (a, b) => b! - a! + 1;
+    try { expect(compare(300, 7).wrong.length).toBeGreaterThan(0); } finally { PLAIN.hcf!.wrong.subtract = real; }
+  });
+});
+
+describe('marking a repair made by plain AI', () => {
+  const q = ready('hcf').question;
+  it('accepts a good one', () => expect(judge(q, { a: '12', b: '20' })).toEqual({ kind: 'fixed' }));
+  it('names what still gets through', () => { const v = judge(q, { a: '15', b: '20' }); expect(v.kind === 'leaks' && v.methods.map((m) => m.id)).toEqual(['subtract']); });
+  it('calls out numbers that break the question', () => { expect(judge(q, { a: '20', b: '12' }).kind).toBe('broken'); expect(judge(q, { a: '12', b: '900' }).kind).toBe('broken'); });
+  it('refuses a reply without numbers', () => { for (const x of [null, {}, { numbers: { a: '12' } }, { numbers: { a: 'x', b: '1' } }]) expect(() => readPlain(x, q)).toThrow(); });
+  it('tells the AI the same facts we use', () => { const t = plainAsk(q, true); expect(t).toContain('12 and 18'); for (const m of q.methods) expect(t).toContain(m.name); expect(plainAsk(q, false)).not.toContain('Subtracts'); });
 });

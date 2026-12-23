@@ -17,7 +17,7 @@ export const Reply = z.object({
 });
 
 export interface Read { question: Question; rejected: Rejected[] }
-export class NotReadable extends Error {}
+export class NotReadable extends Error { override name = 'NotReadable'; }
 
 export function accept(raw: unknown, typed: string): Read {
   const p = Reply.safeParse(raw);

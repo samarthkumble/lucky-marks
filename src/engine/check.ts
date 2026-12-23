@@ -92,40 +92,98 @@ export function screen(q: Question): { kept: Method[]; rejected: Rejected[] } {
   return { kept, rejected };
 }
 
+/** What the teacher wants to keep while the numbers change. */
+export interface Keep {
+  /** These numbers must not move. */
+  hold?: string[];
+  /** The right answer must stay the same. */
+  answer?: boolean;
+  /** A two-digit number stays a two-digit number. */
+  digits?: boolean;
+}
 export interface Fix {
   numbers: Numbers;
   report: Report;
   changed: number;
   /** Every wrong method gives a different wrong answer, so the answer alone names the mistake. */
   tellsApart: boolean;
+  /** How many versions of the question were tried. */
+  tried: number;
+  /** True when every smaller change was tried and none of them works, so this one is proved to be the smallest. */
+  proved: boolean;
 }
-/**
- * The smallest change that catches the most wrong methods. Order: most caught, then a simple answer that every method can
- * at least attempt, then fewest numbers changed, then wrong answers that differ from each other, then the nearest numbers.
- */
-export function repair(q: Question, cap = 6000): Fix | null {
+
+const digitsOf = (v: string) => v.replace(/[-.]/g, '').replace(/^0+/, '').length;
+/** How far a set of numbers is from the original, each number measured against its own size. */
+export const distance = (q: Question, n: Numbers) => q.slots.reduce((t, s) => t + Math.abs(+n[s.name]! - +s.value) / (Math.abs(+s.value) || 1), 0);
+
+function* pick<T>(xs: T[], k: number, from = 0): Generator<T[]> {
+  if (k === 0) { yield []; return; }
+  for (let i = from; i <= xs.length - k; i++) for (const rest of pick(xs, k - 1, i + 1)) yield [xs[i]!, ...rest];
+}
+/** All versions of the question with exactly k numbers changed. */
+function* changes(q: Question, k: number, keep: Keep, limit: number): Generator<Numbers> {
   const home = original(q);
-  const wasInt = (() => { const a = tryRun(q.right, envOf(home)); return a instanceof Rat && a.isInt(); })();
-  let best: { fix: Fix; score: number[] } | null = null;
-  for (const n of combos(q, cap)) {
+  const free = q.slots.filter((s) => !keep.hold?.includes(s.name)).map((s) => ({
+    name: s.name,
+    values: choices(s, limit).filter((v) => !Rat.of(v).eq(Rat.of(s.value)) && (!keep.digits || digitsOf(v) === digitsOf(s.value))),
+  }));
+  for (const set of pick(free, k)) {
+    if (set.some((s) => !s.values.length)) continue;
+    const idx = set.map(() => 0);
+    for (;;) {
+      const n = { ...home };
+      set.forEach((s, i) => { n[s.name] = s.values[idx[i]!]!; });
+      yield n;
+      let j = 0;
+      while (j < idx.length && ++idx[j]! >= set[j]!.values.length) idx[j++] = 0;
+      if (j === idx.length) break;
+    }
+  }
+}
+
+/**
+ * The smallest change that catches every wrong method. It tries all versions with one number changed, then all with two,
+ * and so on, and stops at the first size that works. Within a size it takes the nearest numbers. A good version also has
+ * a simple answer (not 0 or 1) that every method can at least attempt. If nothing catches every method, it returns the
+ * version that catches the most.
+ */
+export function repair(q: Question, keep: Keep = {}, cap = 40_000): Fix | null {
+  const home = original(q), before = tryRun(q.right, envOf(home));
+  const wasInt = before instanceof Rat && before.isInt();
+  let best: { n: Numbers; report: Report; score: number[] } | null = null, tried = 0, proved = true;
+  const look = (n: Numbers, changed: number) => {
     const env = envOf(n);
-    if (!keepsRules(q, env)) continue;
+    if (!keepsRules(q, env)) return;
     const a = tryRun(q.right, env);
-    if (a === null) continue;
-    const plain = !(a instanceof Rat) || !wasInt || a.isInt();
-    if (!plain) continue;
-    const dull = a instanceof Rat && a.isInt() && (a.n === 0n || a.n === 1n);
+    if (a === null || (a instanceof Rat && wasInt && !a.isInt()) || (keep.answer && !sameValue(a, before!))) return;
     const r = check(q, n);
     const wrong = r.outcomes.filter((o) => !o.lucky).map((o) => String(o.answer));
-    const same = wrong.length - new Set(wrong).size;
-    const changed = q.slots.filter((s) => !Rat.of(n[s.name]!).eq(Rat.of(home[s.name]!))).length;
-    const far = q.slots.reduce((t, s) => t + Math.abs(+n[s.name]! - +s.value) / (Math.abs(+s.value) || 1), 0);
-    const stuck = r.outcomes.filter((o) => o.answer === null).length;
-    const awkward = a instanceof Rat && a.d > 12n ? 1 : 0;
-    const score = [r.lucky, dull ? 1 : 0, stuck, awkward, changed, same, far];
-    if (!best || less(score, best.score)) best = { score, fix: { numbers: n, report: r, changed, tellsApart: same === 0 && r.lucky === 0 } };
+    const score = [
+      r.lucky,
+      a instanceof Rat && a.isInt() && (a.n === 0n || a.n === 1n) ? 1 : 0,
+      r.outcomes.filter((o) => o.answer === null).length,
+      a instanceof Rat && a.d > 12n ? 1 : 0,
+      changed, distance(q, n), wrong.length - new Set(wrong).size,
+    ];
+    if (!best || less(score, best.score)) best = { n, report: r, score };
+  };
+  look(home, 0);
+  for (let k = 0; k <= q.slots.length; k++) {
+    if (k) {
+      let left = Math.floor(cap / 2 ** (k - 1));
+      const limit = k === 1 ? 2000 : k === 2 ? 200 : k === 3 ? 30 : 12;
+      if (k > 1 && q.slots.some((s) => choices(s, limit + 1).length > limit)) proved = false;
+      for (const n of changes(q, k, keep, limit)) {
+        if (left-- <= 0) { proved = false; break; }
+        tried++; look(n, k);
+      }
+    }
+    if (best && (best as { score: number[] }).score.slice(0, 4).every((x) => x === 0)) break;
   }
-  return best?.fix ?? null;
+  if (!best) return null;
+  const { n, report, score } = best as { n: Numbers; report: Report; score: number[] };
+  return { numbers: n, report, changed: score[4]!, tellsApart: score[6] === 0 && report.lucky === 0, tried, proved: proved && report.lucky === 0 };
 }
 function less(a: number[], b: number[]) {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! < b[i]!;

@@ -1,4 +1,4 @@
-/** Six questions with wrong methods that children are known to use. */
+/** Ten ready topics. The wrong methods are shortcuts we wrote down, some from research on children's mistakes. They are not a full list. */
 import type { Method, Question } from './check.js';
 
 const m = (id: string, name: string, working: string, code: string): Method => ({ id, name, working, code, source: 'library' });
@@ -88,5 +88,58 @@ export const READY: Ready[] = [
         m('four', 'Writes 2 for every square', '2 + {a}', '2 + a'),
       ],
     },
+  },
+  {
+    id: 'negative', title: 'Negative numbers',
+    question: {
+      topic: 'Subtracting negatives', text: 'What is ({a}) - ({b})?',
+      slots: [s('a', -8, -20, -1), s('b', -5, -20, -1)], right: 'a - b', rules: ['a != b'],
+      methods: [
+        m('minus', 'Subtracts, then puts a minus in front', 'Take the small one from the big one, keep the minus', '-(max(abs(a), abs(b)) - min(abs(a), abs(b)))'),
+        m('ignore', 'Forgets the minus signs', 'Big one take away small one', 'max(abs(a), abs(b)) - min(abs(a), abs(b))'),
+        m('addboth', 'Adds them and keeps the minus', '{a} and {b} together', 'a + b'),
+      ],
+    },
+    sheet: pairs(['a', 'b'], [-8, -5], [-9, -2], [-7, -3], [-12, -4], [-10, -6]),
+  },
+  {
+    id: 'gap', title: 'Equal fractions',
+    question: {
+      topic: 'Equivalent fractions', text: 'What goes on top of {b} to make a fraction equal to {c}/{d}?',
+      slots: [s('b', 10, 2, 40), s('c', 9, 1, 30), s('d', 15, 2, 40)], right: 'c * b / d', rules: ['c < d', 'b != d', 'mod(c * b, d) == 0'],
+      methods: [
+        m('across', 'Subtracts the top from the bottom', '{d} - {c}', 'd - c'),
+        m('samegap', 'Takes the same amount off both', '{d} to {b}, do the same to {c}', 'c + b - d'),
+        m('copy', 'Copies the top', 'Same top, {c}', 'c'),
+        m('bottoms', 'Uses the gap between the bottoms', '{b} and {d}', 'abs(d - b)'),
+      ],
+    },
+  },
+  {
+    id: 'average', title: 'Average',
+    question: {
+      topic: 'Mean', text: 'What is the average of {a}, {b} and {c}?',
+      slots: [s('a', 4, 1, 30), s('b', 6, 1, 30), s('c', 8, 1, 30)], right: '(a + b + c) / 3', rules: ['a < b', 'b < c', 'mod(a + b + c, 3) == 0'],
+      methods: [
+        m('middle', 'Picks the middle number', 'Middle of {a}, {b}, {c}', 'b'),
+        m('ends', 'Halfway between the ends', '({a} + {c}) ÷ 2', '(a + c) / 2'),
+        m('total', 'Adds and stops', '{a} + {b} + {c}', 'a + b + c'),
+        m('two', 'Divides by 2', '({a} + {b} + {c}) ÷ 2', '(a + b + c) / 2'),
+      ],
+    },
+  },
+  {
+    id: 'percent', title: 'Percentages',
+    question: {
+      topic: 'Percentage of an amount', text: 'What is {a}% of {b}?',
+      slots: [s('a', 10, 5, 95, 5), s('b', 90, 10, 200, 10)], right: 'a * b / 100', rules: [],
+      methods: [
+        m('divide', 'Divides by the percentage', '{b} ÷ {a}', 'b / a'),
+        m('take', 'Takes the percentage away', '{b} - {a}', 'b - a'),
+        m('ten', 'Always divides by 10', '{b} ÷ 10', 'b / 10'),
+        m('half', 'Thinks it means half', 'Half of {b}', 'b / 2'),
+      ],
+    },
+    sheet: pairs(['a', 'b'], [10, 90], [10, 50], [10, 120], [20, 50], [50, 80]),
   },
 ];
