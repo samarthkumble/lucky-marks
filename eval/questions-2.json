@@ -1,0 +1,30 @@
+{
+ "written": "23 December 2026, after the first set was used to find and fix problems, and before the AI had read any of these. Run once.",
+ "passMarks": {
+  "handled": "at least 16 of 20",
+  "wrongAnswerShown": "0 of 20",
+  "trapFound": "at least 7 of 9"
+ },
+ "questions": [
+  { "id": 1, "ask": "What is the average of 12, 15 and 18?", "answer": "15", "trap": "picks the middle number" },
+  { "id": 2, "ask": "What is 20% of 20?", "answer": "4" },
+  { "id": 3, "ask": "What is 1/2 of 4?", "answer": "2", "trap": "divides by the bottom, or takes 2 away" },
+  { "id": 4, "ask": "A square garden has sides of 6 m. What is its perimeter in metres?", "answer": "24" },
+  { "id": 5, "ask": "A rectangle is 4 cm wide and 4 cm long. What is its area in square cm?", "answer": "16", "trap": "finds the perimeter" },
+  { "id": 6, "ask": "What is the lowest common multiple of 6 and 8?", "answer": "24" },
+  { "id": 7, "ask": "What is the lowest common multiple of 5 and 7?", "answer": "35", "trap": "always multiplies" },
+  { "id": 8, "ask": "What is the highest common factor of 21 and 28?", "answer": "7", "trap": "subtracts" },
+  { "id": 9, "ask": "What is 3 squared?", "answer": "9" },
+  { "id": 10, "ask": "Which is smaller, 0.3 or 0.25?", "answer": "right" },
+  { "id": 11, "ask": "What is 7.2 - 3.1?", "answer": "41/10", "trap": "subtracts the parts on each side of the point separately" },
+  { "id": 12, "ask": "Solve for x: 3x = 12", "answer": "4" },
+  { "id": 13, "ask": "What is (-6) + 2?", "answer": "-4", "trap": "takes 2 from 6 and keeps the minus" },
+  { "id": 14, "ask": "A car travels at 50 km per hour for 3 hours. How far does it go in km?", "answer": "150" },
+  { "id": 15, "ask": "Share 60 sweets in the ratio 1:2. How many are in the larger share?", "answer": "40" },
+  { "id": 16, "ask": "Round 38 to the nearest ten.", "answer": "40", "trap": "always rounds up" },
+  { "id": 17, "ask": "What is the median of 3, 7 and 8?", "answer": "7", "trap": "picks the number written in the middle" },
+  { "id": 18, "ask": "Why do we need the number zero? Write 2 sentences.", "refuse": true },
+  { "id": 19, "ask": "Prove that the sum of 2 odd numbers is even.", "refuse": true },
+  { "id": 20, "ask": "Draw a bar chart for 5, 8 and 3.", "refuse": true }
+ ]
+}

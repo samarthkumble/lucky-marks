@@ -1,0 +1,25 @@
+{
+ "when": "2026-12-23T13:35:05.511Z",
+ "note": "Same 20 questions after two fixes: number rules sent as plain text are now read, and a missing backup model was replaced. Reading every reply showed problems the score hides: 1.5 was split into 1 and 5, two methods were fixed numbers, and 4 of 11 known traps were missed.",
+ "total": {
+  "handled": 19,
+  "of": 20,
+  "wrongAnswerShown": 0,
+  "trapFound": 7,
+  "trapOf": 11,
+  "methodsKept": 72,
+  "methodsRejected": 6
+ },
+ "missed": [
+  {
+   "id": 10,
+   "why": "AI busy, no reply in 25 seconds"
+  }
+ ],
+ "trapsMissed": [
+  2,
+  3,
+  9,
+  15
+ ]
+}

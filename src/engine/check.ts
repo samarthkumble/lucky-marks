@@ -10,7 +10,7 @@ export interface Method {
   /** The child's working, with slots in braces: "{b} - {a}". */
   working: string;
   code: string;
-  source: 'library' | 'ai';
+  source: 'library' | 'ai' | 'code';
 }
 export interface Question {
   /** The question with slots in braces: "What is the highest common factor of {a} and {b}?" */
@@ -69,11 +69,31 @@ function* combos(q: Question, cap: number): Generator<Numbers> {
   }
 }
 
+const SIGN = { '+': '+', '-': '-', '*': '×', '/': '÷' } as const;
+/**
+ * Every sum a child could do in one step with the numbers in front of them, and every number they could just copy.
+ * The AI suggests likely mistakes; this makes sure no one-step shortcut is missed.
+ */
+export function simpleSums(q: Question): Method[] {
+  const names = q.slots.map((s) => s.name), out: Method[] = [];
+  const add = (code: string, working: string, name: string) => out.push({ id: `sum${out.length}`, name, working, code, source: 'code' });
+  const op = (x: string, o: keyof typeof SIGN, y: string) => ({ code: `${x} ${o} ${y}`, show: `{${x}} ${SIGN[o]} {${y}}` });
+  for (const a of names) add(a, `{${a}}`, 'Copies a number from the question');
+  names.forEach((a, i) => names.forEach((b, j) => {
+    for (const o of ['+', '-', '*', '/'] as const) {
+      if (i === j || (i > j && (o === '+' || o === '*'))) continue;
+      const s = op(a, o, b);
+      add(s.code, s.show, { '+': 'Just adds two of the numbers', '-': 'Just subtracts two of the numbers', '*': 'Just multiplies two of the numbers', '/': 'Just divides two of the numbers' }[o]);
+    }
+  }));
+  return out;
+}
+
 export interface Rejected { method: Method; reason: string }
 /** Keeps a method only if it runs, works on this question and really differs from the right one. */
-export function screen(q: Question): { kept: Method[]; rejected: Rejected[] } {
+export function screen(q: Question, versions = 4000): { kept: Method[]; rejected: Rejected[] } {
   const envs: Env[] = [];
-  for (const n of combos(q, 4000)) { const e = envOf(n); if (keepsRules(q, e) && tryRun(q.right, e) !== null) envs.push(e); }
+  for (const n of combos(q, versions)) { const e = envOf(n); if (keepsRules(q, e) && tryRun(q.right, e) !== null) envs.push(e); }
   const home = envOf(original(q));
   const seen = new Map<string, string>();
   const kept: Method[] = [], rejected: Rejected[] = [];
@@ -81,6 +101,7 @@ export function screen(q: Question): { kept: Method[]; rejected: Rejected[] } {
     const no = (reason: string) => rejected.push({ method: m, reason });
     try { parse(m.code); } catch (e) { no(`cannot be read: ${(e as Error).message}`); continue; }
     if (tryRun(m.code, home) === null) { no('gets stuck on this question'); continue; }
+    if (m.source !== 'code' && !q.slots.some((s) => new RegExp(`\\b${s.name}\\b`).test(m.code))) { no('ignores the numbers in the question'); continue; }
     const print = envs.map((e) => { const v = tryRun(m.code, e); return v === null ? '?' : String(v); });
     if (print.every((v, i) => v === String(tryRun(q.right, envs[i]!)))) { no('is the right method under another name'); continue; }
     const key = print.join('|');
@@ -148,7 +169,7 @@ function* changes(q: Question, k: number, keep: Keep, limit: number): Generator<
  * a simple answer (not 0 or 1) that every method can at least attempt. If nothing catches every method, it returns the
  * version that catches the most.
  */
-export function repair(q: Question, keep: Keep = {}, cap = 40_000): Fix | null {
+export function repair(q: Question, keep: Keep = {}, cap = Math.round(40_000 * Math.min(1, 12 / q.methods.length))): Fix | null {
   const home = original(q), before = tryRun(q.right, envOf(home));
   const wasInt = before instanceof Rat && before.isInt();
   let best: { n: Numbers; report: Report; score: number[] } | null = null, tried = 0, proved = true;
@@ -158,11 +179,12 @@ export function repair(q: Question, keep: Keep = {}, cap = 40_000): Fix | null {
     const a = tryRun(q.right, env);
     if (a === null || (a instanceof Rat && wasInt && !a.isInt()) || (keep.answer && !sameValue(a, before!))) return;
     const r = check(q, n);
-    const wrong = r.outcomes.filter((o) => !o.lucky).map((o) => String(o.answer));
+    const seen = r.outcomes.filter((o) => o.method.source !== 'code');
+    const wrong = seen.filter((o) => !o.lucky).map((o) => String(o.answer));
     const score = [
       r.lucky,
       a instanceof Rat && a.isInt() && (a.n === 0n || a.n === 1n) ? 1 : 0,
-      r.outcomes.filter((o) => o.answer === null).length,
+      seen.filter((o) => o.answer === null).length,
       a instanceof Rat && a.d > 12n ? 1 : 0,
       changed, distance(q, n), wrong.length - new Set(wrong).size,
     ];

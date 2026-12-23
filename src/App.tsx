@@ -64,7 +64,7 @@ function Slip({ m, q, n, v, lucky }: { m: Method; q: Question; n: Numbers; v: Va
   const f = m.code === 'cancel(a, b)' && v !== null;
   return (
     <li className={lucky ? 'slip lucky' : 'slip'}>
-      <h3>{m.name}</h3>
+      <h3>{m.name}</h3>{m.source === 'code' && <p className="tag">Found by code</p>}{m.source === 'ai' && <p className="tag">Written by AI</p>}
       <div className={f ? 'work across' : 'work'}>{f ? <Crossed a={n.a!} b={n.b!} /> : <span className="how">{fill(m.working, n)}</span>}<span className="ans">{f && '= '}<Answer {...{ v, q, n }} /></span></div>
       <Mark ok={lucky} />
       <p className="verdict">{lucky ? 'Full marks' : v === null ? 'Gets stuck' : 'Caught'}</p>
@@ -91,6 +91,8 @@ export function App() {
   const report = useMemo(() => check(q, n), [q, n]);
   const smallest = useMemo(() => repair(q), [q]);
   const winnable = smallest?.report.lucky === 0, startLucky = useMemo(() => check(q, home).lucky, [q, home]);
+  const atHome = useMemo(() => new Set(check(q, home).outcomes.filter((o) => o.lucky).map((o) => o.method.id)), [q, home]);
+  const sums = q.methods.filter((m) => m.source === 'code').length;
   const moved = !equal(n, home);
   const show = (id: string, question: Question) => { setOpen(id); setN(original(question)); setShown(null); setAi({ busy: false }); };
   const change = useCallback((x: Numbers) => { setN(x); setShown(null); }, []);
@@ -191,10 +193,10 @@ export function App() {
               <label><input type="checkbox" checked={keep.digits} onChange={(e) => setKeep({ ...keep, digits: e.target.checked })} />the number of digits</label>
             </fieldset>}
             {ai.error && <p className="error" role="alert">{ai.error}</p>}
-            <ul className="slips">{report.outcomes.map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
+            <ul className="slips">{report.outcomes.filter((o) => o.method.source !== 'code' || o.lucky || atHome.has(o.method.id)).map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
             {open === 'own' && own && <div className="who">
-              <p>AI read your question and wrote these wrong methods. Code ran every one. Check that they match mistakes you have seen.</p>
-              {own.rejected.length > 0 && <><p><b>Thrown out by code:</b></p><ul>{own.rejected.map((r, i) => <li key={i}><s>{r.method.name}</s> {r.reason}</li>)}</ul></>}
+              <p>AI read your question and wrote {q.methods.length - sums} wrong methods.{sums > 0 && ` Code then tried ${sums} one-step sums with the same numbers. One appears here only if it gets full marks.`} Check that they match mistakes you have seen.</p>
+              {own.rejected.length > 0 && <><p><b>Thrown out by code:</b></p><ul>{own.rejected.map((r, i) => <li key={i}>{r.method.name}: {r.reason}</li>)}</ul></>}
             </div>}
           </div>
         </section>
@@ -223,7 +225,7 @@ export function App() {
           <h2>How it works</h2>
           <ol>
             <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop.</li>
-            <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out.</li>
+            <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
             <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method.</li>
             <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>
           </ol>

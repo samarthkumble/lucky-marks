@@ -84,7 +84,7 @@ describe("reading the AI's reply", () => {
   const typed = 'What is the area of a 3 cm by 6 cm rectangle?';
   const good = { ok: true, text: 'What is the area of a {a} cm by {b} cm rectangle?', topic: 'Area', slots: [{ name: 'a', value: 3, min: 2, max: 12, step: 1 }, { name: 'b', value: '6', min: '2', max: '12', step: '1' }],
     right: 'a * b', rules: ['a < b', 'nonsense(('], methods: [{ name: 'Perimeter', working: '', code: '2 * (a + b)' }, { name: 'Same', working: '', code: 'b * a' }] };
-  it('keeps good methods, drops bad ones and bad rules', () => { const r = accept(good, typed); expect(r.question.methods).toHaveLength(1); expect(r.rejected).toHaveLength(1); expect(r.question.rules).toEqual(['a < b']); });
+  it('keeps good methods, drops bad ones and bad rules', () => { const r = accept(good, typed); expect(r.question.methods.filter((m) => m.source === 'ai')).toHaveLength(1); expect(r.rejected).toHaveLength(1); expect(r.question.rules).toEqual(['a < b']); });
   it('accepts one rule sent as plain text', () => { expect(accept({ ...good, rules: 'a < b' }, typed).question.rules).toEqual(['a < b']); expect(accept({ ...good, rules: '' }, typed).question.rules).toEqual([]); });
   it('stops when the AI rewrites the question', () => expect(() => accept({ ...good, text: 'Find the perimeter of a {a} cm by {b} cm rectangle.' }, typed)).toThrow(/changed the wording/));
   it('stops when a number was changed', () => expect(() => accept({ ...good, slots: [{ ...good.slots[0], value: 4 }, good.slots[1]] }, typed)).toThrow(/changed the wording/));
@@ -135,4 +135,27 @@ describe('showing the danger', () => {
     expect(check(safe, original(safe)).lucky).toBe(0);
     const t = trap(safe)!; expect(t.report.lucky).toBeGreaterThan(0); expect(check(safe, t.numbers).lucky).toBe(t.report.lucky);
   });
+});
+
+describe('traps the AI misses', () => {
+  const ask = (text: string, slots: [string, string][], right: string, code: string, typed: string) => accept({ ok: true, text, topic: 't', slots: slots.map(([name, value]) => ({ name, value, min: '1', max: '99', step: '1' })), right, rules: [], methods: [{ name: 'x', working: '', code }] }, typed);
+  const lucky = (q: Question) => check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.code);
+  it('code finds that 3/4 of 16 is also 16 take away 4', () => {
+    const q = ask('Work out {a}/{b} of {c}.', [['a', '3'], ['b', '4'], ['c', '16']], 'a * c / b', 'a * c', 'Work out 3/4 of 16.').question;
+    expect(lucky(q)).toContain('c - b');
+  });
+  it('and that 10% of 90 is also 90 divided by 10', () => {
+    const q = ask('What is {a}% of {b}?', [['a', '10'], ['b', '90']], 'a * b / 100', 'a * b', 'What is 10% of 90?').question;
+    expect(lucky(q)).toContain('b / a'); const f = repair(q)!; expect(f.report.lucky).toBe(0);
+  });
+  it('never lists the right method as a trap', () => {
+    const q = ask('What is {a} - {b}?', [['a', '100'], ['b', '36']], 'a - b', 'a + b', 'What is 100 - 36?').question;
+    expect(q.methods.map((m) => m.code)).not.toContain('a - b');
+  });
+  it('stops when a decimal is split into two numbers', () => {
+    expect(() => ask('What is {a}.{b} + {c}?', [['a', '1'], ['b', '5'], ['c', '2']], 'a + b / 10 + c', 'a + c', 'What is 1.5 + 2?')).toThrow(/split/);
+    expect(() => ask('Round {a}.6 to a whole number.', [['a', '4']], 'a + 1', 'a', 'Round 4.6 to a whole number.')).toThrow(/split/);
+    expect(() => ask('What is {a} + 2.', [['a', '1.5']], 'a + 2', 'a', 'What is 1.5 + 2.')).not.toThrow();
+  });
+  it('throws out a method that is only a fixed number', () => { const q = ready('area').question; expect(screen({ ...q, methods: [{ id: 'z', name: 'z', working: '', code: '18', source: 'ai' }] }).rejected[0]!.reason).toMatch(/ignores/); });
 });
