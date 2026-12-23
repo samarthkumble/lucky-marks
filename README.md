@@ -10,6 +10,8 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 
 **Try it:** https://lucky-marks.vercel.app (no login)
 
+**Watch it:** https://youtu.be/O2b46s5ZOzs (2 min 46 s)
+
 ![The opening page: 64 real word problems marked in red pen, 45 out of 64 right with the wrong method](docs/opening.jpg)
 
 ## In one minute
