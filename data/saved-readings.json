@@ -1,66 +1,5 @@
 [
  {
-  "typed": "What is the lowest common multiple of 3 and 8?",
-  "when": "23 December 2026",
-  "model": "gemini-3.1-flash-lite",
-  "second": {
-   "code": "lcm(a, b)",
-   "versions": 89
-  },
-  "raw": {
-   "ok": true,
-   "text": "What is the lowest common multiple of {a} and {b}?",
-   "topic": "LCM",
-   "slots": [
-    {
-     "name": "a",
-     "value": "3",
-     "min": "2",
-     "max": "10",
-     "step": "1"
-    },
-    {
-     "name": "b",
-     "value": "8",
-     "min": "2",
-     "max": "10",
-     "step": "1"
-    }
-   ],
-   "right": "lcm(a, b)",
-   "rules": [
-    "a != b"
-   ],
-   "methods": [
-    {
-     "name": "Multiply the numbers",
-     "working": "{a} * {b}",
-     "code": "a * b"
-    },
-    {
-     "name": "Add the numbers",
-     "working": "{a} + {b}",
-     "code": "a + b"
-    },
-    {
-     "name": "Find the greatest common divisor instead",
-     "working": "gcd({a}, {b})",
-     "code": "gcd(a, b)"
-    },
-    {
-     "name": "Divide the larger by the smaller",
-     "working": "{b} / {a}",
-     "code": "b / a"
-    },
-    {
-     "name": "Take the larger number",
-     "working": "max({a}, {b})",
-     "code": "max(a, b)"
-    }
-   ]
-  }
- },
- {
   "typed": "What is the perimeter of a rectangle 3 cm wide and 6 cm long?",
   "when": "23 December 2026",
   "model": "gemini-3.1-flash-lite",
@@ -127,70 +66,121 @@
   }
  },
  {
-  "typed": "Work out 3/4 of 16.",
+  "typed": "What is the lowest common multiple of 3 and 8?",
   "when": "23 December 2026",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.1-flash-lite",
   "second": {
-   "code": "(a / b) * c",
-   "versions": 217
+   "code": "lcm(a, b)",
+   "versions": 89
   },
   "raw": {
    "ok": true,
-   "text": "Work out {a}/{b} of {c}.",
-   "topic": "fractions of quantities",
+   "text": "What is the lowest common multiple of {a} and {b}?",
+   "topic": "LCM",
    "slots": [
     {
      "name": "a",
      "value": "3",
-     "min": "1",
-     "max": "9",
-     "step": "1"
-    },
-    {
-     "name": "b",
-     "value": "4",
      "min": "2",
      "max": "10",
      "step": "1"
     },
     {
-     "name": "c",
-     "value": "16",
-     "min": "4",
-     "max": "40",
-     "step": "4"
+     "name": "b",
+     "value": "8",
+     "min": "2",
+     "max": "10",
+     "step": "1"
     }
    ],
-   "right": "c / b * a",
+   "right": "lcm(a, b)",
    "rules": [
-    "a < b",
-    "mod(c, b) == 0"
+    "a != b"
    ],
    "methods": [
     {
-     "name": "Multiply top and bottom by whole number",
-     "working": "{a} * {c} / ({b} * {c})",
-     "code": "a * c / (b * c)"
+     "name": "Multiply the numbers",
+     "working": "{a} * {b}",
+     "code": "a * b"
     },
     {
-     "name": "Add numerator and denominator then multiply",
-     "working": "({a} + {b}) * {c}",
-     "code": "(a + b) * c"
+     "name": "Add the numbers",
+     "working": "{a} + {b}",
+     "code": "a + b"
     },
     {
-     "name": "Multiply numerator and denominator",
-     "working": "{a} * {b} * {c}",
-     "code": "a * b * c"
+     "name": "Find the greatest common divisor instead",
+     "working": "gcd({a}, {b})",
+     "code": "gcd(a, b)"
     },
     {
-     "name": "Divide whole by numerator",
-     "working": "{c} / {a}",
-     "code": "c / a"
+     "name": "Divide the larger by the smaller",
+     "working": "{b} / {a}",
+     "code": "b / a"
     },
     {
-     "name": "Add the numbers together",
-     "working": "{a} + {b} + {c}",
-     "code": "a + b + c"
+     "name": "Take the larger number",
+     "working": "max({a}, {b})",
+     "code": "max(a, b)"
+    }
+   ]
+  }
+ },
+ {
+  "typed": "What is 20% of 25?",
+  "when": "23 December 2026",
+  "model": "gemini-3.1-flash-lite",
+  "second": {
+   "code": "(a * b) / 100",
+   "versions": 169
+  },
+  "raw": {
+   "ok": true,
+   "text": "What is {a}% of {b}?",
+   "topic": "percentages",
+   "slots": [
+    {
+     "name": "a",
+     "value": "20",
+     "min": "1",
+     "max": "100",
+     "step": "1"
+    },
+    {
+     "name": "b",
+     "value": "25",
+     "min": "1",
+     "max": "200",
+     "step": "1"
+    }
+   ],
+   "right": "(a * b) / 100",
+   "rules": [],
+   "methods": [
+    {
+     "name": "Adding the numbers and dividing by 10",
+     "working": "({a} + {b}) / 10",
+     "code": "(a + b) / 10"
+    },
+    {
+     "name": "Multiplying the numbers and dividing by 10",
+     "working": "({a} * {b}) / 10",
+     "code": "(a * b) / 10"
+    },
+    {
+     "name": "Ignoring the percentage sign and multiplying",
+     "working": "{a} * {b}",
+     "code": "a * b"
+    },
+    {
+     "name": "Dividing the second number by the first",
+     "working": "{b} / {a}",
+     "code": "b / a"
+    },
+    {
+     "name": "Adding the numbers",
+     "working": "{a} + {b}",
+     "code": "a + b"
     }
    ]
   }

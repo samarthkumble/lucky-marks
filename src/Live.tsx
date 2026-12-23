@@ -80,7 +80,7 @@ export function Live({ play }: { play: (r: Reading) => void }) {
       {busy && <div className="page reading" role="status"><p className="asked">{busy}</p><p>AI is reading it. This usually takes about five seconds.</p></div>}
 
       {view && r && <div className="page" ref={top}>
-        {r.savedOn && <p className="tag">The AI is busy, so this is a reading we saved on {r.savedOn}. The code below still runs live.</p>}
+        {r.savedOn && <p className="tag">The AI could not answer just now, so this is a real reading we saved on {r.savedOn}. The code below still runs live.</p>}
         <p className="asked"><Filled q={view.q} n={home} /></p>
         <h3>AI guesses the mistakes. Code marks them.</h3>
         <ul className="guesses">
@@ -101,7 +101,7 @@ export function Live({ play }: { play: (r: Reading) => void }) {
         </ul>
         {step > 2 * k && <div className="then">
           <h3>Right answer: <Answer v={view.report.answer} q={view.q} n={home} /></h3>
-          <p>{r.twice ? <>A second reading, made without seeing the first, gives the same answer{r.second ? <> on {r.second.versions} versions of this question with other numbers</> : ' on other numbers too'}.</> : 'The AI was too busy to read it a second time, so please check this answer yourself.'}</p>
+          <p>{r.twice ? <>A second reading, made without seeing the first, gives the same answer{r.second ? <> on {r.second.versions} versions of this question with other numbers</> : ' on other numbers too'}.</> : 'The AI could not read it a second time just now, so please check this answer yourself.'}</p>
         </div>}
         {step > 2 * k + 1 && <div className="then" role="status">
           {view.report.lucky > 0 ? <>

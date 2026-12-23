@@ -11,7 +11,7 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 ## In one minute
 
 1. Watch the 64 questions being marked.
-2. Click **Work out 3/4 of 16**. AI guesses what a child might do wrong. Code marks every guess, then finds two traps the AI missed: 16 - 4 and 3 x 4 both give 12.
+2. Click the **perimeter** question. AI guesses what a child might do wrong, and code marks every guess. A child who works out the area by mistake still gets 18, and full marks. Then code changes one number.
 3. Make a question fair yourself: drag a blue number until every red tick is gone.
 4. Type your own question.
 
@@ -23,7 +23,7 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 | Runs every method with exact fractions | Code | Methods are written in a tiny language we made. It has no loops and cannot reach anything outside, so running what an AI wrote is safe |
 | Throws out bad guesses | Code | Broken, repeated, secretly right, or ignoring the numbers |
 | Tries every one-step sum with the same numbers | Code | Catches simple traps the AI missed |
-| Reads the question a second time without seeing the first reading | Gemini | Both must give the same answers on up to 600 other versions, or we stop. If the AI is busy, the page says it was read once |
+| Reads the question a second time without seeing the first reading | Gemini | Both must give the same answers on up to 600 other versions, or we stop. If the AI cannot answer twice, the page says it was read once |
 | Finds the smallest change of numbers that catches every method and leaves a simple answer | Code | Tries every one-number change, then two. A second program, written separately, must agree on 10,000 random questions on every push |
 
 ## Results, good and bad
@@ -40,7 +40,7 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 | Strong AI, given our list of wrong methods | 39 | 0 | 0 |
 | Lucky Marks | 39 | 0 | 0 |
 
-Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines works too. A strong AI can match us once it has the list. What we add is the list, and a check that says when you are done. Ours gets all 39 because it is marked by the same list it searches.
+Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines works too. Even the strong AI left 10 of 39 faulty until we gave it our list of wrong methods; then it matched us. Lucky Marks brings the list for ten topics and checks every repair. Ours gets all 39 because it is marked by the same list it searches.
 
 **Reading a typed question**, 20 questions each time, pass marks written first:
 
@@ -51,11 +51,12 @@ Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines wo
 | Set 2, never seen | 12 | 0 |
 | Set 3, never seen, after more fixes | 19 | 0 |
 
-One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and anyone can [run the tests](https://lucky-marks.vercel.app/tests.html).
+One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and `npm run eval -- read3 https://your-site` runs a test against your own copy.
 
 ## What it cannot do
 
 - "Caught" means caught among the methods we tried. Children invent others.
+- A one-step sum found by code can also be the last step of right working, so a teacher should look at each one.
 - It does not say how many children use each wrong method. We found no source saying that subtracting is a common mistake for this topic, so we call it a shortcut.
 - It works for questions answered from their numbers: no proofs, drawings or essays.
 - No teacher has tested it yet.

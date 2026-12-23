@@ -183,7 +183,7 @@ export function App() {
             <ul className="slips">{report.outcomes.filter((o) => o.method.source !== 'code' || o.lucky || atHome.has(o.method.id)).map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
             {open === 'own' && own && <div className="who">
               <p>AI read your question and wrote {q.methods.length - sums} wrong methods.{sums > 0 && ` Code then tried ${sums} one-step sums with the same numbers. One appears here only if it gets full marks.`} Check that they match mistakes you have seen.</p>
-              <p>{own.twice ? 'The right answer was read twice, separately, and both readings agree on other numbers too.' : 'The right answer was read only once, because the AI was busy. Please check it yourself.'}</p>
+              <p>{own.twice ? 'The right answer was read twice, separately, and both readings agree on other numbers too.' : 'The right answer was read only once, because the AI could not answer twice just now. Please check it yourself.'}</p>
               {own.rejected.length > 0 && <><p><b>Thrown out by code:</b></p><ul>{own.rejected.map((r, i) => <li key={i}>{r.method.name}: {r.reason}</li>)}</ul></>}
             </div>}
           </div>
@@ -203,13 +203,13 @@ export function App() {
         <section className="how" id="how">
           <h2>How it works</h2>
           <ol>
-            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. Then a second, separate reading must give the same right answers. If the AI is too busy to read twice, the page says so.</li>
+            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. Then a second, separate reading must give the same right answers. If the AI cannot answer twice, the page says so.</li>
             <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
             <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method and has a simple answer.</li>
             <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>
           </ol>
           <h3>What it cannot do</h3>
-          <p>"Caught" means caught among the wrong methods we tried. Children invent others. It does not predict how many students use each one, no teacher has tested it yet, and it only works for questions answered from their numbers. It never sees or marks a student.</p>
+          <p>"Caught" means caught among the wrong methods we tried. Children invent others. A one-step sum that code finds can also be the last step of right working, so a teacher should look at each one. It does not predict how many students use each one, no teacher has tested it yet, and it only works for questions answered from their numbers. It never sees or marks a student.</p>
           <p>Researchers have asked question writers to make this check by hand (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>
         </section>
       </main>
