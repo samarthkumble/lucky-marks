@@ -21,14 +21,24 @@ for (const m of xml.matchAll(/<Problem ID="([^"]+)"[^>]*Source="([^"]*)"[^>]*>([
 }
 const by = (id: string) => rows.filter((r) => r.lucky.includes(id)).length;
 const distinct = [...new Map(rows.map((r) => [`${r.a},${r.b}`, r])).values()];
-let base = 0, all = 0;
-for (let a = 4; a <= 60; a++) for (let b = a + 1; b <= 60; b++) { const r = check(q, { a: `${a}`, b: `${b}` }); if (String(r.answer) === '1') continue; all++; if (r.outcomes[0]!.lucky) base++; }
+// Fair comparison: for each real question, every pair with both numbers within 25% of the real ones that shares a factor.
+const nearby = (r: { a: number; b: number }) => {
+  let all = 0, hit = 0;
+  const from = (n: number) => Math.max(2, Math.ceil(n * 0.75)), to = (n: number) => Math.floor(n * 1.25);
+  for (let a = from(r.a); a <= to(r.a); a++) for (let b = Math.max(a + 1, from(r.b)); b <= to(r.b); b++) {
+    const o = check(q, { a: `${a}`, b: `${b}` });
+    if (String(o.answer) === '1') continue;
+    all++; if (o.outcomes[0]!.lucky) hit++;
+  }
+  return hit / all;
+};
+const mean = (xs: number[]) => +(xs.reduce((s, x) => s + x, 0) / xs.length).toFixed(3);
 const out = {
   source: 'ASDiv, Miao, Liang and Su, ACL 2020, https://github.com/chaochun/nlu-asdiv-dataset, CC BY-NC 4.0',
   questions: rows.length, skippedBecauseTheyAskSomethingElse: skipped,
   subtractGetsFullMarks: by('subtract'), smallerNumberGetsFullMarks: by('smaller'), anyLucky: rows.filter((r) => r.lucky.length).length,
   distinctPairs: distinct.length, distinctPairsSubtract: distinct.filter((r) => r.lucky.includes('subtract')).length,
-  chance: { pairs: all, subtract: base, note: 'all pairs from 4 to 60 that share a factor' }, rows,
+  chance: { allQuestions: mean(rows.map(nearby)), distinctPairs: mean(distinct.map(nearby)), note: 'pairs with both numbers within 25% of the real ones, sharing a factor' }, rows,
 };
 writeFileSync('data/hcf-audit.json', JSON.stringify(out, null, 1));
 console.log({ ...out, rows: undefined });

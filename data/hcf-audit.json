@@ -8,9 +8,9 @@
  "distinctPairs": 43,
  "distinctPairsSubtract": 25,
  "chance": {
-  "pairs": 621,
-  "subtract": 140,
-  "note": "all pairs from 4 to 60 that share a factor"
+  "allQuestions": 0.377,
+  "distinctPairs": 0.349,
+  "note": "pairs with both numbers within 25% of the real ones, sharing a factor"
  },
  "rows": [
   {

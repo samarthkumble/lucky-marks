@@ -160,7 +160,7 @@ export function App() {
           <h2>In {audit.subtractGetsFullMarks} of {audit.questions} real questions, subtracting is enough</h2>
           <p>We took every "highest common factor" question in ASDiv, a public research set of school questions from sites such as IXL and Khan Academy. Each square is one question. A red tick means a child who only subtracts gets full marks.</p>
           <ol className="grid">{audit.rows.map((r) => { const ok = r.lucky.includes('subtract'); return <li key={r.id} className={ok ? 'yes' : ''} title={`${r.a} and ${r.b}, answer ${r.answer}`}><span>{r.a}</span><span>{r.b}</span>{ok && <svg viewBox="0 0 48 48" aria-label="subtracting works"><path d="M6 27c4 4 7 8 10 13C22 25 31 13 43 5" /></svg>}</li>; })}</ol>
-          <p>That is {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. If the numbers were picked at random it would be about {Math.round(100 * audit.chance.subtract / audit.chance.pairs)}%. Friendly numbers are often close together, and that is what lets the shortcut through.</p>
+          <p>That is {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. With random numbers of about the same size it would be about {Math.round(100 * audit.chance.allQuestions)}%. Friendly numbers are often close together, and that is what lets the shortcut through. Some questions repeat: counting each pair of numbers once, it is {audit.distinctPairsSubtract} of {audit.distinctPairs}, against {Math.round(100 * audit.chance.distinctPairs)}%.</p>
         </section>
 
         <section className="how" id="how">
