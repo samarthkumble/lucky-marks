@@ -8,7 +8,7 @@ In an online quiz or a multiple-choice test, a child gives only the answer. Nobo
 
 Some maths questions give full marks to a wrong method. Lucky Marks finds them, shows which wrong methods get through, and changes the numbers as little as it can so that they fail.
 
-It happens to real students. In 20,964 real answers from the Eedi platform, 343 were right with wrong thinking, and [just two questions account for 71% of those](https://arxiv.org/abs/2605.23925): (-8) - (-5) and ?/10 = 9/15. Lucky Marks flags both and repairs them.
+It happens to real students. In 20,964 real answers from the Eedi platform, 343 were right with wrong thinking, and [just two questions account for 71% of those](https://arxiv.org/abs/2605.23925): (-8) - (-5) and ?/10 = 9/15. Lucky Marks flags both. It writes a pair for the first and changes one number in the second.
 
 **Try it:** https://lucky-marks.vercel.app (no login)
 
@@ -20,7 +20,7 @@ It happens to real students. In 20,964 real answers from the Eedi platform, 343 
 
 1. Watch the 64 answers being marked.
 2. Click the **perimeter** question. AI guesses what a child might do wrong, and code marks every guess. A child who works out the area by mistake still gets 18, and full marks. Then code changes one number.
-3. Click **What is (-8) - (-5)?**, the question behind 138 real lucky marks. One version cannot catch every mistake, so you get a pair.
+3. Click **What is (-8) - (-5)?**, a question with 138 real right answers built on wrong thinking. One version cannot catch every mistake, so you get a pair.
 4. Make a question fair yourself: slide a ruler. Red values let a wrong method through, green ones are fair.
 5. Type your own question.
 
