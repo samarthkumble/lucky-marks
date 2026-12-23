@@ -9,7 +9,8 @@ export function Ruler({ q, n, name, label, set }: { q: Question; n: Numbers; nam
   const at = marks.findIndex((m) => +m.v === +n[name]!);
   const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const gap = () => parseFloat(getComputedStyle(box.current!).getPropertyValue('--gap')) || 32;
+  /** The width of one step on screen, measured, because the stylesheet gives it in rem. */
+  const gap = () => box.current!.querySelector<HTMLElement>('.strip span')!.offsetWidth;
   /** The allowed value nearest to a place on the ruler. */
   const go = (i: number) => {
     const c = Math.max(0, Math.min(marks.length - 1, i));

@@ -71,7 +71,7 @@ One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5
 ```bash
 npm install
 npm run dev            # the page. The three examples use saved readings without a key
-npm test               # 50 tests
+npm test               # 52 tests
 npm run prove -- 10000 # the second program against the engine
 npm run audit -- path/to/ASDiv.xml
 ```
