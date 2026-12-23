@@ -22,7 +22,7 @@ export function Students({ open }: { open: (id: string) => void }) {
         </article>
       </div>
       <p className="punch">The students changed. The two questions did not.</p>
-      <p>The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. Lucky Marks does that check, and then checks the new numbers too. That matters: turn the first question round to (-5) - (-8), and a student who only forgets the minus signs now gets full marks. No single version catches both mistakes, so Lucky Marks writes a pair. In the second question, 15 becomes 18. The answer is now 5, and 9 - 3 no longer works.</p>
+      <p>The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. Lucky Marks does that check, and then checks the new numbers too. That matters: turn the first question round to (-5) - (-8), and a student who only forgets the minus signs now gets full marks. No single version catches both mistakes, so Lucky Marks writes a pair. In the second question it flags one more shortcut, 15 - 9 = 6. Changing 15 to 18 makes the answer 5, and neither shortcut works any more.</p>
       <p className="fine">Counts from Imran and Bulathwela, <a href={PAPER}>Catching the Correct Answer Trap</a> (2026). The handwriting here is ours.</p>
     </section>
   );

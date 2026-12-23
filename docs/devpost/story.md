@@ -15,7 +15,7 @@ Researchers studied 20,964 real answers from students on Eedi, a maths platform 
 | (-8) - (-5) | **138** | 8 - 5 is 3, so -3 |
 | ?/10 = 9/15 | **107** | 9 - 3 happens to be 6 |
 
-The fault is not in the students. It is in the numbers somebody picked. The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. **Lucky Marks is that check, in seconds.**
+Those students need help, and the numbers somebody picked hid it. The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. **Lucky Marks is that check, in seconds.**
 
 ![Two real questions, and a shortcut that gets full marks on each](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/8-real-students.jpg)
 
@@ -38,7 +38,7 @@ It is for anyone who writes questions where only the answer is seen: teachers, q
 ## Try it in 60 seconds, no login
 
 1. Open [lucky-marks.vercel.app](https://lucky-marks.vercel.app) and watch 64 answers being marked.
-2. Click **What is (-8) - (-5)?** and watch the shortcut get caught.
+2. Click **What is (-8) - (-5)?** and watch a shortcut get full marks. Then see the pair of questions that catches it.
 3. Slide a ruler until every red tick is gone.
 4. Type a question of your own.
 
@@ -70,7 +70,7 @@ Asked to fix 16/64, where crossing out the sixes gives the right answer by luck,
 
 The jump from 29 to 39 is my favourite result. What even a strong AI was missing is the list of wrong methods, and a way to know it has finished. Lucky Marks brings both. (It should get all 39, because the same list marks it.)
 
-**Reading new questions.** Three sets of 20 questions it had never seen: 4 handled cleanly, then 12, then 18, as each round showed me what to fix. No wrong answer reached the screen in any round.
+**Reading new questions.** Three sets of 20 questions it had never seen: it handled 4, then 12, then 19 (18 of them cleanly), as each round showed me what to fix. No wrong answer reached the screen in any round.
 
 ## The two bugs that made it better
 
@@ -78,11 +78,11 @@ The jump from 29 to 39 is my favourite result. What even a strong AI was missing
 
 **It missed the one in the paper.** I typed (-8) - (-5) and it said "fair". The AI had not thought of that shortcut, so now code tries the minus-sign shortcuts itself. Then it taught me something: turn the question round to (-5) - (-8), and a student who only forgets the minus signs gets full marks. No single version catches both. Lucky Marks writes a pair.
 
-Every bug and every score is in the public [bug diary](https://github.com/samarthkumble/lucky-marks/blob/main/eval/DIARY.md).
+The bugs, and the scores good and bad, are in the public [bug diary](https://github.com/samarthkumble/lucky-marks/blob/main/eval/DIARY.md).
 
 ## What I am proud of
 
-- It flags both of those real questions. The first gets a pair. In the second, 15 becomes 18, so the answer is 5 and 9 - 3 no longer works.
+- It flags both of those real questions. The first gets a pair. In the second it catches one more shortcut, 15 - 9 = 6, and changing 15 to 18 breaks that and 9 - 3 as well. (No numbers can catch a student who cross-multiplies without understanding.)
 - When it is not sure, it stops.
 - Anyone can feel the problem in ten seconds and fix a question in sixty.
 

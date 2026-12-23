@@ -37,7 +37,7 @@ export function Results() {
       <p className="fine">Fixed means that no wrong method on our list still gets full marks. Small AI: Gemini 3.1 and 3.5 Flash-Lite, one question at a time. ChatGPT: shown as 6.3 Astra Medium, all {of} in one message. Each was run once.</p>
 
       <h3>Can it read your question?</h3>
-      <p>We wrote 20 questions the AI had never seen and ran them once. It read 18 cleanly and never showed a wrong answer. Our first version managed 4. One trap it missed was in (-9) - (-4), the same mistake that real students make above, so code now tries the minus-sign shortcuts itself.</p>
+      <p>We wrote 20 questions the AI had never seen and ran them once. It read 16, rightly refused 2 and never showed a wrong answer. Our first version managed 4. One trap it missed was in (-9) - (-4), the shortcut shown above, so code now tries the minus-sign shortcuts itself.</p>
       <p>Every score, including the bad ones, is in our <a href={`${REPO}/DIARY.md`}>bug diary</a>.</p>
     </section>
   );

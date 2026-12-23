@@ -75,7 +75,7 @@ export function Live({ play }: { play: (r: Reading) => void }) {
       </form>
       <p className="fine">Your question goes to Google Gemini to be read. Please leave out names and anything private.</p>
       {error && <p className="error" role="alert">{error}</p>}
-      {busy && <div className="trial" role="status"><p className="asked">{busy}</p><p className="wait"><span />AI is reading it. This usually takes about five seconds.</p></div>}
+      {busy && <div className="trial" role="status"><p className="asked">{busy}</p><p className="wait"><span />AI is reading it. This usually takes about ten seconds.</p></div>}
 
       {view && r && <div className="trial" ref={top}>
         {r.savedOn && <p className="tag">The AI could not answer just now, so this is a real reading we saved on {r.savedOn}. The code below still runs live.</p>}

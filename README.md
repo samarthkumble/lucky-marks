@@ -39,7 +39,7 @@ It happens to real students. In 20,964 real answers from the Eedi platform, 343 
 
 ## Results, good and bad
 
-**The finding.** Subtracting gets 45 of 64 real word problems right (70%). One of them also has a third number; without it, 44 of 63, still 70%. Random numbers of about the same size give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
+**The finding.** Subtracting gets 45 of 64 real word problems right (70%). One of them also has a third number; without it, 44 of 63, still 70%. Random pairs of about the same size that share a factor give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
 
 **39 faulty questions, five ways to fix them**
 
@@ -77,7 +77,7 @@ One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5
 
 ```bash
 npm install
-npm run dev            # the page. The three examples use saved readings without a key
+npm run dev            # the page. The four examples use saved readings without a key
 npm test               # 56 tests
 npm run prove -- 10000 # the second program against the engine
 npm run audit -- path/to/ASDiv.xml
