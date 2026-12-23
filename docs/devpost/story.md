@@ -78,7 +78,7 @@ My high school maths teacher tested a highest common factor question. She wrote 
 
 > "I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method."
 
-That is one teacher, not a trial. The trial comes next.
+(I corrected the spelling only.) That is one teacher, not a trial. The trial comes next.
 
 ## The two bugs that made it better
 

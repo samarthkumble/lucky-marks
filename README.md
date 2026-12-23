@@ -66,7 +66,7 @@ One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5
 
 ## What a teacher said
 
-The builder's high school maths teacher tested a highest common factor question and wrote (shared with her permission): "I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method." That is one teacher, not a trial.
+The builder's high school maths teacher tested a highest common factor question and wrote (shared with her permission, spelling corrected): "I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method." That is one teacher, not a trial.
 
 ## What it cannot do
 
