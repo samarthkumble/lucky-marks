@@ -217,7 +217,7 @@ export function App() {
             <ul>
               <li>"Caught" means caught among the wrong methods we tried. Children invent others.</li>
               <li>A one-step sum that code finds can also be the last step of right working, so a teacher should look at each one.</li>
-              <li>It does not say how many students use each method, and it has been tested on data, not yet in a classroom.</li>
+              <li>It does not say how many students use each method, and only one teacher has tried it so far. It has not been used in a class yet.</li>
               <li>It only works for questions answered from their numbers. It never sees or marks a student.</li>
             </ul>
             <p>The idea of making this check comes from researchers (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>

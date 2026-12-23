@@ -72,6 +72,14 @@ The jump from 29 to 39 is my favourite result. What even a strong AI was missing
 
 **Reading new questions.** Three sets of 20 questions it had never seen: it handled 4, then 12, then 19 (18 of them cleanly), as each round showed me what to fix. No wrong answer reached the screen in any round.
 
+## A teacher tried it
+
+My high school maths teacher tested a highest common factor question. She wrote to me, and said I could share it:
+
+> "I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method."
+
+That is one teacher, not a trial. The trial comes next.
+
 ## The two bugs that made it better
 
 **It got lucky too.** For the median of 3, 7 and 8, the AI wrote "take the second number". Right, but only because the numbers were already in order. That was the exact fault I was hunting, inside my own tool. So now a second reading must agree on other numbers.
@@ -95,7 +103,7 @@ A right answer is weak evidence. That is true for a student, for an AI, and for 
 - It judges questions, never students. Nothing you type is stored by me. It goes to Google Gemini to be read, so the page asks people to leave out names.
 - "Fair" means fair against the wrong methods it tried. It can miss one (it found 5 of 7 known traps in my last unseen test), and a shortcut it flags can also be part of right working. So a teacher should look at each result.
 - It works for questions answered from their numbers, not proofs, drawings or essays.
-- So far it has been tested on real questions, not yet with teachers in a classroom.
+- So far it has been tested on real questions and tried by one teacher. It has not been used in a class yet.
 
 ## What's next
 

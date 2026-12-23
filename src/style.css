@@ -88,6 +88,8 @@ main>.opening{background:var(--desk);color:#fff;display:grid;gap:2.5rem clamp(2r
 .paper .ask{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:500;letter-spacing:-.03em;min-height:3.9rem;display:flex;align-items:center;gap:.4em}.paper .hand{font-size:2.1rem;font-weight:700;line-height:1.3}
 .paper .pen{position:absolute;right:1.5rem;top:7.2rem;width:4.6rem}.paper b{font-weight:650;font-size:1.6rem;letter-spacing:-.03em}.paper .go{margin-top:auto}
 
+.results blockquote{margin:1.4rem 0 0;padding-left:1.2rem;border-left:4px solid var(--yellow);max-width:44rem;font-size:clamp(1.2rem,2.1vw,1.55rem);line-height:1.42;font-weight:500;letter-spacing:-.02em;color:#fff}
+
 /* 3. The bench */
 .turn{--sq:1.75rem;background:linear-gradient(#e3e8ed 1px,transparent 1px) 0 0/var(--sq) var(--sq),linear-gradient(90deg,#e3e8ed 1px,transparent 1px) 0 0/var(--sq) var(--sq),var(--book)}
 .pick{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-top:2rem;border-bottom:1.5px solid var(--text)}.pick button{border:0;border-radius:0;background:none;padding:.4rem 0;min-height:2.9rem;color:var(--soft);font-weight:500;font-size:1rem;white-space:nowrap}.pick button:hover{color:var(--text)}.pick [aria-pressed=true]{color:var(--text);font-weight:650;box-shadow:0 -4px 0 var(--yellow) inset}

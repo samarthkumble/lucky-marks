@@ -64,13 +64,17 @@ Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines wo
 
 One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. One it missed was in (-9) - (-4); code now tries that shortcut itself. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and `npm run eval -- read3 https://your-site` runs a test against your own copy.
 
+## What a teacher said
+
+The builder's high school maths teacher tested a highest common factor question and wrote (shared with her permission): "I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method." That is one teacher, not a trial.
+
 ## What it cannot do
 
 - "Caught" means caught among the methods we tried. Children invent others.
 - A one-step sum found by code can also be the last step of right working, so a teacher should look at each one.
 - It does not say how many children use each wrong method. We found no source saying that subtracting is a common mistake for this topic, so we call it a shortcut.
 - It works for questions answered from their numbers: no proofs, drawings or essays.
-- It has been tested on real questions, not yet with teachers in a classroom.
+- It has been tested on real questions and tried by one teacher. It has not been used in a class yet.
 - It never sees or marks a student, and nothing you type is stored by us. Typed questions go to Google Gemini.
 
 ## Run it

@@ -38,7 +38,10 @@ export function Results() {
 
       <h3>Can it read your question?</h3>
       <p>We wrote 20 questions the AI had never seen and ran them once. It read 16, rightly refused 2 and never showed a wrong answer. Our first version managed 4. One trap it missed was in (-9) - (-4), the shortcut shown above, so code now tries the minus-sign shortcuts itself.</p>
-      <p>Every score, including the bad ones, is in our <a href={`${REPO}/DIARY.md`}>bug diary</a>.</p>
+      <h3>What a teacher said</h3>
+      <blockquote>I used your application, it's great. I tried HCF concept question and it helped me identify variable in which students won't misunderstand the method.</blockquote>
+      <p className="fine">From Samarth's high school maths teacher, who tested a highest common factor question. Shared with her permission. One teacher, not a trial.</p>
+      <p>The bugs, and the scores good and bad, are in our <a href={`${REPO}/DIARY.md`}>bug diary</a>.</p>
     </section>
   );
 }
