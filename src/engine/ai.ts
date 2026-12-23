@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { check, keepsRules, sameMethod, envOf, original, screen, simpleSums, type Question, type Rejected, type Slot } from './check.js';
 import { FUNCTIONS, parse, tryRun } from './lang.js';
 
+const short = (s: string) => (s.length > 80 ? `${s.slice(0, 77).replace(/\s+\S*$/, '')}...` : s);
 const name = z.string().regex(/^[a-z]$/);
 const n = z.union([z.string(), z.number()]).transform(String).refine((s) => /^-?\d{1,6}(\.\d{1,3})?$/.test(s), 'not a plain number');
 export const Reply = z.object({
@@ -14,11 +15,11 @@ export const Reply = z.object({
   right: z.string().max(400).nullish(),
   /** Models sometimes send one rule as plain text. Rules we cannot read are dropped later. */
   rules: z.preprocess((r) => (typeof r === 'string' ? (r.trim() ? [r] : []) : r), z.array(z.string().max(120)).max(6).nullish()),
-  methods: z.array(z.object({ name: z.string().max(80), working: z.string().max(80), code: z.string().max(400) })).max(8).nullish(),
+  methods: z.array(z.object({ name: z.string().max(300).transform(short), working: z.string().max(300).transform(short), code: z.string().max(400) })).max(8).nullish(),
 });
 
-/** Small slips that do not change the meaning: ** for a power, × and ÷, a semicolon at the end. */
-export const tidy = (code: string) => code.trim().replace(/;+$/, '').replaceAll('**', '^').replace(/[×·]/g, '*').replaceAll('÷', '/').replace(/[−–]/g, '-').replaceAll('===', '==');
+/** Small slips that do not change the meaning: {a} for a, ** for a power, × and ÷, a semicolon at the end. */
+export const tidy = (code: string) => code.trim().replace(/;+$/, '').replace(/\{(\w+)\}/g, '$1').replaceAll('**', '^').replace(/[×·]/g, '*').replaceAll('÷', '/').replace(/[−–]/g, '-').replaceAll('===', '==');
 /** Uses the AI's range if it makes sense, or builds one around the number. */
 function mend(s: { name: string; value: string; min?: string | null; max?: string | null; step?: string | null }): Slot {
   const v = +s.value, places = (s.value.split('.')[1] ?? '').length, unit = 10 ** -places;
@@ -85,7 +86,7 @@ export function agrees(q: Question, reply: unknown): boolean {
 
 export const PROMPT = `You help a maths teacher test one QUESTION, not a student. You turn the question into a form that plain code can run, and you write down wrong methods that real school children are known to use on this topic.
 
-Methods are written in a tiny language. It has numbers, slots (single small letters), + - * / ^, < > <= >= == !=, if(test, yes, no), brackets, and only these functions: ${Object.keys(FUNCTIONS).join(', ')}.
+Methods are written in a tiny language. It has numbers, slots (single small letters, written a and not {a} inside a method), + - * / ^, < > <= >= == !=, if(test, yes, no), brackets, and only these functions: ${Object.keys(FUNCTIONS).join(', ')}.
 - bigger(x, y) gives "left", "right" or "equal": use it for "which is bigger" questions.
 - tail(x) is the part after the decimal point read as a whole number. places(x) is how many digits are after the point.
 - cancel(a, b) crosses out a digit that top and bottom share.

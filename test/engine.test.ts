@@ -162,7 +162,7 @@ describe('traps the AI misses', () => {
 
 describe('small slips and second readings', () => {
   const ask = (o: object, typed: string) => accept({ ok: true, topic: 't', rules: [], methods: [{ name: 'x', working: '', code: 'a + 1' }], ...o }, typed).question;
-  it('reads ** as a power, and × ÷ as times and divide', () => { expect(tidy('a ** 2;')).toBe('a ^ 2'); expect(tidy('a × b ÷ c')).toBe('a * b / c'); });
+  it('reads ** as a power, and × ÷ as times and divide', () => { expect(tidy('a ** 2;')).toBe('a ^ 2'); expect(tidy('a × b ÷ c')).toBe('a * b / c'); expect(tidy('({a} + {b}) / 2')).toBe('(a + b) / 2'); });
   it('builds a range when the AI forgets one or sends nonsense', () => {
     const q = ask({ text: 'What is {a} squared?', slots: [{ name: 'a', value: 3 }], right: 'a ** 2' }, 'What is 3 squared?'), s = q.slots[0]!;
     expect(+s.min).toBeLessThan(3); expect(+s.max).toBeGreaterThan(3); expect(repair(q)).not.toBeNull();
