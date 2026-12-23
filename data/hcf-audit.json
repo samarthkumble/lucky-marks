@@ -1,0 +1,650 @@
+{
+ "source": "ASDiv, Miao, Liang and Su, ACL 2020, https://github.com/chaochun/nlu-asdiv-dataset, CC BY-NC 4.0",
+ "questions": 64,
+ "skippedBecauseTheyAskSomethingElse": 3,
+ "subtractGetsFullMarks": 45,
+ "smallerNumberGetsFullMarks": 18,
+ "anyLucky": 51,
+ "distinctPairs": 43,
+ "distinctPairsSubtract": 25,
+ "chance": {
+  "pairs": 621,
+  "subtract": 140,
+  "note": "all pairs from 4 to 60 that share a factor"
+ },
+ "rows": [
+  {
+   "id": "nluds-0969",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 16,
+   "answer": 4,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-0971",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 18,
+   "answer": 6,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-0972",
+   "site": "ixl.com",
+   "a": 10,
+   "b": 15,
+   "answer": 5,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-0973",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 15,
+   "answer": 3,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-0974",
+   "site": "ixl.com",
+   "a": 7,
+   "b": 14,
+   "answer": 7,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-0975",
+   "site": "ixl.com",
+   "a": 9,
+   "b": 15,
+   "answer": 3,
+   "lucky": []
+  },
+  {
+   "id": "nluds-0976",
+   "site": "ixl.com",
+   "a": 9,
+   "b": 18,
+   "answer": 9,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-0980",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 20,
+   "answer": 4,
+   "lucky": []
+  },
+  {
+   "id": "nluds-1188",
+   "site": "ixl.com",
+   "a": 6,
+   "b": 12,
+   "answer": 6,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1189",
+   "site": "ixl.com",
+   "a": 4,
+   "b": 20,
+   "answer": 4,
+   "lucky": [
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1190",
+   "site": "ixl.com",
+   "a": 7,
+   "b": 14,
+   "answer": 7,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1191",
+   "site": "ixl.com",
+   "a": 15,
+   "b": 20,
+   "answer": 5,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1192",
+   "site": "ixl.com",
+   "a": 8,
+   "b": 16,
+   "answer": 8,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1193",
+   "site": "ixl.com",
+   "a": 26,
+   "b": 39,
+   "answer": 13,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1194",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 16,
+   "answer": 4,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1195",
+   "site": "ixl.com",
+   "a": 27,
+   "b": 45,
+   "answer": 9,
+   "lucky": []
+  },
+  {
+   "id": "nluds-1196",
+   "site": "ixl.com",
+   "a": 33,
+   "b": 44,
+   "answer": 11,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1197",
+   "site": "ixl.com",
+   "a": 10,
+   "b": 15,
+   "answer": 5,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1198",
+   "site": "ixl.com",
+   "a": 8,
+   "b": 20,
+   "answer": 4,
+   "lucky": []
+  },
+  {
+   "id": "nluds-1199",
+   "site": "ixl.com",
+   "a": 8,
+   "b": 16,
+   "answer": 8,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1200",
+   "site": "ixl.com",
+   "a": 12,
+   "b": 18,
+   "answer": 6,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1201",
+   "site": "ixl.com",
+   "a": 7,
+   "b": 14,
+   "answer": 7,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1202",
+   "site": "ixl.com",
+   "a": 4,
+   "b": 6,
+   "answer": 2,
+   "lucky": [
+    "subtract",
+    "two"
+   ]
+  },
+  {
+   "id": "nluds-1203",
+   "site": "ixl.com",
+   "a": 5,
+   "b": 10,
+   "answer": 5,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1204",
+   "site": "ixl.com",
+   "a": 6,
+   "b": 16,
+   "answer": 2,
+   "lucky": [
+    "divide",
+    "two"
+   ]
+  },
+  {
+   "id": "nluds-1205",
+   "site": "quizlet.com",
+   "a": 16,
+   "b": 24,
+   "answer": 8,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1209",
+   "site": "quizlet.com",
+   "a": 72,
+   "b": 90,
+   "answer": 18,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1210",
+   "site": "projectmaths.ie",
+   "a": 9,
+   "b": 18,
+   "answer": 9,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1211",
+   "site": "projectmaths.ie",
+   "a": 12,
+   "b": 18,
+   "answer": 6,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-1212",
+   "site": "projectmaths.ie",
+   "a": 12,
+   "b": 20,
+   "answer": 4,
+   "lucky": []
+  },
+  {
+   "id": "nluds-1213",
+   "site": "projectmaths.ie",
+   "a": 8,
+   "b": 16,
+   "answer": 8,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-1214",
+   "site": "projectmaths.ie",
+   "a": 30,
+   "b": 48,
+   "answer": 6,
+   "lucky": []
+  },
+  {
+   "id": "nluds-1215",
+   "site": "projectmaths.ie",
+   "a": 32,
+   "b": 40,
+   "answer": 8,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2013",
+   "site": "home.d47.org",
+   "a": 16,
+   "b": 20,
+   "answer": 4,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2014",
+   "site": "home.d47.org",
+   "a": 6,
+   "b": 10,
+   "answer": 2,
+   "lucky": [
+    "two"
+   ]
+  },
+  {
+   "id": "nluds-2017",
+   "site": "home.d47.org",
+   "a": 8,
+   "b": 16,
+   "answer": 8,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2018",
+   "site": "home.d47.org",
+   "a": 7,
+   "b": 14,
+   "answer": 7,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2020",
+   "site": "home.d47.org",
+   "a": 9,
+   "b": 18,
+   "answer": 9,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2022",
+   "site": "home.d47.org",
+   "a": 6,
+   "b": 9,
+   "answer": 3,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2023",
+   "site": "home.d47.org",
+   "a": 18,
+   "b": 20,
+   "answer": 2,
+   "lucky": [
+    "subtract",
+    "two"
+   ]
+  },
+  {
+   "id": "nluds-2025",
+   "site": "home.d47.org",
+   "a": 6,
+   "b": 15,
+   "answer": 3,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2029",
+   "site": "slideshare.net",
+   "a": 30,
+   "b": 120,
+   "answer": 30,
+   "lucky": [
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2033",
+   "site": "khanacademy.org",
+   "a": 13,
+   "b": 39,
+   "answer": 13,
+   "lucky": [
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2036",
+   "site": "khanacademy.org",
+   "a": 27,
+   "b": 54,
+   "answer": 27,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2039",
+   "site": "khanacademy.org",
+   "a": 33,
+   "b": 44,
+   "answer": 11,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2042",
+   "site": "khanacademy.org",
+   "a": 42,
+   "b": 86,
+   "answer": 2,
+   "lucky": [
+    "divide",
+    "two"
+   ]
+  },
+  {
+   "id": "nluds-2044",
+   "site": "khanacademy.org",
+   "a": 63,
+   "b": 81,
+   "answer": 9,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2045",
+   "site": "khanacademy.org",
+   "a": 72,
+   "b": 90,
+   "answer": 18,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2047",
+   "site": "khanacademy.org",
+   "a": 12,
+   "b": 18,
+   "answer": 6,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2055",
+   "site": "ixl.com",
+   "a": 10,
+   "b": 15,
+   "answer": 5,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2057",
+   "site": "ixl.com",
+   "a": 32,
+   "b": 48,
+   "answer": 16,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2059",
+   "site": "ixl.com",
+   "a": 10,
+   "b": 15,
+   "answer": 5,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2078",
+   "site": "cram.com",
+   "a": 20,
+   "b": 40,
+   "answer": 20,
+   "lucky": [
+    "subtract",
+    "smaller"
+   ]
+  },
+  {
+   "id": "nluds-2079",
+   "site": "onlinemathlearning.com",
+   "a": 36,
+   "b": 44,
+   "answer": 4,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2080",
+   "site": "onlinemathlearning.com",
+   "a": 72,
+   "b": 90,
+   "answer": 18,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2081",
+   "site": "onlinemathlearning.com",
+   "a": 448,
+   "b": 616,
+   "answer": 56,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2084",
+   "site": "slideshare.net",
+   "a": 72,
+   "b": 90,
+   "answer": 18,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2085",
+   "site": "slideshare.net",
+   "a": 16,
+   "b": 24,
+   "answer": 8,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2086",
+   "site": "slideshare.net",
+   "a": 30,
+   "b": 50,
+   "answer": 10,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2088",
+   "site": "kellermath.blogspot.tw",
+   "a": 45,
+   "b": 60,
+   "answer": 15,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2089",
+   "site": "kellermath.blogspot.tw",
+   "a": 48,
+   "b": 72,
+   "answer": 24,
+   "lucky": [
+    "subtract"
+   ]
+  },
+  {
+   "id": "nluds-2090",
+   "site": "kellermath.blogspot.tw",
+   "a": 440,
+   "b": 840,
+   "answer": 40,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2091",
+   "site": "kellermath.blogspot.tw",
+   "a": 30,
+   "b": 42,
+   "answer": 6,
+   "lucky": []
+  },
+  {
+   "id": "nluds-2093",
+   "site": "tutorvista.com",
+   "a": 60,
+   "b": 72,
+   "answer": 12,
+   "lucky": [
+    "subtract"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest';
+import { run, tryRun, parse } from '../src/engine/lang.js';
+import { Rat } from '../src/engine/rational.js';
+import { check, cover, original, repair, screen, sheet, type Question } from '../src/engine/check.js';
+import { READY } from '../src/engine/library.js';
+import { accept } from '../src/engine/ai.js';
+
+const env = (o: Record<string, string | number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Rat.of(v)]));
+const val = (src: string, o = {}) => String(run(src, env(o)));
+const ready = (id: string) => READY.find((r) => r.id === id)!;
+
+describe('the language of methods', () => {
+  it('is exact', () => { expect(val('0.1 + 0.2 == 0.3')).toBe('1'); expect(val('1 / 3 + 1 / 6')).toBe('1/2'); });
+  it('follows the order of operations', () => { expect(val('2 + 2 * 2')).toBe('6'); expect(val('-2 ^ 2')).toBe('-4'); expect(val('2 ^ 3 ^ 2')).toBe('512'); expect(val('10 - 3 - 2')).toBe('5'); });
+  it('knows school functions', () => {
+    expect(val('gcd(12, 18)')).toBe('6'); expect(val('lcm(4, 6)')).toBe('12'); expect(val('cancel(16, 64)')).toBe('1/4');
+    expect(val('tail(0.45)')).toBe('45'); expect(val('tail(0.05)')).toBe('5'); expect(val('places(0.6)')).toBe('1');
+    expect(val('floor(-1 / 2)')).toBe('-1'); expect(val('ceil(5 / 2)')).toBe('3'); expect(val('mod(-1, 5)')).toBe('4');
+    expect(run('bigger(0.6, 0.45)', {})).toBe('left');
+  });
+  it('gets stuck instead of guessing', () => { for (const s of ['1 / 0', 'cancel(12, 34)', 'gcd(1.5, 2)', 'zz + 1', '"a" + 1']) expect(tryRun(s, {})).toBeNull(); });
+  it('cannot reach anything outside', () => {
+    for (const s of ['constructor(1)', 'toString()', '__proto__', 'process.exit()', 'a = 1', 'fetch("x")', '[1]', '`x`', 'constructor', 'hasOwnProperty("a")'])
+      expect(() => run(s, {}), s).toThrow();
+  });
+  it('stops huge numbers and deep nesting', () => {
+    expect(tryRun('((9^20)^20)^20', {})).toBeNull(); expect(tryRun('2 ^ 21', {})).toBeNull();
+    expect(() => parse('1+'.repeat(300) + '1')).toThrow(/too long/); expect(tryRun('('.repeat(150) + '1' + ')'.repeat(150), {})).not.toBeUndefined();
+  });
+});
+
+describe('lucky marks', () => {
+  it('16/64: crossing out the sixes gets full marks', () => {
+    const r = check(ready('cancel').question, original(ready('cancel').question));
+    expect(String(r.answer)).toBe('1/4'); expect(r.outcomes.find((o) => o.method.id === 'cross')!.lucky).toBe(true);
+  });
+  it('12 and 18: subtracting gets full marks', () => { const q = ready('hcf').question; expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.id)).toEqual(['subtract']); });
+  it('3 by 6: perimeter equals area', () => { const q = ready('area').question; expect(check(q, original(q)).outcomes.find((o) => o.method.id === 'perimeter')!.lucky).toBe(true); });
+  it('every ready question has at least one lucky method and passes its own screening', () => {
+    for (const { id, question: q } of READY) { expect(check(q, original(q)).lucky, id).toBeGreaterThan(0); expect(screen(q).rejected.map((r) => r.reason), id).toEqual([]); }
+  });
+  it('the HCF worksheet gives a child who only subtracts full marks', () => {
+    const r = ready('hcf'); const rows = sheet(r.question, r.sheet!); expect(rows[0]!.method.id).toBe('subtract'); expect(rows[0]!.score).toBe(r.sheet!.length);
+  });
+});
+
+describe('repair', () => {
+  it('catches every tested method on every ready question, and keeps the rules', () => {
+    for (const { id, question: q } of READY) {
+      const f = repair(q)!; const again = check(q, f.numbers);
+      expect(again.lucky, id + JSON.stringify(f.numbers)).toBe(f.report.lucky);
+    }
+  });
+  it('agrees with brute force on the fewest lucky methods', () => {
+    const q = ready('area').question; let best = 99;
+    for (let a = 2; a <= 12; a++) for (let b = a; b <= 12; b++) best = Math.min(best, check(q, { a: `${a}`, b: `${b}` }).lucky);
+    expect(repair(q)!.report.lucky).toBe(best);
+  });
+});
+
+describe('screening methods written by an AI', () => {
+  const base = ready('area').question;
+  const ai = (code: string, name = code) => ({ id: name, name, working: '', code, source: 'ai' as const });
+  it('rejects the right method in disguise, twins, broken and stuck ones', () => {
+    const q: Question = { ...base, methods: [ai('b * a'), ai('a + b'), ai('b + a', 'twin'), ai('a +* b'), ai('cancel(a, b)'), ai('a ^ b')] };
+    const { kept, rejected } = screen(q);
+    expect(kept.map((x) => x.code)).toEqual(['a + b', 'a ^ b']);
+    expect(rejected.map((r) => r.reason.slice(0, 14))).toEqual(['is the right m', 'does the same ', 'cannot be read', 'gets stuck on ']);
+  });
+});
+
+describe('cover', () => {
+  it('finds two questions when one cannot catch everyone', () => {
+    const q = ready('decimals').question; expect(repair(q)!.report.lucky).toBe(1);
+    const c = cover(q); expect(c.sets).toHaveLength(2); expect(c.missed).toEqual([]);
+    for (const m of q.methods) expect(c.sets.some((n) => !check(q, n).outcomes.find((o) => o.method.id === m.id)!.lucky)).toBe(true);
+  });
+  it('covers every ready question', () => { for (const { id, question } of READY) expect(cover(question).missed.map((m) => m.id), id).toEqual([]); });
+});
+
+describe("reading the AI's reply", () => {
+  const typed = 'What is the area of a 3 cm by 6 cm rectangle?';
+  const good = { ok: true, text: 'What is the area of a {a} cm by {b} cm rectangle?', topic: 'Area', slots: [{ name: 'a', value: 3, min: 2, max: 12, step: 1 }, { name: 'b', value: '6', min: '2', max: '12', step: '1' }],
+    right: 'a * b', rules: ['a < b', 'nonsense(('], methods: [{ name: 'Perimeter', working: '', code: '2 * (a + b)' }, { name: 'Same', working: '', code: 'b * a' }] };
+  it('keeps good methods, drops bad ones and bad rules', () => { const r = accept(good, typed); expect(r.question.methods).toHaveLength(1); expect(r.rejected).toHaveLength(1); expect(r.question.rules).toEqual(['a < b']); });
+  it('stops when the AI rewrites the question', () => expect(() => accept({ ...good, text: 'Find the perimeter of a {a} cm by {b} cm rectangle.' }, typed)).toThrow(/changed the wording/));
+  it('stops when a number was changed', () => expect(() => accept({ ...good, slots: [{ ...good.slots[0], value: 4 }, good.slots[1]] }, typed)).toThrow(/changed the wording/));
+  it('passes on a polite refusal', () => expect(() => accept({ ok: false, why_not: 'This is an essay.' }, typed)).toThrow('This is an essay.'));
+  it('survives rubbish', () => { for (const x of [null, 'hi', {}, { ok: true }, { ...good, right: 'process.exit(1)' }]) expect(() => accept(x, typed)).toThrow(); });
+});

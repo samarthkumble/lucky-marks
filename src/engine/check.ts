@@ -1,0 +1,190 @@
+/** Which wrong methods get full marks on a question, and which numbers would catch them. */
+import { Rat } from './rational.js';
+import { parse, sameValue, tryRun, type Env, type Value } from './lang.js';
+
+export interface Slot { name: string; value: string; min: string; max: string; step: string }
+export interface Method {
+  id: string;
+  /** What the child does, in a few words: "Subtracts the numbers". */
+  name: string;
+  /** The child's working, with slots in braces: "{b} - {a}". */
+  working: string;
+  code: string;
+  source: 'library' | 'ai';
+}
+export interface Question {
+  /** The question with slots in braces: "What is the highest common factor of {a} and {b}?" */
+  text: string;
+  topic: string;
+  slots: Slot[];
+  /** The right method. */
+  right: string;
+  /** Rules the numbers must keep, for example "a < b". */
+  rules: string[];
+  methods: Method[];
+}
+export type Numbers = Record<string, string>;
+export interface Outcome { method: Method; answer: Value | null; lucky: boolean }
+export interface Report { answer: Value; outcomes: Outcome[]; lucky: number }
+
+export const envOf = (n: Numbers): Env => Object.fromEntries(Object.entries(n).map(([k, v]) => [k, Rat.of(v)]));
+export const original = (q: Question): Numbers => Object.fromEntries(q.slots.map((s) => [s.name, s.value]));
+export const fill = (t: string, n: Numbers) => t.replace(/\{(\w+)\}/g, (m, k: string) => n[k] ?? m);
+
+export function keepsRules(q: Question, env: Env): boolean {
+  return q.rules.every((r) => { const v = tryRun(r, env); return v instanceof Rat && v.n !== 0n; });
+}
+
+export function check(q: Question, n: Numbers): Report {
+  const env = envOf(n);
+  const answer = tryRun(q.right, env);
+  if (answer === null) throw new Error('The right method does not work on these numbers.');
+  const outcomes = q.methods.map((method) => {
+    const a = tryRun(method.code, env);
+    return { method, answer: a, lucky: a !== null && sameValue(a, answer) };
+  });
+  return { answer, outcomes, lucky: outcomes.filter((o) => o.lucky).length };
+}
+
+/** Every value a slot may take, nearest to the original first. */
+export function choices(s: Slot, limit = 60): string[] {
+  const min = Rat.of(s.min), max = Rat.of(s.max), step = Rat.of(s.step), v0 = Rat.of(s.value).toNumber();
+  if (step.n <= 0n || max.cmp(min) < 0) throw new Error(`bad range for ${s.name}`);
+  const places = Math.max(...[s.min, s.max, s.step, s.value].map((x) => (x.split('.')[1] ?? '').length));
+  const all: string[] = [];
+  for (let v = min, i = 0; v.cmp(max) <= 0 && i < 2000; v = v.add(step), i++) all.push(trim(v.toNumber().toFixed(places)));
+  return all.sort((a, b) => Math.abs(+a - v0) - Math.abs(+b - v0)).slice(0, limit);
+}
+const trim = (s: string) => (s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s);
+
+function* combos(q: Question, cap: number): Generator<Numbers> {
+  const lists = q.slots.map((s) => choices(s, q.slots.length <= 2 ? 60 : q.slots.length === 3 ? 24 : 11));
+  const idx = lists.map(() => 0);
+  let made = 0;
+  while (made++ < cap) {
+    yield Object.fromEntries(q.slots.map((s, i) => [s.name, lists[i]![idx[i]!]!]));
+    let k = 0;
+    while (k < idx.length && ++idx[k]! >= lists[k]!.length) idx[k++] = 0;
+    if (k === idx.length) return;
+  }
+}
+
+export interface Rejected { method: Method; reason: string }
+/** Keeps a method only if it runs, works on this question and really differs from the right one. */
+export function screen(q: Question): { kept: Method[]; rejected: Rejected[] } {
+  const envs: Env[] = [];
+  for (const n of combos(q, 4000)) { const e = envOf(n); if (keepsRules(q, e) && tryRun(q.right, e) !== null) envs.push(e); }
+  const home = envOf(original(q));
+  const seen = new Map<string, string>();
+  const kept: Method[] = [], rejected: Rejected[] = [];
+  for (const m of q.methods) {
+    const no = (reason: string) => rejected.push({ method: m, reason });
+    try { parse(m.code); } catch (e) { no(`cannot be read: ${(e as Error).message}`); continue; }
+    if (tryRun(m.code, home) === null) { no('gets stuck on this question'); continue; }
+    const print = envs.map((e) => { const v = tryRun(m.code, e); return v === null ? '?' : String(v); });
+    if (print.every((v, i) => v === String(tryRun(q.right, envs[i]!)))) { no('is the right method under another name'); continue; }
+    const key = print.join('|');
+    const twin = seen.get(key);
+    if (twin) { no(`does the same as "${twin}"`); continue; }
+    seen.set(key, m.name);
+    kept.push(m);
+  }
+  return { kept, rejected };
+}
+
+export interface Fix {
+  numbers: Numbers;
+  report: Report;
+  changed: number;
+  /** Every wrong method gives a different wrong answer, so the answer alone names the mistake. */
+  tellsApart: boolean;
+}
+/**
+ * The smallest change that catches the most wrong methods. Order: most caught, then a simple answer that every method can
+ * at least attempt, then fewest numbers changed, then wrong answers that differ from each other, then the nearest numbers.
+ */
+export function repair(q: Question, cap = 6000): Fix | null {
+  const home = original(q);
+  const wasInt = (() => { const a = tryRun(q.right, envOf(home)); return a instanceof Rat && a.isInt(); })();
+  let best: { fix: Fix; score: number[] } | null = null;
+  for (const n of combos(q, cap)) {
+    const env = envOf(n);
+    if (!keepsRules(q, env)) continue;
+    const a = tryRun(q.right, env);
+    if (a === null) continue;
+    const plain = !(a instanceof Rat) || !wasInt || a.isInt();
+    if (!plain) continue;
+    const dull = a instanceof Rat && a.isInt() && (a.n === 0n || a.n === 1n);
+    const r = check(q, n);
+    const wrong = r.outcomes.filter((o) => !o.lucky).map((o) => String(o.answer));
+    const same = wrong.length - new Set(wrong).size;
+    const changed = q.slots.filter((s) => !Rat.of(n[s.name]!).eq(Rat.of(home[s.name]!))).length;
+    const far = q.slots.reduce((t, s) => t + Math.abs(+n[s.name]! - +s.value) / (Math.abs(+s.value) || 1), 0);
+    const stuck = r.outcomes.filter((o) => o.answer === null).length;
+    const awkward = a instanceof Rat && a.d > 12n ? 1 : 0;
+    const score = [r.lucky, dull ? 1 : 0, stuck, awkward, changed, same, far];
+    if (!best || less(score, best.score)) best = { score, fix: { numbers: n, report: r, changed, tellsApart: same === 0 && r.lucky === 0 } };
+  }
+  return best?.fix ?? null;
+}
+function less(a: number[], b: number[]) {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! < b[i]!;
+  return false;
+}
+
+export interface SheetRow { method: Method; marks: boolean[]; score: number }
+/** One worksheet, one row per wrong method: how many marks would it collect? */
+export function sheet(q: Question, sets: Numbers[]): SheetRow[] {
+  const reports = sets.map((n) => check(q, n));
+  return q.methods.map((method, i) => {
+    const marks = reports.map((r) => r.outcomes[i]!.lucky);
+    return { method, marks, score: marks.filter(Boolean).length };
+  }).sort((a, b) => b.score - a.score);
+}
+
+export const show = (v: Value | null) => (v === null ? 'gets stuck' : v instanceof Rat ? pretty(v) : v);
+/** Finite decimals stay decimals when asked; everything else is a fraction. */
+export const pretty = (r: Rat, decimal = false) => (decimal && !r.isInt() && 10n ** 6n % r.d === 0n ? String(r.toNumber()) : r.toString());
+
+/**
+ * Some topics cannot be tested with one question: "more digits is bigger" and "fewer digits is bigger" cover both answers.
+ * Finds the smallest set of questions (up to three) in which every wrong method fails at least once.
+ */
+export function cover(q: Question, cap = 6000): { sets: Numbers[]; missed: Method[] } {
+  const full = (1 << q.methods.length) - 1;
+  const byMask = new Map<number, { n: Numbers; far: number }>();
+  const home = original(q);
+  for (const n of combos(q, cap)) {
+    const env = envOf(n);
+    if (!keepsRules(q, env) || tryRun(q.right, env) === null) continue;
+    const mask = check(q, n).outcomes.reduce((t, o, i) => (o.lucky ? t : t | (1 << i)), 0);
+    const far = q.slots.reduce((t, s) => t + Math.abs(+n[s.name]! - +home[s.name]!) / (Math.abs(+home[s.name]!) || 1), 0)
+      + q.slots.filter((s) => n[s.name] !== home[s.name]).length;
+    const old = byMask.get(mask);
+    if (!old || far < old.far) byMask.set(mask, { n, far });
+  }
+  const all = [...byMask].map(([mask, v]) => ({ mask, ...v }));
+  let best: { mask: number; sets: Numbers[]; far: number } = { mask: 0, sets: [], far: 0 };
+  const count = (x: number) => { let c = 0; for (; x; x &= x - 1) c++; return c; };
+  const consider = (...xs: typeof all) => {
+    const mask = xs.reduce((t, x) => t | x.mask, 0), far = xs.reduce((t, x) => t + x.far, 0);
+    const c = count(mask) - count(best.mask);
+    if (c > 0 || (c === 0 && xs.length === best.sets.length && far < best.far)) best = { mask, sets: xs.map((x) => x.n), far };
+  };
+  for (const a of all) consider(a);
+  if (best.mask !== full) for (const a of all) for (const b of all) consider(a, b);
+  if (best.mask !== full) for (const a of all) for (const b of all) for (const c of all) consider(a, b, c);
+  return { sets: best.sets, missed: q.methods.filter((_, i) => !(best.mask & (1 << i))) };
+}
+
+/** The next numbers when one slot is nudged up or down, skipping any that break the rules. */
+export function nudge(q: Question, n: Numbers, slot: string, dir: 1 | -1): Numbers {
+  const s = q.slots.find((x) => x.name === slot)!;
+  const list = choices(s, 2000).sort((a, b) => +a - +b);
+  let i = list.findIndex((v) => Rat.of(v).eq(Rat.of(n[slot]!)));
+  for (i += dir; i >= 0 && i < list.length; i += dir) {
+    const next = { ...n, [slot]: list[i]! }, env = envOf(next);
+    if (keepsRules(q, env) && tryRun(q.right, env) !== null) return next;
+  }
+  return n;
+}
