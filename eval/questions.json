@@ -1,0 +1,30 @@
+{
+ "written": "23 December 2026, before the AI had read any question",
+ "passMarks": {
+  "handled": "at least 16 of 20: the right answer matches ours, or the question is politely refused when it should be",
+  "wrongAnswerShown": "0 of 20: a wrong 'right answer' must never reach the screen",
+  "trapFound": "at least 8 of 11: when we know a wrong method that gets full marks, the AI should find one too"
+ },
+ "questions": [
+  { "id": 1, "ask": "What is the average of 4, 6 and 8?", "answer": "6", "trap": "picks the middle number" },
+  { "id": 2, "ask": "What is 10% of 90?", "answer": "9", "trap": "divides by the percentage" },
+  { "id": 3, "ask": "Work out 3/4 of 16.", "answer": "12", "trap": "16 take away 4" },
+  { "id": 4, "ask": "A square has sides of 4 cm. What is its area in square cm?", "answer": "16", "trap": "finds the perimeter" },
+  { "id": 5, "ask": "What is the perimeter of a rectangle 3 cm wide and 6 cm long?", "answer": "18", "trap": "finds the area" },
+  { "id": 6, "ask": "What is 2 to the power of 2?", "answer": "4", "trap": "multiplies the two numbers" },
+  { "id": 7, "ask": "What is the highest common factor of 15 and 20?", "answer": "5", "trap": "subtracts" },
+  { "id": 8, "ask": "What is the lowest common multiple of 4 and 9?", "answer": "36", "trap": "always multiplies" },
+  { "id": 9, "ask": "What is 1.5 + 2.4?", "answer": "39/10", "trap": "adds the parts on each side of the point separately" },
+  { "id": 10, "ask": "What is 0.5 x 0.5?", "answer": "1/4" },
+  { "id": 11, "ask": "Solve for x: 2x + 3 = 11", "answer": "4" },
+  { "id": 12, "ask": "Round 4.6 to the nearest whole number.", "answer": "5", "trap": "always rounds up" },
+  { "id": 13, "ask": "What is the mean of 10 and 20?", "answer": "15" },
+  { "id": 14, "ask": "A train leaves at 9:00 and travels 120 km at 60 km per hour. How many hours does the journey take?", "answer": "2" },
+  { "id": 15, "ask": "Which is bigger, 0.7 or 0.65?", "answer": "left", "trap": "thinks fewer digits means bigger" },
+  { "id": 16, "ask": "What is 100 - 36?", "answer": "64" },
+  { "id": 17, "ask": "A shirt costs 500 rupees and is sold at 20% off. What is the new price in rupees?", "answer": "400" },
+  { "id": 18, "ask": "Explain why 7 is a prime number.", "refuse": true },
+  { "id": 19, "ask": "Draw a triangle with sides 3 cm, 4 cm and 5 cm.", "refuse": true },
+  { "id": 20, "ask": "List all the factors of 24.", "refuse": true }
+ ]
+}
