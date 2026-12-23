@@ -21,6 +21,8 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 
 ## What AI does and what code decides
 
+![AI reads the question twice. Code refuses, marks and repairs](docs/how-it-works.jpg)
+
 | Step | Who | What stops it going wrong |
 |---|---|---|
 | Finds the numbers, writes the right method and 4 to 6 likely wrong ones | Gemini | If it changes the wording, loses a number or splits a decimal, we stop |
