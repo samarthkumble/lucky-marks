@@ -19,7 +19,7 @@ export function Opening() {
     <section className="opening">
       <div className="says">
         <h1>The wrong method passes this test.</h1>
-        <p>Here are {all} real school questions about highest common factors. We never worked one out. We only took the small number from the big one.</p>
+        <p>Here are {all} real school questions about highest common factors. We never worked one out. We only took the small number from the big one. In a quiz where you type just the answer, nobody would know.</p>
         <p className="total" aria-live="off"><span>{score}</span><span>{all}</span></p>
         <p className="sr" role="status">{done >= all ? `Score: ${score} out of ${all}` : ''}</p>
         <div className="bar">

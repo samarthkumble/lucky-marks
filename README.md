@@ -4,6 +4,8 @@
 
 Take 64 real school questions about highest common factors. Never work one out. Just subtract the small number from the big one. You score **45 out of 64**.
 
+In an online quiz or a multiple-choice test, a child gives only the answer. Nobody sees the steps, so no teacher and no AI can spot the wrong method. Only the question can catch it.
+
 Some maths questions give full marks to a wrong method. Lucky Marks finds them, shows which wrong methods get through, and changes the numbers as little as it can so that they fail.
 
 **Try it:** https://lucky-marks.vercel.app (no login)
