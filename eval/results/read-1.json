@@ -1,0 +1,8 @@
+{
+ "when": "2026-12-23T13:28:40.957Z",
+ "note": "First run ever. Missed the pass mark badly: 16 replies were refused by our own format check. No wrong answer was shown.",
+ "model": "gemini-3.5-flash-lite first, then fallbacks",
+ "total": { "handled": 4, "of": 20, "wrongAnswerShown": 0, "trapFound": 0, "trapOf": 11, "methodsKept": 5, "methodsRejected": 0 },
+ "handled": [11, 18, 19, 20],
+ "refusedByFormatCheck": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17]
+}

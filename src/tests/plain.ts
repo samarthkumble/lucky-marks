@@ -1,6 +1,6 @@
 /**
  * Plain AI against ours, on the same faulty questions and marked by the same wrong methods.
- * The questions: every different real HCF pair that lets a wrong method through (numbers up to 60), plus 14 from other topics.
+ * The questions: every different real HCF pair that lets a wrong method through (numbers up to 60), plus 13 from other topics.
  * Two plain versions: the AI is told only that wrong methods get through, or it is also given the list of wrong methods.
  */
 import audit from '../../data/hcf-audit.json';

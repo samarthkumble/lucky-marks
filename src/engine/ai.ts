@@ -21,7 +21,11 @@ export class NotReadable extends Error { override name = 'NotReadable'; }
 
 export function accept(raw: unknown, typed: string): Read {
   const p = Reply.safeParse(raw);
-  if (!p.success) throw new NotReadable('The AI sent something we could not read. Try again.');
+  if (!p.success) {
+    // Only the place and the kind of problem, never the question.
+    console.error('shape', p.error.issues.slice(0, 4).map((i) => `${i.path.join('.')}: ${i.message}`).join(' | '));
+    throw new NotReadable('The AI sent something we could not read. Try again.');
+  }
   const r = p.data;
   if (!r.ok) throw new NotReadable(r.why_not || 'This does not look like a question with one answer worked out from numbers.');
   if (!r.text || !r.slots?.length || !r.right || !r.methods?.length) throw new NotReadable('The AI did not finish. Try again.');
