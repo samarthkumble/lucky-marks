@@ -12,7 +12,8 @@ export const Reply = z.object({
   topic: z.string().max(60).nullish(),
   slots: z.array(z.object({ name, value: n, min: n, max: n, step: n })).max(5).nullish(),
   right: z.string().max(400).nullish(),
-  rules: z.array(z.string().max(120)).max(6).nullish(),
+  /** Models sometimes send one rule as plain text. Rules we cannot read are dropped later. */
+  rules: z.preprocess((r) => (typeof r === 'string' ? (r.trim() ? [r] : []) : r), z.array(z.string().max(120)).max(6).nullish()),
   methods: z.array(z.object({ name: z.string().max(80), working: z.string().max(80), code: z.string().max(400) })).max(8).nullish(),
 });
 
@@ -60,7 +61,7 @@ Everything is exact: 1/3 stays 1/3. There are no loops and no words except "left
 
 Return JSON:
 {"ok": true, "text": the question word for word with each number that matters replaced by a slot like {a}, "topic": short name,
- "slots": [{"name":"a","value":"12","min":"2","max":"60","step":"1"}], "right": the correct method, "rules": things the numbers must keep so the question still makes sense, like "a < b",
+ "slots": [{"name":"a","value":"12","min":"2","max":"60","step":"1"}], "right": the correct method, "rules": ["a < b"] (a list of things the numbers must keep so the question still makes sense, in the same tiny language, or []),
  "methods": [{"name": what the child does in a few plain words, "working": the child's working with slots in braces, "code": the wrong method}]}
 
 Rules:

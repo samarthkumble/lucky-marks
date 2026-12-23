@@ -85,6 +85,7 @@ describe("reading the AI's reply", () => {
   const good = { ok: true, text: 'What is the area of a {a} cm by {b} cm rectangle?', topic: 'Area', slots: [{ name: 'a', value: 3, min: 2, max: 12, step: 1 }, { name: 'b', value: '6', min: '2', max: '12', step: '1' }],
     right: 'a * b', rules: ['a < b', 'nonsense(('], methods: [{ name: 'Perimeter', working: '', code: '2 * (a + b)' }, { name: 'Same', working: '', code: 'b * a' }] };
   it('keeps good methods, drops bad ones and bad rules', () => { const r = accept(good, typed); expect(r.question.methods).toHaveLength(1); expect(r.rejected).toHaveLength(1); expect(r.question.rules).toEqual(['a < b']); });
+  it('accepts one rule sent as plain text', () => { expect(accept({ ...good, rules: 'a < b' }, typed).question.rules).toEqual(['a < b']); expect(accept({ ...good, rules: '' }, typed).question.rules).toEqual([]); });
   it('stops when the AI rewrites the question', () => expect(() => accept({ ...good, text: 'Find the perimeter of a {a} cm by {b} cm rectangle.' }, typed)).toThrow(/changed the wording/));
   it('stops when a number was changed', () => expect(() => accept({ ...good, slots: [{ ...good.slots[0], value: 4 }, good.slots[1]] }, typed)).toThrow(/changed the wording/));
   it('passes on a polite refusal', () => expect(() => accept({ ok: false, why_not: 'This is an essay.' }, typed)).toThrow('This is an essay.'));
