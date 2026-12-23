@@ -10,10 +10,10 @@ Now ask her (-5) - (-8). She thinks the same thing: 8 minus 5 is 3, so -3. This 
 
 Researchers studied 20,964 real answers from students on Eedi, a maths platform for schools. In 343 of them, the answer was right and the thinking was wrong. I call those lucky marks. **Just two questions account for 71% of them** ([Imran and Bulathwela, 2026](https://arxiv.org/abs/2605.23925)).
 
-| Question | A shortcut that works here | Lucky marks |
+| Question | Lucky marks | A shortcut that works here |
 |---|---|---|
-| (-8) - (-5) | 8 - 5 is 3, then a minus, without knowing why | 138 |
-| ?/10 = 9/15 | 9 - 3 happens to be 6 | 107 |
+| (-8) - (-5) | **138** | 8 - 5 is 3, so -3 |
+| ?/10 = 9/15 | **107** | 9 - 3 happens to be 6 |
 
 The fault is not in the students. It is in the numbers somebody picked. The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. **Lucky Marks is that check, in seconds.**
 
@@ -44,12 +44,11 @@ It is for anyone who writes questions where only the answer is seen: teachers, q
 
 ## AI guesses. Code decides. A teacher has the last word.
 
-| Step | Who |
-|---|---|
-| Finds the numbers, writes the right method and 4 to 6 wrong ones | Google Gemini |
-| Reads the question again without seeing the first reading. Both must agree on up to 600 other versions, or it stops. If the second reading is unavailable, the page says so | Gemini, checked by code |
-| Marks every method with exact fractions, and adds the simple shortcuts the AI missed | Code |
-| Finds the smallest change that catches them all and keeps the answer simple | Code |
+- **AI reads.** Google Gemini finds the numbers, writes the right method and guesses 4 to 6 wrong ones.
+- **AI reads again.** It does not see its first reading. Both must agree on up to 600 other versions, or it stops. If the second reading is unavailable, the page says so.
+- **Code marks.** It runs every method with exact fractions, and adds the simple shortcuts the AI missed.
+- **Code repairs.** It finds the smallest change that catches them all and keeps the answer simple.
+- **A teacher decides** whether to use the question.
 
 Code gives the verdict, using the AI's guesses and its own. The AI writes its methods in a tiny language I made, with no loops and no way to reach anything outside, so running what it wrote is safe.
 
@@ -62,12 +61,12 @@ Built with React, TypeScript and Vite on Vercel. 56 automated tests, and a secon
 | Who | Fixed |
 |---|---|
 | Small AI (Gemini Flash-Lite) | 12 of 39 |
-| Small AI, given my list of wrong methods | 18 of 39 |
+| Small AI, with my list | 18 of 39 |
 | ChatGPT | 29 of 39 |
-| ChatGPT, given my list | **39 of 39** |
+| ChatGPT, with my list | **39 of 39** |
 | Lucky Marks | **39 of 39** |
 
-Asked to fix 16/64, where crossing out the sixes gives the right answer by luck, the small AI gave back 19/95. Cross out the nines and it happens again.
+Asked to fix 16/64, where crossing out the sixes gives the right answer by luck, the small AI gave back 19/95. Cross out the nines and it happens again. "My list" is the list of wrong methods for each topic.
 
 The jump from 29 to 39 is my favourite result. What even a strong AI was missing is the list of wrong methods, and a way to know it has finished. Lucky Marks brings both. (It should get all 39, because the same list marks it.)
 
