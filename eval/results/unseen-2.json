@@ -1,13 +1,12 @@
 {
  "when": "2026-12-23T13:54:52.109Z",
  "set": 3,
- "note": "The score we report. 20 questions the AI had never seen, run once. Question 8 (6.4 + 1.3) was stopped because the AI split a decimal in two. Question 20 was rightly refused, but by the second reading and not because the AI saw it was a proof.",
+ "note": "The score we report. 20 questions the AI had never seen, run once. 19 handled, but one of those (20) was refused for the wrong reason, so 18 are clean. Question 8 (6.4 + 1.3) was stopped because the AI split a decimal in two.",
  "total": {
   "handled": 19,
   "of": 20,
   "wrongAnswerShown": 0,
-  "trapFound": 6,
-  "trapOf": 7,
+  "trapFound": "5 of 7 are the trap we had in mind, below our pass mark of 6. The page counts 6, because on question 12 a different wrong method got full marks.",
   "readTwice": 16,
   "methodsKept": 74,
   "methodsRejected": 7

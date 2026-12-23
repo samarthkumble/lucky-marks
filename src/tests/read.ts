@@ -28,6 +28,7 @@ export async function readTest(site: string, which: 1 | 2 | 3, each: (r: Row) =>
     rows.push(row); each(row);
     if (q !== SET.at(-1)) await wait(Math.max(0, gap - row.ms));
   }
+  // trapFound counts any wrong method that got full marks. Whether it is the one we had in mind is checked by reading.
   const n = (f: (r: Row) => unknown) => rows.filter(f).length;
   return { when: new Date().toISOString(), set: which, total: { handled: n((r) => r.ok), of: rows.length, wrongAnswerShown: n((r) => r.wrongShown), trapFound: n((r) => r.trapFound), trapOf: n((r) => r.trap), readTwice: n((r) => r.twice), methodsKept: rows.reduce((t, r) => t + r.kept, 0), methodsRejected: rows.reduce((t, r) => t + r.rejected.length, 0) }, rows };
 }

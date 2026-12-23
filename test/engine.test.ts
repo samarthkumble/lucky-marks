@@ -3,6 +3,7 @@ import { run, tryRun, parse } from '../src/engine/lang.js';
 import { Rat } from '../src/engine/rational.js';
 import { check, cover, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
+import audit from '../data/hcf-audit.json';
 import { accept, agrees, tidy } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
 import { compare, PLAIN } from '../scripts/second-opinion.js';
@@ -41,8 +42,8 @@ describe('lucky marks', () => {
   it('every ready question has at least one lucky method and passes its own screening', () => {
     for (const { id, question: q } of READY) { expect(check(q, original(q)).lucky, id).toBeGreaterThan(0); expect(screen(q).rejected.map((r) => r.reason), id).toEqual([]); }
   });
-  it('the HCF worksheet gives a child who only subtracts full marks', () => {
-    const r = ready('hcf'); const rows = sheet(r.question, r.sheet!); expect(rows[0]!.method.id).toBe('subtract'); expect(rows[0]!.score).toBe(r.sheet!.length);
+  it('a child who only subtracts gets 6 of the first 8 real questions', () => {
+    const r = ready('hcf'); const rows = sheet(r.question, r.sheet!); expect(rows[0]!.method.id).toBe('subtract'); expect(rows[0]!.score).toBe(6); expect(r.sheet).toEqual(audit.rows.slice(0, 8).map((x) => ({ a: `${x.a}`, b: `${x.b}` })));
   });
 });
 

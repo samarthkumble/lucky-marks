@@ -155,7 +155,7 @@ export function App() {
   } else if (shown?.by === 'trap') note = <p>Your numbers were fine. These are the nearest ones that would let a wrong method through.</p>;
   else if (byHand && !report.lucky && winnable && startLucky > 0) {
     const same = Math.abs(distance(q, n) - distance(q, smallest!.numbers)) < 1e-9 && movedCount === smallest!.changed;
-    note = <p>You fixed it. {same ? 'And no smaller change works: code has checked them all.' : <>There is a smaller change: {nums(smallest!.numbers)}. <button className="link" onClick={fix}>Show it</button></>}</p>;
+    note = <p>You fixed it. {same ? (smallest!.proved ? 'And no smaller change works: code has checked them all.' : 'It is as small as the best one we know.') : <>There is a smaller change: {nums(smallest!.numbers)}. <button className="link" onClick={fix}>Show it</button></>}</p>;
   } else if (byHand && report.lucky) note = <p>Still getting through: {list(through)}.</p>;
   else if (!moved && report.lucky && winnable) note = <p><b>Your turn.</b> Drag one blue number until every red tick is gone.</p>;
   else if (!moved && report.lucky) note = <p>Drag the blue numbers. This one is harder than it looks.</p>;
@@ -217,7 +217,7 @@ export function App() {
 
         <section className="sure" id="sure">
           <h2>Is 45 out of 64 just luck?</h2>
-          <p>No. We gave the same shortcut random numbers of about the same size, and it passed about {Math.round(100 * audit.chance.allQuestions)}% of the time. On the real questions it passed {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. Question writers like friendly numbers, friendly numbers sit close together, and that is what lets the shortcut through.</p>
+          <p>No. We gave the same shortcut random numbers of about the same size, and it passed about {Math.round(100 * audit.chance.allQuestions)}% of the time. On the real questions it passed {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. Subtracting works whenever the gap between two numbers goes into both of them, and the numbers people choose for these questions do that more often than chance.</p>
           <p>Some of the 64 use the same pair of numbers. Counting each pair once, it is {audit.distinctPairsSubtract} of {audit.distinctPairs}, or {Math.round(100 * audit.distinctPairsSubtract / audit.distinctPairs)}%, against {Math.round(100 * audit.chance.distinctPairs)}%.</p>
           <p>The questions come from ASDiv, a public research set built from school sites such as IXL and Khan Academy. We publish the numbers and not the wording.</p>
         </section>
@@ -225,7 +225,7 @@ export function App() {
         <section className="how" id="how">
           <h2>How it works</h2>
           <ol>
-            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. A second, separate reading must agree on the right answer.</li>
+            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. Then a second, separate reading must give the same right answers. If the AI is too busy to read twice, the page says so.</li>
             <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
             <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method.</li>
             <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>

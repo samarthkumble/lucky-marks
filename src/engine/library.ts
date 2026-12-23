@@ -22,7 +22,8 @@ export const READY: Ready[] = [
         m('two', 'Stops at the first factor, 2', 'Both are even, so 2', 'if(mod(a, 2) + mod(b, 2) == 0, 2, 1)'),
       ],
     },
-    sheet: pairs(['a', 'b'], [8, 12], [12, 18], [20, 25], [14, 21], [24, 32], [27, 36], [30, 40], [45, 50]),
+    // The first eight real questions in ASDiv, in the order they appear.
+    sheet: pairs(['a', 'b'], [12, 16], [12, 18], [10, 15], [12, 15], [7, 14], [9, 15], [9, 18], [12, 20]),
   },
   {
     id: 'cancel', title: 'Simplify a fraction',
