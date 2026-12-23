@@ -1,26 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { check, cover, distance, fill, nudge, original, pretty, repair, trap, type Fix, type Method, type Numbers, type Question, type Rejected } from './engine/check.js';
+import { check, cover, distance, fill, nudge, original, repair, trap, type Fix, type Method, type Numbers, type Question } from './engine/check.js';
 import type { Verdict } from './engine/plain.js';
 import { READY } from './engine/library.js';
 import { Rat } from './engine/rational.js';
 import type { Value } from './engine/lang.js';
+import { Answer } from './Answer.js';
 import audit from '../data/hcf-audit.json';
+import type { Reading } from './engine/ai.js';
+import { working } from './engine/words.js';
+import { Live } from './Live.js';
 import { Opening } from './Opening.js';
+import { Results } from './Results.js';
 import { Worksheet } from './Worksheet.js';
-
-const PAIR = /\{(\w)\}\/\{(\w)\}/g;
-const decimal = (q: Question) => q.slots.some((s) => s.value.includes('.'));
-
-export function Answer({ v, q, n }: { v: Value | null; q: Question; n: Numbers }) {
-  if (v === null) return <>gets stuck</>;
-  if (v instanceof Rat) return <Num r={v} dec={decimal(q)} />;
-  if (v === 'equal') return <>the same</>;
-  const side = v === 'left' ? 0 : 1, f = [...q.text.matchAll(PAIR)][side];
-  if (f) return <Frac a={n[f[1]!]!} b={n[f[2]!]!} />;
-  return <>{n[q.slots[side]?.name ?? ''] ?? v}</>;
-}
-const Num = ({ r, dec }: { r: Rat; dec: boolean }) => { const t = pretty(r, dec), [a, b] = t.split('/'); return b ? <Frac a={a!} b={b} /> : <>{t}</>; };
-export const Frac = ({ a, b }: { a: string; b: string }) => <span className="frac" role="img" aria-label={`${a} over ${b}`}><span>{a}</span><span>{b}</span></span>;
 
 function Slot({ q, n, name, set }: { q: Question; n: Numbers; name: string; set: (n: Numbers) => void }) {
   const live = useRef(n); live.current = n;
@@ -65,7 +56,7 @@ function Slip({ m, q, n, v, lucky }: { m: Method; q: Question; n: Numbers; v: Va
   return (
     <li className={lucky ? 'slip lucky' : 'slip'}>
       <h3>{m.name}</h3>{m.source === 'code' && <p className="tag">Found by code</p>}{m.source === 'ai' && <p className="tag">Written by AI</p>}
-      <div className={f ? 'work across' : 'work'}>{f ? <Crossed a={n.a!} b={n.b!} /> : <span className="how">{fill(m.working, n)}</span>}<span className="ans">{f && '= '}<Answer {...{ v, q, n }} /></span></div>
+      <div className={f ? 'work across' : 'work'}>{f ? <Crossed a={n.a!} b={n.b!} /> : <span className="how">{working(m, n)}</span>}<span className="ans">{f && '= '}<Answer {...{ v, q, n }} /></span></div>
       <Mark ok={lucky} />
       <p className="verdict">{lucky ? 'Full marks' : v === null ? 'Gets stuck' : 'Caught'}</p>
     </li>
@@ -81,7 +72,7 @@ type Shown = { by: 'us'; sets: Numbers[]; fix?: Fix } | { by: 'ai'; numbers: Num
 
 export function App() {
   const [open, setOpen] = useState('hcf');
-  const [own, setOwn] = useState<{ question: Question; rejected: Rejected[]; twice?: boolean } | null>(null);
+  const [own, setOwn] = useState<Reading | null>(null);
   const ready = READY.find((r) => r.id === open);
   const q = open === 'own' && own ? own.question : (ready ?? READY[0]!).question;
   const [n, setN] = useState<Numbers>(() => original(q));
@@ -97,8 +88,6 @@ export function App() {
   const show = (id: string, question: Question) => { setOpen(id); setN(original(question)); setShown(null); setAi({ busy: false }); };
   const change = useCallback((x: Numbers) => { setN(x); setShown(null); }, []);
 
-  const [typed, setTyped] = useState('');
-  const [state, setState] = useState<{ busy: boolean; error?: string }>({ busy: false });
   const [ai, setAi] = useState<{ busy: boolean; error?: string }>({ busy: false });
   async function send<T>(path: string, body: unknown): Promise<T> {
     const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
@@ -107,14 +96,10 @@ export function App() {
     if (!r.ok) throw new Error(d.error);
     return d as T;
   }
-  async function ask() {
-    setState({ busy: true });
-    try {
-      const d = await send<{ question: Question; rejected: Rejected[]; twice?: boolean }>('/api/question', { question: typed });
-      setOwn(d); show('own', d.question); setState({ busy: false });
-      document.getElementById('page')?.scrollIntoView({ block: 'start' });
-    } catch (e) { setState({ busy: false, error: (e as Error).message }); }
-  }
+  const play = useCallback((r: Reading) => {
+    setOwn(r); setOpen('own'); setN(original(r.question)); setShown(null); setAi({ busy: false });
+    document.getElementById('page')?.scrollIntoView({ block: 'start' });
+  }, []);
   async function plain() {
     setAi({ busy: true }); setN(home); setShown(null);
     const at = open;
@@ -155,7 +140,8 @@ export function App() {
   } else if (shown?.by === 'trap') note = <p>Your numbers were fine. These are the nearest ones that would let a wrong method through.</p>;
   else if (byHand && !report.lucky && winnable && startLucky > 0) {
     const same = Math.abs(distance(q, n) - distance(q, smallest!.numbers)) < 1e-9 && movedCount === smallest!.changed;
-    note = <p>You fixed it. {same ? (smallest!.proved ? 'And no smaller change works: code has checked them all.' : 'It is as small as the best one we know.') : <>There is a smaller change: {nums(smallest!.numbers)}. <button className="link" onClick={fix}>Show it</button></>}</p>;
+    const nearer = movedCount <= smallest!.changed && distance(q, n) < distance(q, smallest!.numbers) - 1e-9;
+    note = <p>You fixed it. {nearer ? 'Yours is even nearer than ours. We passed over it because the answer is less simple.' : same ? (smallest!.proved ? 'No smaller change with a simple answer works: code has checked them all.' : 'It is as small as the best one we know.') : <>There is a smaller change: {nums(smallest!.numbers)}. <button className="link" onClick={fix}>Show it</button></>}</p>;
   } else if (byHand && report.lucky) note = <p>Still getting through: {list(through)}.</p>;
   else if (!moved && report.lucky && winnable) note = <p><b>Your turn.</b> Drag one blue number until every red tick is gone.</p>;
   else if (!moved && report.lucky) note = <p>Drag the blue numbers. This one is harder than it looks.</p>;
@@ -164,13 +150,14 @@ export function App() {
     <>
       <header>
         <a className="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 27c4 4 7 8 10 13C22 25 31 13 43 5" /></svg>Lucky Marks</a>
-        <nav><a href="#fix">Fix a question</a><a href="#own">Try yours</a><a href="#how">How it works</a></nav>
+        <nav><a href="#live">Test a question</a><a href="#results">Results</a><a href="#how">How it works</a></nav>
       </header>
       <main id="top">
         <Opening />
+        <Live play={play} />
 
         <section className="turn" id="fix">
-          <h2>Every test checks the student. This one checks the question.</h2>
+          <h2>Your turn: make a question fair</h2>
           <div className="pick" role="group" aria-label="Choose a question">
             {own && <button aria-pressed={open === 'own'} onClick={() => show('own', own.question)}>Your question</button>}
             {READY.map((r) => <button key={r.id} aria-pressed={open === r.id} onClick={() => show(r.id, r.question)}>{r.title}</button>)}
@@ -202,18 +189,9 @@ export function App() {
           </div>
         </section>
 
-        <section className="own" id="own">
-          <h2>Try your own question</h2>
-          <form onSubmit={(e) => { e.preventDefault(); if (!state.busy) void ask(); }}>
-            <label htmlFor="mine">Type a maths question with numbers in it</label>
-            <textarea id="mine" rows={2} maxLength={300} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Work out 3/4 of 16." />
-            <button className="go" disabled={state.busy || typed.trim().length < 5}>{state.busy ? 'Reading it' : 'Test this question'}</button>
-          </form>
-          {state.error && <p className="error" role="alert">{state.error}</p>}
-          <p className="fine">Your question goes to Google Gemini to be read. Please leave out names and anything private.</p>
-        </section>
-
         <Worksheet />
+
+        <Results />
 
         <section className="sure" id="sure">
           <h2>Is 45 out of 64 just luck?</h2>
@@ -227,7 +205,7 @@ export function App() {
           <ol>
             <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. Then a second, separate reading must give the same right answers. If the AI is too busy to read twice, the page says so.</li>
             <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
-            <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method.</li>
+            <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method and has a simple answer.</li>
             <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>
           </ol>
           <h3>What it cannot do</h3>

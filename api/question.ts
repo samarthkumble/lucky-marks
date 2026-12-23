@@ -16,7 +16,7 @@ export async function POST(req: Request): Promise<Response> {
     // without seeing the first, must give the same answers. If they differ we stop. If nobody answers, we say so.
     const q = first.value.question;
     const second = await askGemini(SECOND, secondAsk(q), (reply) => agrees(q, reply), 9_000).catch(() => null);
-    if (second && !second.value) throw new NotReadable('Two readings of your question gave different right answers, so we stopped. Try writing it more simply.');
-    return json(200, { ...first.value, model: first.model, tries: first.tries, twice: !!second });
+    if (second && !second.value.same) throw new NotReadable('Two readings of your question gave different right answers, so we stopped. Try writing it more simply.');
+    return json(200, { ...first.value, model: first.model, tries: first.tries, twice: !!second, second: second && { code: second.value.code, versions: second.value.versions } });
   } catch (e) { return json(e instanceof Busy ? 503 : 422, { error: (e as Error).message }); }
 }

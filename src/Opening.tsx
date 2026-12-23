@@ -23,7 +23,7 @@ export function Opening() {
         <p className="total" aria-live="off"><span>{score}</span><span>{all}</span></p>
         <p className="sr" role="status">{done >= all ? `Score: ${score} out of ${all}` : ''}</p>
         <div className="bar">
-          <a className="go" href="#fix">Fix one of these questions</a>
+          <a className="go" href="#live">Watch it test a question</a>
           {done >= all && !calm() && <button className="plain" onClick={() => setDone(0)}>Mark it again</button>}
         </div>
       </div>

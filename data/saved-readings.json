@@ -1,0 +1,180 @@
+[
+ {
+  "typed": "What is the lowest common multiple of 3 and 8?",
+  "when": "23 December 2026",
+  "model": "gemini-3.1-flash-lite",
+  "raw": {
+   "ok": true,
+   "text": "What is the lowest common multiple of {a} and {b}?",
+   "topic": "LCM",
+   "slots": [
+    {
+     "name": "a",
+     "value": "3",
+     "min": "2",
+     "max": "12",
+     "step": "1"
+    },
+    {
+     "name": "b",
+     "value": "8",
+     "min": "2",
+     "max": "12",
+     "step": "1"
+    }
+   ],
+   "right": "lcm(a, b)",
+   "rules": [
+    "a != b"
+   ],
+   "methods": [
+    {
+     "name": "Multiplies the two numbers together",
+     "working": "{a} * {b}",
+     "code": "a * b"
+    },
+    {
+     "name": "Adds the two numbers together",
+     "working": "{a} + {b}",
+     "code": "a + b"
+    },
+    {
+     "name": "Finds the greatest common divisor instead",
+     "working": "gcd({a}, {b})",
+     "code": "gcd(a, b)"
+    },
+    {
+     "name": "Divides the product by 2",
+     "working": "({a} * {b}) / 2",
+     "code": "(a * b) / 2"
+    },
+    {
+     "name": "Takes the larger number and adds the smaller one",
+     "working": "max({a}, {b}) + min({a}, {b})",
+     "code": "max(a, b) + min(a, b)"
+    }
+   ]
+  }
+ },
+ {
+  "typed": "What is the perimeter of a rectangle 3 cm wide and 6 cm long?",
+  "when": "23 December 2026",
+  "model": "gemini-3.1-flash-lite",
+  "raw": {
+   "ok": true,
+   "text": "What is the perimeter of a rectangle {a} cm wide and {b} cm long?",
+   "topic": "perimeter",
+   "slots": [
+    {
+     "name": "a",
+     "value": "3",
+     "min": "1",
+     "max": "20",
+     "step": "1"
+    },
+    {
+     "name": "b",
+     "value": "6",
+     "min": "1",
+     "max": "20",
+     "step": "1"
+    }
+   ],
+   "right": "2 * (a + b)",
+   "rules": [
+    "a < b"
+   ],
+   "methods": [
+    {
+     "name": "Adding the two given numbers",
+     "working": "",
+     "code": "a + b"
+    },
+    {
+     "name": "Multiplying the two given numbers",
+     "working": "",
+     "code": "a * b"
+    },
+    {
+     "name": "Multiplying the length by 2 only",
+     "working": "",
+     "code": "b * 2"
+    },
+    {
+     "name": "Adding the length to twice the width",
+     "working": "",
+     "code": "b + 2 * a"
+    },
+    {
+     "name": "Squaring the length",
+     "working": "",
+     "code": "b ^ 2"
+    }
+   ]
+  }
+ },
+ {
+  "typed": "Work out 3/4 of 16.",
+  "when": "23 December 2026",
+  "model": "gemini-3.1-flash-lite",
+  "raw": {
+   "ok": true,
+   "text": "Work out {a}/{b} of {c}.",
+   "topic": "fractions of amounts",
+   "slots": [
+    {
+     "name": "a",
+     "value": "3",
+     "min": "1",
+     "max": "10",
+     "step": "1"
+    },
+    {
+     "name": "b",
+     "value": "4",
+     "min": "2",
+     "max": "12",
+     "step": "1"
+    },
+    {
+     "name": "c",
+     "value": "16",
+     "min": "4",
+     "max": "100",
+     "step": "4"
+    }
+   ],
+   "right": "(c / b) * a",
+   "rules": [
+    "mod(c, b) == 0"
+   ],
+   "methods": [
+    {
+     "name": "Adding the numerator and denominator then dividing by the amount",
+     "working": "",
+     "code": "(a + b) / c"
+    },
+    {
+     "name": "Multiplying the numerator by the amount and ignoring the denominator",
+     "working": "",
+     "code": "a * c"
+    },
+    {
+     "name": "Adding the numerator to the amount and ignoring the denominator",
+     "working": "",
+     "code": "a + c"
+    },
+    {
+     "name": "Dividing the amount by the numerator and ignoring the denominator",
+     "working": "",
+     "code": "c / a"
+    },
+    {
+     "name": "Multiplying the denominator by the amount",
+     "working": "",
+     "code": "b * c"
+    }
+   ]
+  }
+ }
+]

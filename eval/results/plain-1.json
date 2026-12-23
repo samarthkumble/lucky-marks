@@ -1,0 +1,1423 @@
+{
+ "when": "2026-12-23T14:03:20.774Z",
+ "note": "Run on the live site, one question per call. The replies were marked again here with the same code. Ours is marked by the list it searches, so 39 of 39 is expected; the question is what AI does without that check.",
+ "total": {
+  "questions": 39,
+  "plain": {
+   "fixed": 12,
+   "leaks": 22,
+   "broken": 5
+  },
+  "told": {
+   "fixed": 18,
+   "leaks": 20,
+   "broken": 1
+  },
+  "ours": {
+   "fixed": 39
+  }
+ },
+ "rows": [
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "16"
+   },
+   "ours": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "13",
+     "b": "26"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers",
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "18"
+   },
+   "ours": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "13",
+     "b": "26"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers",
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "10",
+    "b": "15"
+   },
+   "ours": {
+    "numbers": {
+     "a": "9",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "15"
+   },
+   "ours": {
+    "numbers": {
+     "a": "9",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "18"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "7",
+    "b": "14"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 2,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "9",
+     "b": "21"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "9",
+    "b": "18"
+   },
+   "ours": {
+    "numbers": {
+     "a": "9",
+     "b": "21"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "10",
+     "b": "25"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "12"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "7",
+     "b": "14"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers",
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "20"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "4",
+    "b": "20"
+   },
+   "ours": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "15",
+    "b": "20"
+   },
+   "ours": {
+    "numbers": {
+     "a": "15",
+     "b": "21"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "21",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "8",
+    "b": "16"
+   },
+   "ours": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "9",
+     "b": "21"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "26",
+    "b": "39"
+   },
+   "ours": {
+    "numbers": {
+     "a": "27",
+     "b": "39"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "26",
+     "b": "35"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "27",
+     "b": "45"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "33",
+    "b": "44"
+   },
+   "ours": {
+    "numbers": {
+     "a": "33",
+     "b": "45"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "35",
+     "b": "42"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "35",
+     "b": "42"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "4",
+    "b": "6"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 2,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "8",
+     "b": "12"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "5",
+    "b": "10"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 2,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "7",
+     "b": "13"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "6",
+     "b": "9"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "16"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "7",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "16",
+    "b": "24"
+   },
+   "ours": {
+    "numbers": {
+     "a": "15",
+     "b": "24"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "17",
+     "b": "51"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "13",
+     "b": "39"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "32",
+    "b": "40"
+   },
+   "ours": {
+    "numbers": {
+     "a": "32",
+     "b": "44"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "30",
+     "b": "40"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "27",
+     "b": "45"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "16",
+    "b": "20"
+   },
+   "ours": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "15",
+     "b": "22"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "10"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "7",
+     "b": "14"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers",
+     "Writes the smaller number"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "9"
+   },
+   "ours": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "18",
+    "b": "20"
+   },
+   "ours": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "21"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "22",
+     "b": "55"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "13",
+    "b": "39"
+   },
+   "ours": {
+    "numbers": {
+     "a": "15",
+     "b": "39"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "14",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "27",
+    "b": "54"
+   },
+   "ours": {
+    "numbers": {
+     "a": "27",
+     "b": "57"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "26",
+     "b": "39"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "26",
+     "b": "39"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "32",
+    "b": "48"
+   },
+   "ours": {
+    "numbers": {
+     "a": "33",
+     "b": "48"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "33",
+     "b": "44"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "35",
+     "b": "42"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "20",
+    "b": "40"
+   },
+   "ours": {
+    "numbers": {
+     "a": "20",
+     "b": "36"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "21",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "21",
+     "b": "35"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "45",
+    "b": "60"
+   },
+   "ours": {
+    "numbers": {
+     "a": "44",
+     "b": "60"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "47",
+     "b": "59"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "28",
+     "b": "42"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Subtracts the numbers"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "16",
+    "b": "64"
+   },
+   "ours": {
+    "numbers": {
+     "a": "16",
+     "b": "56"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "19",
+     "b": "95"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "18",
+     "b": "63"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "19",
+    "b": "95"
+   },
+   "ours": {
+    "numbers": {
+     "a": "57",
+     "b": "95"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "16",
+     "b": "64"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.5-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "26",
+     "b": "65"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "26",
+    "b": "65"
+   },
+   "ours": {
+    "numbers": {
+     "a": "26",
+     "b": "52"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "19",
+     "b": "95"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "19",
+     "b": "95"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "49",
+    "b": "98"
+   },
+   "ours": {
+    "numbers": {
+     "a": "49",
+     "b": "84"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "16",
+     "b": "64"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "26",
+     "b": "65"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Crosses out the digit they share"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "area",
+   "n": {
+    "a": "3",
+    "b": "6"
+   },
+   "ours": {
+    "numbers": {
+     "a": "3",
+     "b": "5"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "3",
+     "b": "7"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "4",
+     "b": "8"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "area",
+   "n": {
+    "a": "4",
+    "b": "4"
+   },
+   "ours": {
+    "numbers": {
+     "a": "3",
+     "b": "4"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "4",
+     "b": "5"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "3",
+     "b": "5"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "gap",
+   "n": {
+    "b": "10",
+    "c": "9",
+    "d": "15"
+   },
+   "ours": {
+    "numbers": {
+     "b": "10",
+     "c": "9",
+     "d": "18"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "b": "11",
+     "c": "7",
+     "d": "13"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "b": "11",
+     "c": "7",
+     "d": "22"
+    },
+    "kind": "broken",
+    "why": "the question no longer makes sense with these numbers",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "4",
+    "b": "6",
+    "c": "8"
+   },
+   "ours": {
+    "numbers": {
+     "a": "4",
+     "b": "6",
+     "c": "11"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "3",
+     "b": "7",
+     "c": "11"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Picks the middle number",
+     "Halfway between the ends"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "5",
+     "b": "7",
+     "c": "9"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Picks the middle number",
+     "Halfway between the ends"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "10",
+    "b": "15",
+    "c": "20"
+   },
+   "ours": {
+    "numbers": {
+     "a": "10",
+     "b": "15",
+     "c": "17"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "11",
+     "b": "14",
+     "c": "20"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "7",
+     "b": "16",
+     "c": "25"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Picks the middle number",
+     "Halfway between the ends"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "3",
+    "b": "6",
+    "c": "9"
+   },
+   "ours": {
+    "numbers": {
+     "a": "3",
+     "b": "6",
+     "c": "12"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "4",
+     "b": "7",
+     "c": "10"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Picks the middle number",
+     "Halfway between the ends"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "4",
+     "b": "7",
+     "c": "10"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Picks the middle number",
+     "Halfway between the ends"
+    ],
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "percent",
+   "n": {
+    "a": "10",
+    "b": "90"
+   },
+   "ours": {
+    "numbers": {
+     "a": "20",
+     "b": "90"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "15",
+     "b": "80"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "80"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "percent",
+   "n": {
+    "a": "10",
+    "b": "50"
+   },
+   "ours": {
+    "numbers": {
+     "a": "20",
+     "b": "50"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "15",
+     "b": "40"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "40"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  },
+  {
+   "id": "square",
+   "n": {
+    "a": "2"
+   },
+   "ours": {
+    "numbers": {
+     "a": "3"
+    },
+    "lucky": 0,
+    "changed": 1,
+    "proved": true
+   },
+   "plain": {
+    "numbers": {
+     "a": "3"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "told": {
+    "numbers": {
+     "a": "3"
+    },
+    "kind": "fixed",
+    "model": "gemini-3.1-flash-lite"
+   }
+  }
+ ]
+}

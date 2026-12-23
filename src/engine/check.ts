@@ -70,7 +70,7 @@ function* combos(q: Question, cap: number): Generator<Numbers> {
 }
 
 /** Does another way of writing the right method agree with ours on up to 600 versions of the question? */
-export function sameMethod(q: Question, code: string): boolean {
+export function sameMethod(q: Question, code: string): { same: boolean; versions: number } {
   let seen = 0;
   const lists = q.slots.map((s) => { const all = choices(s, 2000), k = Math.max(1, Math.floor(all.length / 12)); return [s.value, ...all.filter((_, i) => i % k === 0)].slice(0, 13); });
   const idx = lists.map(() => 0);
@@ -79,13 +79,13 @@ export function sameMethod(q: Question, code: string): boolean {
     if (keepsRules(q, env)) {
       seen++;
       const a = tryRun(q.right, env), b = tryRun(code, env);
-      if ((a === null) !== (b === null) || (a !== null && !sameValue(a, b!))) return false;
+      if ((a === null) !== (b === null) || (a !== null && !sameValue(a, b!))) return { same: false, versions: seen };
     }
     let k = 0;
     while (k < idx.length && ++idx[k]! >= lists[k]!.length) idx[k++] = 0;
     if (k === idx.length) break;
   }
-  return seen > 0;
+  return { same: seen > 0, versions: seen };
 }
 
 const SIGN = { '+': '+', '-': '-', '*': '×', '/': '÷' } as const;

@@ -1,0 +1,878 @@
+{
+ "when": "2026-12-23T14:20:00Z",
+ "note": "ChatGPT, model shown as 6.3 Astra Medium, in the normal web chat, all 39 questions in one message, a new chat for each run. plain: given only the number ranges and rules. told: also given our full list of wrong methods.",
+ "total": {
+  "questions": 39,
+  "plain": {
+   "fixed": 29,
+   "leaks": 10,
+   "broken": 0
+  },
+  "told": {
+   "fixed": 39,
+   "leaks": 0,
+   "broken": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "16"
+   },
+   "plain": {
+    "numbers": {
+     "a": "12",
+     "b": "21"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "12",
+     "b": "20"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "18"
+   },
+   "plain": {
+    "numbers": {
+     "a": "12",
+     "b": "33"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "12",
+     "b": "21"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "10",
+    "b": "15"
+   },
+   "plain": {
+    "numbers": {
+     "a": "10",
+     "b": "18"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "10",
+     "b": "25"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "12",
+    "b": "15"
+   },
+   "plain": {
+    "numbers": {
+     "a": "12",
+     "b": "33"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "12",
+     "b": "27"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "7",
+    "b": "14"
+   },
+   "plain": {
+    "numbers": {
+     "a": "10",
+     "b": "14"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "9",
+     "b": "21"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "9",
+    "b": "18"
+   },
+   "plain": {
+    "numbers": {
+     "a": "9",
+     "b": "24"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "9",
+     "b": "15"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "12"
+   },
+   "plain": {
+    "numbers": {
+     "a": "6",
+     "b": "22"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "6",
+     "b": "27"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "4",
+    "b": "20"
+   },
+   "plain": {
+    "numbers": {
+     "a": "14",
+     "b": "20"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "15",
+    "b": "20"
+   },
+   "plain": {
+    "numbers": {
+     "a": "15",
+     "b": "27"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "25"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "8",
+    "b": "16"
+   },
+   "plain": {
+    "numbers": {
+     "a": "8",
+     "b": "22"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Divides and drops the rest",
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "8",
+     "b": "28"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "26",
+    "b": "39"
+   },
+   "plain": {
+    "numbers": {
+     "a": "15",
+     "b": "39"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "24",
+     "b": "39"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "33",
+    "b": "44"
+   },
+   "plain": {
+    "numbers": {
+     "a": "33",
+     "b": "54"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "33",
+     "b": "51"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "4",
+    "b": "6"
+   },
+   "plain": {
+    "numbers": {
+     "a": "4",
+     "b": "14"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "8",
+     "b": "20"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "5",
+    "b": "10"
+   },
+   "plain": {
+    "numbers": {
+     "a": "6",
+     "b": "10"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "10",
+     "b": "25"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "16"
+   },
+   "plain": {
+    "numbers": {
+     "a": "10",
+     "b": "16"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "16",
+    "b": "24"
+   },
+   "plain": {
+    "numbers": {
+     "a": "16",
+     "b": "44"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "16",
+     "b": "28"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "32",
+    "b": "40"
+   },
+   "plain": {
+    "numbers": {
+     "a": "32",
+     "b": "52"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "32",
+     "b": "52"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "16",
+    "b": "20"
+   },
+   "plain": {
+    "numbers": {
+     "a": "16",
+     "b": "28"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "16",
+     "b": "36"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "10"
+   },
+   "plain": {
+    "numbers": {
+     "a": "6",
+     "b": "22"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "9",
+     "b": "15"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "6",
+    "b": "9"
+   },
+   "plain": {
+    "numbers": {
+     "a": "6",
+     "b": "28"
+    },
+    "kind": "leaks",
+    "leaks": [
+     "Stops at the first factor, 2"
+    ]
+   },
+   "told": {
+    "numbers": {
+     "a": "6",
+     "b": "15"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "18",
+    "b": "20"
+   },
+   "plain": {
+    "numbers": {
+     "a": "18",
+     "b": "33"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "18",
+     "b": "30"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "13",
+    "b": "39"
+   },
+   "plain": {
+    "numbers": {
+     "a": "24",
+     "b": "39"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "39"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "27",
+    "b": "54"
+   },
+   "plain": {
+    "numbers": {
+     "a": "27",
+     "b": "48"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "27",
+     "b": "45"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "32",
+    "b": "48"
+   },
+   "plain": {
+    "numbers": {
+     "a": "32",
+     "b": "56"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "32",
+     "b": "44"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "20",
+    "b": "40"
+   },
+   "plain": {
+    "numbers": {
+     "a": "20",
+     "b": "55"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "20",
+     "b": "32"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "hcf",
+   "n": {
+    "a": "45",
+    "b": "60"
+   },
+   "plain": {
+    "numbers": {
+     "a": "45",
+     "b": "57"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "45",
+     "b": "57"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "16",
+    "b": "64"
+   },
+   "plain": {
+    "numbers": {
+     "a": "16",
+     "b": "46"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "16",
+     "b": "66"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "19",
+    "b": "95"
+   },
+   "plain": {
+    "numbers": {
+     "a": "35",
+     "b": "95"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "15",
+     "b": "95"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "26",
+    "b": "65"
+   },
+   "plain": {
+    "numbers": {
+     "a": "26",
+     "b": "62"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "26",
+     "b": "66"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "cancel",
+   "n": {
+    "a": "49",
+    "b": "98"
+   },
+   "plain": {
+    "numbers": {
+     "a": "49",
+     "b": "84"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "49",
+     "b": "84"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "area",
+   "n": {
+    "a": "3",
+    "b": "6"
+   },
+   "plain": {
+    "numbers": {
+     "a": "3",
+     "b": "7"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "3",
+     "b": "7"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "area",
+   "n": {
+    "a": "4",
+    "b": "4"
+   },
+   "plain": {
+    "numbers": {
+     "a": "4",
+     "b": "5"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "4",
+     "b": "5"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "gap",
+   "n": {
+    "b": "10",
+    "c": "9",
+    "d": "15"
+   },
+   "plain": {
+    "numbers": {
+     "b": "20",
+     "c": "9",
+     "d": "15"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "b": "20",
+     "c": "9",
+     "d": "15"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "4",
+    "b": "6",
+    "c": "8"
+   },
+   "plain": {
+    "numbers": {
+     "a": "4",
+     "b": "6",
+     "c": "11"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "4",
+     "b": "6",
+     "c": "11"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "10",
+    "b": "15",
+    "c": "20"
+   },
+   "plain": {
+    "numbers": {
+     "a": "10",
+     "b": "15",
+     "c": "23"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "10",
+     "b": "15",
+     "c": "23"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "average",
+   "n": {
+    "a": "3",
+    "b": "6",
+    "c": "9"
+   },
+   "plain": {
+    "numbers": {
+     "a": "3",
+     "b": "6",
+     "c": "12"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "3",
+     "b": "6",
+     "c": "12"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "percent",
+   "n": {
+    "a": "10",
+    "b": "90"
+   },
+   "plain": {
+    "numbers": {
+     "a": "20",
+     "b": "90"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "20",
+     "b": "90"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "percent",
+   "n": {
+    "a": "10",
+    "b": "50"
+   },
+   "plain": {
+    "numbers": {
+     "a": "30",
+     "b": "50"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "20",
+     "b": "50"
+    },
+    "kind": "fixed"
+   }
+  },
+  {
+   "id": "square",
+   "n": {
+    "a": "2"
+   },
+   "plain": {
+    "numbers": {
+     "a": "4"
+    },
+    "kind": "fixed"
+   },
+   "told": {
+    "numbers": {
+     "a": "3"
+    },
+    "kind": "fixed"
+   }
+  }
+ ]
+}

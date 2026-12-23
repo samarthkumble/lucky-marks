@@ -4,6 +4,8 @@ import { Rat } from '../src/engine/rational.js';
 import { check, cover, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
 import audit from '../data/hcf-audit.json';
+import saved from '../data/saved-readings.json';
+import { asSum } from '../src/engine/words.js';
 import { accept, agrees, tidy } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
 import { compare, PLAIN } from '../scripts/second-opinion.js';
@@ -175,9 +177,23 @@ describe('small slips and second readings', () => {
   it('stops a method that is right only for these numbers', () => {
     const slots = ['3', '7', '8'].map((value, i) => ({ name: 'abc'[i]!, value, min: '1', max: '20', step: '1' }));
     const q = ask({ text: 'What is the median of {a}, {b} and {c}?', slots, right: 'b' }, 'What is the median of 3, 7 and 8?');
-    expect(agrees(q, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' })).toBe(false);
-    expect(agrees({ ...q, rules: ['a <= b', 'b <= c'] }, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' })).toBe(true);
+    expect(agrees(q, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' }).same).toBe(false);
+    expect(agrees({ ...q, rules: ['a <= b', 'b <= c'] }, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' }).same).toBe(true);
   });
-  it('accepts the same method written another way', () => { const q = ready('average').question; expect(agrees(q, { right: 'a/3 + b/3 + c/3' })).toBe(true); expect(agrees(q, { right: 'b' })).toBe(false); });
+  it('accepts the same method written another way', () => { const q = ready('average').question; expect(agrees(q, { right: 'a/3 + b/3 + c/3' }).same).toBe(true); expect(agrees(q, { right: 'b' }).same).toBe(false); });
   it('does not take rubbish as a second reading', () => { for (const x of [null, {}, { right: 'process.exit()' }]) expect(() => agrees(ready('area').question, x)).toThrow(); });
+});
+
+describe('writing a sum the way a person would', () => {
+  it('puts the numbers in and uses school signs', () => {
+    expect(asSum('(a * b) / 2', { a: '3', b: '8' })).toBe('(3 × 8) ÷ 2'); expect(asSum('gcd(a, b)', { a: '3', b: '8' })).toBe('HCF of 3 and 8');
+    expect(asSum('b ^ 2', { a: '3', b: '6' })).toBe('6²'); expect(asSum('a - b', { a: '-8', b: '-5' })).toBe('(-8) - (-5)'); expect(asSum('(a+b+c)', { a: '1', b: '2', c: '3' })).toBe('1 + 2 + 3');
+  });
+  it('says nothing when the sum would look like code', () => { for (const s of ['if(a > b, a, b)', 'max(a, b) + min(a, b)', 'floor(a / 10)', 'bigger(a, b)']) expect(asSum(s, { a: '1', b: '2' })).toBeNull(); });
+});
+
+describe('saved readings', () => {
+  it('still pass every check, and each has a trap that can be fixed', () => {
+    for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; expect(f.report.lucky, s.typed).toBe(0); }
+  });
 });
