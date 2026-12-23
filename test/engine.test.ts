@@ -192,7 +192,7 @@ describe('the two questions behind 245 real lucky marks', () => {
     expect(through(q)).toHaveLength(1); expect(m.source).toBe('code'); expect(working(m, original(q))).toBe('8 - 5, then a minus');
   });
   it('sees that turning the question round lets another mistake through, and writes a pair', () => {
-    expect(through(minus('-5', '-8'))).toEqual(['Forgets the minus signs and takes the small one from the big one']);
+    expect(through(minus('-5', '-8'))).toEqual(['Takes the small one from the big one, forgetting the minus signs']);
     const q = minus('-8', '-5'); expect(repair(q)!.report.lucky).toBeGreaterThan(0);
     const c = cover(q); expect(c.sets).toHaveLength(2); expect(c.missed).toEqual([]);
   });
@@ -210,7 +210,7 @@ describe('writing a sum the way a person would', () => {
 
 describe('saved readings', () => {
   it('still pass every check, and each has a trap that can be fixed', () => {
-    for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; expect(f.report.lucky, s.typed).toBe(0); expect(agrees(q, { right: s.second.code })).toMatchObject({ same: true, versions: s.second.versions }); }
+    for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; if (f.report.lucky) expect(cover(q), s.typed).toMatchObject({ missed: [] }); expect(agrees(q, { right: s.second.code })).toMatchObject({ same: true, versions: s.second.versions }); }
   });
 });
 

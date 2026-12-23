@@ -1,96 +1,101 @@
-Take 64 real word problems whose answer is a highest common factor, like sharing two kinds of things into equal kits. Do not work out a single one. Just subtract the smaller number from the bigger one.
+Take 64 real word problems whose answer is a highest common factor, like sharing two kinds of things into equal kits. Do not solve a single one. Just subtract the smaller number from the bigger one.
 
 **You score 45 out of 64.**
 
-In an online quiz you type only the answer. Nobody sees your steps. From one right answer, nobody can tell that you never understood it. You look fine, so nobody helps you.
+In an online quiz, nobody sees your steps. You look fine, so nobody helps you. The fault is not in you. It is in the numbers somebody picked for the question.
 
-The fault is in the numbers someone picked for the question.
+## It happens to real students
+
+Researchers studied 20,964 real answers from students on Eedi, a maths platform for schools. In 343 of them, the answer was right and the thinking was wrong. **Just two questions account for 71% of those** ([Imran and Bulathwela, 2026](https://arxiv.org/abs/2605.23925)).
+
+| Question | What students did | Right by luck |
+|---|---|---|
+| (-8) - (-5) | 8 - 5 is 3, so put a minus in front: -3 | 138 |
+| ?/10 = 9/15 | Spotted that 9 - 3 is 6, or cross-multiplied without knowing why | 107 |
+
+The researchers ask question writers to check whether a known mistake gives the right answer, and to change the numbers if it does. **Lucky Marks is that check, in about ten seconds.**
+
+![Two real questions, and the lucky working that gets full marks](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/8-real-students.jpg)
 
 ## What it does
 
-Lucky Marks tests the question before a student ever sees it.
+- **Read.** Type a maths question, such as "What is the perimeter of a rectangle 3 cm wide and 6 cm long?"
+- **Guess.** AI writes down what a child might do wrong. One guess: multiply the sides, which gives the area.
+- **Mark.** Code runs every guess. The area is 18, and so is the perimeter. Full marks for the wrong method.
+- **Repair.** Code makes the smallest change that works, 6 to 5. Now the right answer is 16, the mistake gives 15, and the teacher can see it.
+- **Prove.** Slide a ruler under any number: red values let a mistake through, green ones are fair.
 
-1. You type a maths question, for example "What is the perimeter of a rectangle 3 cm wide and 6 cm long?"
-2. AI guesses what a child might do wrong. One guess is to multiply the sides, which gives the area.
-3. Code runs every guess. The area is 18, and so is the perimeter. **Full marks for the wrong method.**
-4. Code changes one number, 6 to 5. Now the right answer is 16 and the mistake gives 15. The mistake shows.
+A sample worksheet of eight questions is mended in one click. Lucky Marks is for anyone who writes questions where only the answer is seen: teachers, quiz makers and practice apps.
 
-You can also slide a ruler under each number and see which values are fair (green) and which let a mistake through (red), or fix a whole worksheet at once.
+## Try it in 60 seconds, no login
 
-It is for anyone who writes questions where only the answer is seen: teachers, quiz makers and people who run practice apps.
+1. Open [lucky-marks.vercel.app](https://lucky-marks.vercel.app) and watch 64 answers being marked.
+2. Click **What is (-8) - (-5)?** and see the mistake behind 138 real lucky marks.
+3. Slide a ruler until every red tick is gone.
+4. Type a question of your own.
 
-## How AI is used, and what code decides
+## AI guesses. Code decides. A teacher has the last word.
 
 | Step | Who |
 |---|---|
-| Finds the numbers, writes the right method and 4 to 6 wrong ones | Google Gemini API (gemini-3.1-flash-lite first, then gemini-3.5-flash-lite and gemini-3.6-flash if it is slow or busy) |
-| Refuses a reading that changes the wording, loses a number or breaks | Code |
-| Reads the question a second time, without seeing the first reading | Google Gemini |
-| Checks that both readings agree on up to 600 other versions. If they differ, it stops. If the second answer never comes, the page says so | Code |
-| Marks every method with exact fractions, and adds every one-step sum the AI missed | Code |
-| Finds the smallest change that catches every method and keeps the answer simple | Code |
+| Finds the numbers, writes the right method and 4 to 6 wrong ones | Google Gemini |
+| Reads the question again without seeing the first reading. Both must agree on up to 600 other versions, or it stops | Gemini, checked by code |
+| Marks every method with exact fractions, and adds the simple shortcuts the AI missed | Code |
+| Finds the smallest change that catches them all and keeps the answer simple | Code |
 
 The AI never decides whether a question is fair. It writes its methods in a tiny language I made, with no loops and no way to reach anything outside, so running what it wrote is safe.
 
-## How I built it
+Built with React, TypeScript and Vite on Vercel. 56 automated tests, and a second program, written separately, must agree with the first on 10,000 random questions every time the code changes.
 
-React, TypeScript and Vite on Vercel, with Gemini called from the server. The checking part is plain TypeScript with 52 automated tests. A second program, written separately in a different way, must agree with it on 10,000 random questions every time the code changes.
-
-## Does it work? Good and bad results
+## I measured it
 
 **39 faulty questions. Who can fix them?**
 
 | Who | Fixed |
 |---|---|
-| Small AI (Gemini Flash-Lite), on its own | 12 of 39 |
+| Small AI (Gemini Flash-Lite) | 12 of 39 |
 | Small AI, given my list of wrong methods | 18 of 39 |
-| ChatGPT, on its own | 29 of 39 |
-| ChatGPT, given my list | 39 of 39 |
-| Lucky Marks | 39 of 39 |
+| ChatGPT | 29 of 39 |
+| ChatGPT, given my list of wrong methods | **39 of 39** |
+| Lucky Marks | **39 of 39** |
 
-When I asked the small AI to fix 16/64, where crossing out the sixes gives the right answer by luck, it gave back 19/95. Cross out the nines and it happens again.
+Asked to fix 16/64, where crossing out the sixes gives the right answer by luck, the small AI gave back 19/95. Cross out the nines and it happens again.
 
-ChatGPT with my list did as well as my tool, so I will not say that AI cannot do this. What it lacked was the list of wrong methods, and a way to know it had finished. Lucky Marks brings both. The 39 for Lucky Marks is expected, because it is marked by the same list it searches.
+The jump from 29 to 39 is my favourite result. What even a strong AI was missing is the list of wrong methods, and a way to know it has finished. Lucky Marks brings both. (It should get all 39, because the same list marks it.)
 
-**Reading new questions.** On 20 questions the AI had never seen, it handled 19 and showed no wrong answer. One of those 19 was refused for the wrong reason, so 18 are clean. An earlier unseen set scored only 12.
+**New questions.** It read 18 of 20 questions it had never seen cleanly, and showed no wrong answer. My first version managed 4.
 
-It found the trap I had in mind in 5 of 7 questions, one short of my own pass mark.
+**Not just luck.** Random numbers of the same size would score 38% on the subtracting trick. The real problems give 70%.
 
-**The 45 of 64.** Random numbers of about the same size would give 38%. The real problems give 70%. One of the 64 has a third number. Without it the score is 44 of 63, still 70%.
+## The two bugs that made it better
 
-## Challenges
+**It got lucky too.** For the median of 3, 7 and 8, the AI wrote "take the second number". Right, but only because the numbers were already in order. That was the exact fault I was hunting, inside my own tool. So now a second reading must agree on other numbers.
 
-**My own tool got lucky too.** For the median of 3, 7 and 8, the AI wrote "take the second number". That is right, but only because the numbers were already in order. It was the fault I was hunting in school questions, inside my own tool. That is why there is now a second reading that must agree on other numbers.
+**It missed the most famous one.** I typed (-8) - (-5) and it said "fair". The AI had not thought of that mistake, so now code tries the minus-sign shortcuts itself. Then it taught me something: turn the question round to (-5) - (-8), and a student who only forgets the minus signs gets full marks. No single version catches both. Lucky Marks writes a pair.
 
-**My first AI test scored 4 out of 20.** My prompt asked for a rule in one format and my check wanted another. Later, on questions it had never seen, it scored 12 out of 20, mostly because the AI wrote one extra pair of brackets and my code refused it. No wrong answer reached the screen either time, because the check refuses anything it is not sure of. Every bad score is still in the [bug diary](https://github.com/samarthkumble/lucky-marks/blob/main/eval/DIARY.md).
+Every bug and every bad score is in the public [bug diary](https://github.com/samarthkumble/lucky-marks/blob/main/eval/DIARY.md).
 
 ## What I am proud of
 
-- It shows its bad results next to its good ones.
-- When it is not sure, it stops.
-- Anyone can try it in one minute, with no login.
+- It flags both of those real questions, and repairs them.
+- When it is not sure, it stops. No wrong answer reached the screen in any of my reading tests.
+- Anyone can feel the problem in ten seconds and fix a question in sixty.
 
 ## What I learned
 
 A right answer is weak evidence. That is true for a student, for an AI, and for my own tests.
 
-## Limits and responsible use
+## Responsible use and limits
 
-- "Fair" means fair against the wrong methods it tried. Children invent others.
-- No teacher has tested it yet. That is the first thing I want to change.
-- It does not say how many students use each wrong method.
+- It judges questions, never students. Nothing you type is stored by me. It goes to Google Gemini to be read, so the page asks people to leave out names.
+- "Fair" means fair against the wrong methods it tried. Children invent new ones, so a teacher should look before using it.
 - It works for questions answered from their numbers, not proofs, drawings or essays.
-- It never sees or marks a student. Typed questions go to Google Gemini and are not stored by me, and the page asks people to leave out names.
-- A teacher should still look at each result before using it.
+- So far it has been tested on real questions, not yet with teachers in a classroom.
 
 ## What's next
 
-Test it with real teachers, add more topics, and check a whole question bank at once.
+A trial with teachers comes first. Then more topics, and checking a whole question bank at once.
 
-## Credits and tools
+## Credits
 
-- The 64 word problems: ASDiv (Miao, Liang and Su, 2020, CC BY-NC 4.0). I publish the numbers, not the wording.
-- The idea that question writers should make this check by hand: Imran and Bulathwela, "Catching the Correct Answer Trap". Wrong methods written as code: MalruleLib. Lucky Marks joins the two and repairs the question.
-- Claude (Anthropic) helped me research, write and test the code. ChatGPT was the strong AI in the comparison, criticised the idea, and drafted the design direction.
-- The voice in the video is an AI voice, Google Gemini text-to-speech.
-- Libraries: React, Vite, zod, Vitest. Fonts: Lexend and Kalam.
+The 64 problems: ASDiv (Miao, Liang and Su, 2020, CC BY-NC 4.0). I publish the numbers, not the wording. The idea of this check: Imran and Bulathwela, "Catching the Correct Answer Trap". Wrong methods written as code: MalruleLib. Claude (Anthropic) helped me research, write and test the code. ChatGPT was the strong AI in the comparison, criticised the idea and drafted the design direction. The voice in the video is an AI voice, Google Gemini text-to-speech. Libraries: React, Vite, zod, Vitest. Fonts: Lexend and Kalam.

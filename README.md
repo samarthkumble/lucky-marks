@@ -8,6 +8,8 @@ In an online quiz or a multiple-choice test, a child gives only the answer. Nobo
 
 Some maths questions give full marks to a wrong method. Lucky Marks finds them, shows which wrong methods get through, and changes the numbers as little as it can so that they fail.
 
+It happens to real students. In 20,964 real answers from the Eedi platform, 343 were right with wrong thinking, and [just two questions account for 71% of those](https://arxiv.org/abs/2605.23925): (-8) - (-5) and ?/10 = 9/15. Lucky Marks flags both and repairs them.
+
 **Try it:** https://lucky-marks.vercel.app (no login)
 
 **Watch it:** https://youtu.be/O2b46s5ZOzs (2 min 46 s)
@@ -18,8 +20,9 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 
 1. Watch the 64 answers being marked.
 2. Click the **perimeter** question. AI guesses what a child might do wrong, and code marks every guess. A child who works out the area by mistake still gets 18, and full marks. Then code changes one number.
-3. Make a question fair yourself: slide a ruler. Red values let a wrong method through, green ones are fair.
-4. Type your own question.
+3. Click **What is (-8) - (-5)?**, the question behind 138 real lucky marks. One version cannot catch every mistake, so you get a pair.
+4. Make a question fair yourself: slide a ruler. Red values let a wrong method through, green ones are fair.
+5. Type your own question.
 
 ## What AI does and what code decides
 
@@ -30,7 +33,7 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 | Finds the numbers, writes the right method and 4 to 6 likely wrong ones | Gemini | If it changes the wording, loses a number or splits a decimal, we stop |
 | Runs every method with exact fractions | Code | Methods are written in a tiny language we made. It has no loops and cannot reach anything outside, so running what an AI wrote is safe |
 | Throws out bad guesses | Code | Broken, repeated, secretly right, or ignoring the numbers |
-| Tries every one-step sum with the same numbers | Code | Catches simple traps the AI missed |
+| Tries every one-step sum with the same numbers, and the minus-sign shortcuts | Code | Catches simple traps the AI missed |
 | Reads the question a second time without seeing the first reading | Gemini | Both must give the same answers on up to 600 other versions, or we stop. If the AI cannot answer twice, the page says it was read once |
 | Finds the smallest change of numbers that catches every method and leaves a simple answer | Code | Tries every one-number change, then two. A second program, written separately, must agree on 10,000 random questions on every push |
 
@@ -59,7 +62,7 @@ Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines wo
 | Set 2, never seen | 12 | 0 |
 | Set 3, never seen, after more fixes | 19 | 0 |
 
-One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and `npm run eval -- read3 https://your-site` runs a test against your own copy.
+One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. One it missed was in (-9) - (-4); code now tries that shortcut itself. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and `npm run eval -- read3 https://your-site` runs a test against your own copy.
 
 ## What it cannot do
 
@@ -67,7 +70,7 @@ One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5
 - A one-step sum found by code can also be the last step of right working, so a teacher should look at each one.
 - It does not say how many children use each wrong method. We found no source saying that subtracting is a common mistake for this topic, so we call it a shortcut.
 - It works for questions answered from their numbers: no proofs, drawings or essays.
-- No teacher has tested it yet.
+- It has been tested on real questions, not yet with teachers in a classroom.
 - It never sees or marks a student, and nothing you type is stored by us. Typed questions go to Google Gemini.
 
 ## Run it
@@ -75,7 +78,7 @@ One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5
 ```bash
 npm install
 npm run dev            # the page. The three examples use saved readings without a key
-npm test               # 52 tests
+npm test               # 56 tests
 npm run prove -- 10000 # the second program against the engine
 npm run audit -- path/to/ASDiv.xml
 ```
@@ -87,7 +90,7 @@ To read new questions, run the `api` folder on Vercel with `GEMINI_API_KEY` set 
 ## Built on
 
 - The 64 word problems: ASDiv (Miao, Liang and Su, ACL 2020, CC BY-NC 4.0). We publish the numbers, site names and ids, not the wording.
-- The idea that question writers should make this check: Imran and Bulathwela, [Catching the Correct Answer Trap](https://arxiv.org/abs/2605.23925).
+- The idea that question writers should make this check, and the counts from real students: Imran and Bulathwela, [Catching the Correct Answer Trap](https://arxiv.org/abs/2605.23925).
 - Wrong methods as code, used to study students: [MalruleLib](https://arxiv.org/abs/2601.03217).
 - React, Vite, TypeScript, zod, Vercel, Google Gemini. Fonts: Lexend and Kalam.
 

@@ -112,7 +112,7 @@ export function Live({ play }: { play: (r: Reading) => void }) {
               </tbody>
             </table>}
             <p className="now-fair">{view.fixed.length > 1 ? 'Together they are fair.' : 'Now the mistake shows.'}</p>
-            <p>None of the {view.report.outcomes.length} wrong methods we tried gets full marks any more: the ones AI guessed, and {view.sums} one-step sums that code tried by itself.</p>
+            <p>{view.fixed.length > 1 ? <>Each of the {view.report.outcomes.length} wrong methods we tried now loses a mark on one of them</> : <>None of the {view.report.outcomes.length} wrong methods we tried gets full marks any more</>}: the ones AI guessed, and {view.sums} simple sums that code tried by itself.</p>
           </> : <>
             <h3>This question is fair</h3>
             <p>None of the {view.report.outcomes.length} wrong methods we tried gets full marks.{view.danger && <> With this change, one would:</>}</p>

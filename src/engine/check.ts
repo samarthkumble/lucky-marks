@@ -111,12 +111,12 @@ export function simpleSums(q: Question): Method[] {
     if (!below.has(a) && !below.has(b)) return;
     const x = `abs(${a})`, y = `abs(${b})`;
     for (const [code, show, doing] of [
-      [`max(${x}, ${y}) - min(${x}, ${y})`, `{big:${a},${b}} - {small:${a},${b}}`, 'takes the small one from the big one'],
-      [`${x} + ${y}`, `{size:${a}} + {size:${b}}`, 'adds'],
-      [`${x} * ${y}`, `{size:${a}} × {size:${b}}`, 'multiplies'],
+      [`max(${x}, ${y}) - min(${x}, ${y})`, `{big:${a},${b}} - {small:${a},${b}}`, 'Takes the small one from the big one'],
+      [`${x} + ${y}`, `{size:${a}} + {size:${b}}`, 'Adds'],
+      [`${x} * ${y}`, `{size:${a}} × {size:${b}}`, 'Multiplies'],
     ] as const) {
-      add(code, show, `Forgets the minus signs and ${doing}`);
-      add(`-(${code})`, `${show}, then a minus`, `Forgets the minus signs, ${doing}, always writes a minus in front`);
+      add(code, show, `${doing}, forgetting the minus signs`);
+      add(`-(${code})`, `${show}, then a minus`, `${doing}, then always writes a minus in front`);
     }
   }));
   return out;

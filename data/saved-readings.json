@@ -66,6 +66,72 @@
   }
  },
  {
+  "typed": "What is (-8) - (-5)?",
+  "when": "23 December 2026",
+  "model": "gemini-3.1-flash-lite",
+  "second": {
+   "code": "a - b",
+   "versions": 157
+  },
+  "raw": {
+   "ok": true,
+   "text": "What is ({a}) - ({b})?",
+   "topic": "integer subtraction",
+   "slots": [
+    {
+     "name": "a",
+     "value": "-8",
+     "min": "-20",
+     "max": "-1",
+     "step": "1"
+    },
+    {
+     "name": "b",
+     "value": "-5",
+     "min": "-20",
+     "max": "-1",
+     "step": "1"
+    }
+   ],
+   "right": "a - b",
+   "rules": [
+    "a != b"
+   ],
+   "methods": [
+    {
+     "name": "Adding the absolute values and keeping the negative sign",
+     "working": "- (abs({a}) + abs({b}))",
+     "code": "-(abs(a) + abs(b))"
+    },
+    {
+     "name": "Subtracting the absolute values",
+     "working": "abs({a}) - abs({b})",
+     "code": "abs(a) - abs(b)"
+    },
+    {
+     "name": "Adding the numbers directly",
+     "working": "{a} + {b}",
+     "code": "a + b"
+    },
+    {
+     "name": "Subtracting the second from the first without changing signs",
+     "working": "{a} - {b}",
+     "code": "a - b"
+    },
+    {
+     "name": "Adding the absolute values",
+     "working": "abs({a}) + abs({b})",
+     "code": "abs(a) + abs(b)"
+    },
+    {
+     "name": "Subtracting the first from the second",
+     "working": "{b} - {a}",
+     "code": "b - a"
+    }
+   ]
+  }
+ },
+ {
   "typed": "What is the lowest common multiple of 3 and 8?",
   "when": "23 December 2026",
   "model": "gemini-3.1-flash-lite",
