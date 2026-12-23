@@ -3,6 +3,10 @@
   "typed": "What is the lowest common multiple of 3 and 8?",
   "when": "23 December 2026",
   "model": "gemini-3.1-flash-lite",
+  "second": {
+   "code": "lcm(a, b)",
+   "versions": 89
+  },
   "raw": {
    "ok": true,
    "text": "What is the lowest common multiple of {a} and {b}?",
@@ -12,14 +16,14 @@
      "name": "a",
      "value": "3",
      "min": "2",
-     "max": "12",
+     "max": "10",
      "step": "1"
     },
     {
      "name": "b",
      "value": "8",
      "min": "2",
-     "max": "12",
+     "max": "10",
      "step": "1"
     }
    ],
@@ -29,29 +33,29 @@
    ],
    "methods": [
     {
-     "name": "Multiplies the two numbers together",
+     "name": "Multiply the numbers",
      "working": "{a} * {b}",
      "code": "a * b"
     },
     {
-     "name": "Adds the two numbers together",
+     "name": "Add the numbers",
      "working": "{a} + {b}",
      "code": "a + b"
     },
     {
-     "name": "Finds the greatest common divisor instead",
+     "name": "Find the greatest common divisor instead",
      "working": "gcd({a}, {b})",
      "code": "gcd(a, b)"
     },
     {
-     "name": "Divides the product by 2",
-     "working": "({a} * {b}) / 2",
-     "code": "(a * b) / 2"
+     "name": "Divide the larger by the smaller",
+     "working": "{b} / {a}",
+     "code": "b / a"
     },
     {
-     "name": "Takes the larger number and adds the smaller one",
-     "working": "max({a}, {b}) + min({a}, {b})",
-     "code": "max(a, b) + min(a, b)"
+     "name": "Take the larger number",
+     "working": "max({a}, {b})",
+     "code": "max(a, b)"
     }
    ]
   }
@@ -60,10 +64,14 @@
   "typed": "What is the perimeter of a rectangle 3 cm wide and 6 cm long?",
   "when": "23 December 2026",
   "model": "gemini-3.1-flash-lite",
+  "second": {
+   "code": "2 * (a + b)",
+   "versions": 155
+  },
   "raw": {
    "ok": true,
    "text": "What is the perimeter of a rectangle {a} cm wide and {b} cm long?",
-   "topic": "perimeter",
+   "topic": "Perimeter",
    "slots": [
     {
      "name": "a",
@@ -82,33 +90,38 @@
    ],
    "right": "2 * (a + b)",
    "rules": [
-    "a < b"
+    "a != b"
    ],
    "methods": [
     {
      "name": "Adding the two given numbers",
-     "working": "",
+     "working": "{a} + {b}",
      "code": "a + b"
     },
     {
      "name": "Multiplying the two given numbers",
-     "working": "",
+     "working": "{a} * {b}",
      "code": "a * b"
     },
     {
-     "name": "Multiplying the length by 2 only",
-     "working": "",
-     "code": "b * 2"
+     "name": "Adding the two numbers and doubling only one",
+     "working": "{a} + {b} * 2",
+     "code": "a + (b * 2)"
     },
     {
-     "name": "Adding the length to twice the width",
-     "working": "",
-     "code": "b + 2 * a"
+     "name": "Adding all sides but missing one",
+     "working": "{a} + {a} + {b}",
+     "code": "a + a + b"
     },
     {
-     "name": "Squaring the length",
-     "working": "",
-     "code": "b ^ 2"
+     "name": "Doubling the length and adding the width",
+     "working": "{b} * 2 + {a}",
+     "code": "b * 2 + a"
+    },
+    {
+     "name": "Calculating the area instead of perimeter",
+     "working": "{a} * {b}",
+     "code": "a * b"
     }
    ]
   }
@@ -116,63 +129,68 @@
  {
   "typed": "Work out 3/4 of 16.",
   "when": "23 December 2026",
-  "model": "gemini-3.1-flash-lite",
+  "model": "gemini-3.5-flash-lite",
+  "second": {
+   "code": "(a / b) * c",
+   "versions": 217
+  },
   "raw": {
    "ok": true,
    "text": "Work out {a}/{b} of {c}.",
-   "topic": "fractions of amounts",
+   "topic": "fractions of quantities",
    "slots": [
     {
      "name": "a",
      "value": "3",
      "min": "1",
-     "max": "10",
+     "max": "9",
      "step": "1"
     },
     {
      "name": "b",
      "value": "4",
      "min": "2",
-     "max": "12",
+     "max": "10",
      "step": "1"
     },
     {
      "name": "c",
      "value": "16",
      "min": "4",
-     "max": "100",
+     "max": "40",
      "step": "4"
     }
    ],
-   "right": "(c / b) * a",
+   "right": "c / b * a",
    "rules": [
+    "a < b",
     "mod(c, b) == 0"
    ],
    "methods": [
     {
-     "name": "Adding the numerator and denominator then dividing by the amount",
-     "working": "",
-     "code": "(a + b) / c"
+     "name": "Multiply top and bottom by whole number",
+     "working": "{a} * {c} / ({b} * {c})",
+     "code": "a * c / (b * c)"
     },
     {
-     "name": "Multiplying the numerator by the amount and ignoring the denominator",
-     "working": "",
-     "code": "a * c"
+     "name": "Add numerator and denominator then multiply",
+     "working": "({a} + {b}) * {c}",
+     "code": "(a + b) * c"
     },
     {
-     "name": "Adding the numerator to the amount and ignoring the denominator",
-     "working": "",
-     "code": "a + c"
+     "name": "Multiply numerator and denominator",
+     "working": "{a} * {b} * {c}",
+     "code": "a * b * c"
     },
     {
-     "name": "Dividing the amount by the numerator and ignoring the denominator",
-     "working": "",
+     "name": "Divide whole by numerator",
+     "working": "{c} / {a}",
      "code": "c / a"
     },
     {
-     "name": "Multiplying the denominator by the amount",
-     "working": "",
-     "code": "b * c"
+     "name": "Add the numbers together",
+     "working": "{a} + {b} + {c}",
+     "code": "a + b + c"
     }
    ]
   }

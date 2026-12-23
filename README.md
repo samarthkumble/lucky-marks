@@ -2,23 +2,84 @@
 
 **Every test checks the student. This one checks the question.**
 
-A child who only subtracts gets full marks on 45 of 64 real "highest common factor" questions. Lucky Marks finds the wrong methods that a maths question lets through, then finds the smallest change of numbers that catches them.
+Take 64 real school questions about highest common factors. Never work one out. Just subtract the small number from the big one. You score **45 out of 64**.
 
-Work in progress for SLAY HACKS 2026. Results, limits and a video will be added here before the deadline.
+Some maths questions give full marks to a wrong method. Lucky Marks finds them, shows which wrong methods get through, and changes the numbers as little as it can so that they fail.
+
+**Try it:** https://lucky-marks.vercel.app (no login)
+
+## In one minute
+
+1. Watch the 64 questions being marked.
+2. Click **Work out 3/4 of 16**. AI guesses what a child might do wrong. Code marks every guess, then finds two traps the AI missed: 16 - 4 and 3 x 4 both give 12.
+3. Make a question fair yourself: drag a blue number until every red tick is gone.
+4. Type your own question.
+
+## What AI does and what code decides
+
+| Step | Who | What stops it going wrong |
+|---|---|---|
+| Finds the numbers, writes the right method and 4 to 6 likely wrong ones | Gemini | If it changes the wording, loses a number or splits a decimal, we stop |
+| Runs every method with exact fractions | Code | Methods are written in a tiny language we made. It has no loops and cannot reach anything outside, so running what an AI wrote is safe |
+| Throws out bad guesses | Code | Broken, repeated, secretly right, or ignoring the numbers |
+| Tries every one-step sum with the same numbers | Code | Catches simple traps the AI missed |
+| Reads the question a second time without seeing the first reading | Gemini | Both must give the same answers on up to 600 other versions, or we stop. If the AI is busy, the page says it was read once |
+| Finds the smallest change of numbers that catches every method and leaves a simple answer | Code | Tries every one-number change, then two. A second program, written separately, must agree on 10,000 random questions on every push |
+
+## Results, good and bad
+
+**The finding.** Subtracting gets 45 of 64 real questions right (70%). Random numbers of about the same size give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
+
+**39 faulty questions, five ways to fix them**
+
+| Who fixed them | Fixed | A wrong method still passes | Question broken |
+|---|---|---|---|
+| Small AI (Gemini Flash-Lite), on its own | 12 | 22 | 5 |
+| Small AI, given our list of wrong methods | 18 | 20 | 1 |
+| Strong AI (ChatGPT), on its own | 29 | 10 | 0 |
+| Strong AI, given our list of wrong methods | 39 | 0 | 0 |
+| Lucky Marks | 39 | 0 | 0 |
+
+Asked to fix 16/64, the small AI answered 19/95, where crossing out the nines works too. A strong AI can match us once it has the list. What we add is the list, and a check that says when you are done. Ours gets all 39 because it is marked by the same list it searches.
+
+**Reading a typed question**, 20 questions each time, pass marks written first:
+
+| Test | Handled | Wrong answers shown |
+|---|---|---|
+| Set 1, first run | 4 | 0 |
+| Set 1, after fixes | 19 | 0 |
+| Set 2, never seen | 12 | 0 |
+| Set 3, never seen, after more fixes | 19 | 0 |
+
+One of the last 19 was refused for the wrong reason, so 18 are clean. It found 5 of 7 known traps, one short of our pass mark. The full story is in [the bug diary](eval/DIARY.md), the raw results are in [eval/results](eval/results), and anyone can [run the tests](https://lucky-marks.vercel.app/tests.html).
+
+## What it cannot do
+
+- "Caught" means caught among the methods we tried. Children invent others.
+- It does not say how many children use each wrong method. We found no source saying that subtracting is a common mistake for this topic, so we call it a shortcut.
+- It works for questions answered from their numbers: no proofs, drawings or essays.
+- No teacher has tested it yet.
+- It never sees or marks a student, and nothing you type is stored by us. Typed questions go to Google Gemini.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev            # the page, with ten ready questions
-npm test               # unit tests
-npm run prove -- 10000 # a second program checks the engine on random questions
+npm run dev            # the page. The three examples use saved readings without a key
+npm test               # 50 tests
+npm run prove -- 10000 # the second program against the engine
+npm run audit -- path/to/ASDiv.xml
 ```
 
-Reading your own question and the plain AI comparison need the `api` folder to run on Vercel with `GEMINI_API_KEY` set (see `.env.example`).
+To read new questions, run the `api` folder on Vercel with `GEMINI_API_KEY` set (see `.env.example`).
 
-## Data
+`src/engine` is the language, the search and the checks. `src/server` talks to Gemini. `scripts/second-opinion.ts` is the second program. `eval` holds the questions, results and diary.
 
-The 64 questions come from ASDiv (Miao, Liang and Su, ACL 2020, CC BY-NC 4.0). `data/hcf-audit.json` holds only the numbers, the source site and the question id.
+## Built on
 
-Made by Samarth Kumble with help from Claude. Code: MIT.
+- The 64 questions: ASDiv (Miao, Liang and Su, ACL 2020, CC BY-NC 4.0). We publish the numbers, site names and ids, not the wording.
+- The idea that question writers should make this check: Imran and Bulathwela, [Catching the Correct Answer Trap](https://arxiv.org/abs/2605.23925).
+- Wrong methods as code, used to study students: [MalruleLib](https://arxiv.org/abs/2601.03217).
+- React, Vite, TypeScript, zod, Vercel, Google Gemini. Fonts: Lexend and Kalam.
+
+Made by Samarth Kumble for SLAY HACKS 2026. Claude (Anthropic) helped research, write and test the code. ChatGPT was used as the strong AI in the comparison and to criticise the idea. Code: MIT.

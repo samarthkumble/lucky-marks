@@ -194,6 +194,6 @@ describe('writing a sum the way a person would', () => {
 
 describe('saved readings', () => {
   it('still pass every check, and each has a trap that can be fixed', () => {
-    for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; expect(f.report.lucky, s.typed).toBe(0); }
+    for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; expect(f.report.lucky, s.typed).toBe(0); expect(agrees(q, { right: s.second.code })).toMatchObject({ same: true, versions: s.second.versions }); }
   });
 });

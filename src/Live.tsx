@@ -37,7 +37,7 @@ export function Live({ play }: { play: (r: Reading) => void }) {
       if (res.ok) got = d as Reading; else why = d.error;
     } catch { /* the message above is enough */ }
     // If the AI is busy, an example falls back to a reading we saved earlier, and says so.
-    if (!got && back) got = { ...accept(back.raw, back.typed), model: back.model, twice: true, savedOn: back.when };
+    if (!got && back) got = { ...accept(back.raw, back.typed), model: back.model, twice: true, second: back.second, savedOn: back.when };
     if (got) setR(got); else setError(why);
     setBusy('');
   }
