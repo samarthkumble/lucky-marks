@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "audit": "tsx scripts/audit.ts",
+    "audit:all": "tsx scripts/audit-all.ts",
     "prove": "tsx scripts/second-opinion.ts",
     "eval": "tsx scripts/evaluate.ts"
   },

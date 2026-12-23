@@ -5,6 +5,8 @@ import { check, cover, landscape, original, repair, screen, sheet, simpleSums, t
 import { READY } from '../src/engine/library.js';
 import audit from '../data/hcf-audit.json';
 import saved from '../data/saved-readings.json';
+import bank from '../data/bank.json';
+import { bankQuestion, shortcuts } from '../src/engine/bank.js';
 import { asSum, working } from '../src/engine/words.js';
 import { accept, agrees, tidy } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
@@ -198,6 +200,18 @@ describe('the two questions behind 245 real lucky marks', () => {
   });
   it('finds a lucky mark in ?/10 = 9/15 and fixes it with one number', () => { const q = ready('gap').question; expect(check(q, original(q)).lucky).toBe(1); expect(repair(q)!).toMatchObject({ changed: 1, report: { lucky: 0 } }); });
   it('adds no minus-sign shortcuts when nothing is below zero', () => { expect(simpleSums(ready('hcf').question).some((m) => m.code.includes('abs'))).toBe(false); });
+});
+
+describe('the question bank', () => {
+  const work = (f: { right: string; numbers: string[] }) => { const q = bankQuestion(f.right, f.numbers); q.methods = shortcuts(q); return q; };
+  it('has 180 faulty problems in 1,657, and every one can be repaired', () => {
+    expect(bank.flagged).toHaveLength(180); expect(Object.values(bank.grades).join('')).toHaveLength(1657); expect([...Object.values(bank.grades).join('')].filter((c) => c === '1')).toHaveLength(180);
+    let one = 0;
+    for (const f of bank.flagged) { const q = work(f); expect(check(q, original(q)).lucky, f.id).toBeGreaterThan(0); const r = repair(q)!; expect(r.report.lucky, f.id).toBe(0); if (r.changed === 1) one++; }
+    expect(one).toBe(162);
+  });
+  it('does not call 5 x 3 a shortcut for 5 + 5 + 5', () => { const q = work({ right: 'a + a + a', numbers: ['5', '3'] }); expect(check(q, original(q)).lucky).toBe(0); });
+  it('finds 11 + 5 in 11 - 5 + 10', () => { const q = work({ right: 'a - b + c', numbers: ['11', '5', '10'] }); expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.code)).toEqual(['a + b']); });
 });
 
 describe('writing a sum the way a person would', () => {

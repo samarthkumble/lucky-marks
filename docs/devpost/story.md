@@ -19,11 +19,19 @@ Those students need help, and the numbers somebody picked hid it. The researcher
 
 ![Two real questions, and a shortcut that gets full marks on each](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/8-real-students.jpg)
 
-## I tried it on 64 more questions
+## Then I tested real questions
 
 I took 64 real word problems whose answer is a highest common factor, like sharing two kinds of things into equal kits. I did not solve a single one. I just subtracted the smaller number from the bigger one.
 
 **I scored 45 out of 64.** Random pairs of about the same size that share a factor would give 38%. The real problems give 70%.
+
+Then I ran Lucky Marks on every problem in that public set whose answer is one calculation: **1,657 real school word problems.**
+
+**In 180 of them, more than 1 in 10, a child can use one wrong step, or just copy a number, and still get full marks.** For example, you have 11 tickets, use 5 and win 10 more. The answer is 16. So is 11 + 5.
+
+Lucky Marks repaired all 180 in about a second, 162 of them by changing a single number. You can press the button and watch it happen on your own device. A second program, written in another language, found the same 180 and agreed with every repair.
+
+![1,657 squares, one for each real problem. 180 are red](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/9-question-bank.jpg)
 
 ## What it does
 
@@ -40,7 +48,8 @@ It is for anyone who writes questions where only the answer is seen: teachers, q
 1. Open [lucky-marks.vercel.app](https://lucky-marks.vercel.app) and watch 64 answers being marked.
 2. Click **What is (-8) - (-5)?** and watch a shortcut get full marks. Then see the pair of questions that catches it.
 3. Slide a ruler until every red tick is gone.
-4. Type a question of your own.
+4. Press **Repair all 180** and watch a whole question bank turn green.
+5. Type a question of your own.
 
 ## AI guesses. Code decides. A teacher has the last word.
 
@@ -52,7 +61,7 @@ It is for anyone who writes questions where only the answer is seen: teachers, q
 
 Code gives the verdict, using the AI's guesses and its own. The AI writes its methods in a tiny language I made, with no loops and no way to reach anything outside, so running what it wrote is safe.
 
-Built with React, TypeScript and Vite on Vercel. 56 automated tests, and a second program, written separately, must agree with the first on 10,000 random questions every time the code changes.
+Built with React, TypeScript and Vite on Vercel. 59 automated tests, and a second program, written separately, must agree with the first on 10,000 random questions every time the code changes.
 
 ## I measured it
 
@@ -101,13 +110,14 @@ A right answer is weak evidence. That is true for a student, for an AI, and for 
 ## Responsible use and limits
 
 - It judges questions, never students. Nothing you type is stored by me. It goes to Google Gemini to be read, so the page asks people to leave out names.
+- Random numbers would be about as bad as the 1,657 real problems (13% against 11%). So this is not about careless writers. It is a check that has to be done. Some of the 180 shortcuts are ones few children would try, and the right sums came with the problems, so no AI read them.
 - "Fair" means fair against the wrong methods it tried. It can miss one (it found 5 of 7 known traps in my last unseen test), and a shortcut it flags can also be part of right working. So a teacher should look at each result.
 - It works for questions answered from their numbers, not proofs, drawings or essays.
 - So far it has been tested on real questions and tried by one teacher. It has not been used in a class yet.
 
 ## What's next
 
-A small trial. Give one class the original questions and the repaired ones, ask "How did you get it?", and count the lucky marks in each. Then more topics, and checking a whole question bank at once.
+A small trial. Give one class the original questions and the repaired ones, ask "How did you get it?", and count the lucky marks in each. Then more topics, and reading a whole question bank straight from its wording.
 
 ## Credits
 

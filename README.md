@@ -39,6 +39,10 @@ It happens to real students. In 20,964 real answers from the Eedi platform, 343 
 
 ## Results, good and bad
 
+![1,657 squares, one for each real problem. 180 are red](docs/question-bank.jpg)
+
+**A whole question bank.** We ran Lucky Marks on every ASDiv problem whose answer is one calculation: 1,657 real school word problems. In **180, more than 1 in 10,** one wrong step or just copying a number gets full marks. Example: 11 - 5 + 10 = 16, and so is 11 + 5. It repaired all 180, 162 of them by changing one number, in about a second. Random numbers would do about the same (13%), so this is not careless writing. It is a check that has to be done. A second program in Python found the same 180 and agreed with every repair. [Rules, written before the first run, and results](eval/BIG-AUDIT.md).
+
 **The finding.** Subtracting gets 45 of 64 real word problems right (70%). One of them also has a third number; without it, 44 of 63, still 70%. Random pairs of about the same size that share a factor give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
 
 **39 faulty questions, five ways to fix them**
@@ -82,9 +86,11 @@ The builder's high school maths teacher tested a highest common factor question 
 ```bash
 npm install
 npm run dev            # the page. The four examples use saved readings without a key
-npm test               # 56 tests
+npm test               # 59 tests
 npm run prove -- 10000 # the second program against the engine
 npm run audit -- path/to/ASDiv.xml
+npm run audit:all -- path/to/ASDiv.xml                                  # the whole question bank
+python3 scripts/big_audit_check.py path/to/ASDiv.xml data/big-audit.json # the second count
 ```
 
 To read new questions, run the `api` folder on Vercel with `GEMINI_API_KEY` set (see `.env.example`).

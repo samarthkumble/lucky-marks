@@ -8,6 +8,7 @@ import { Answer } from './Answer.js';
 import audit from '../data/hcf-audit.json';
 import type { Reading } from './engine/ai.js';
 import { working } from './engine/words.js';
+import { Bank } from './Bank.js';
 import { Live } from './Live.js';
 import { Opening } from './Opening.js';
 import { Cross, Tick } from './Pen.js';
@@ -193,6 +194,8 @@ export function App() {
         </section>
 
         <Worksheet />
+
+        <Bank />
 
         <Results />
 

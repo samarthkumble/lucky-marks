@@ -123,6 +123,18 @@ main>.opening{background:var(--desk);color:#fff;display:grid;gap:2.5rem clamp(2r
 .register tbody th,.register thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;font-weight:500;padding-inline:.9rem 1rem;width:26%;background:#fff;line-height:1.35}.register thead th:first-child{background:var(--book)}.register tr:last-child>*{border-bottom:0}
 .register td:has(.tick){background:var(--faint-red)}.register td svg{width:2.4rem;display:block;margin:auto}.register .score{position:static;transform:none;display:table-cell;font-weight:650;font-size:1.2rem;color:var(--text);margin:0}.register .top .score{color:var(--red)}
 
+/* 4b. The question bank */
+.bank{background:var(--book)}.bank>p:not(.lead,.count,.fine){max-width:44rem;margin-top:2.5rem}.bank>.fine{margin-top:1rem}
+.grades{margin-top:2.75rem;display:grid;gap:1.1rem;cursor:pointer}.grades>div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.25rem;align-items:start}
+.grades p{line-height:1.3}.grades b{font-weight:600;display:block}.grades small{color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.grades>div>div{display:flex;flex-wrap:wrap;gap:3px}.grades i{width:11px;height:11px;background:#cdd4dc;border-radius:1px}.grades .red{background:var(--red)}.grades .ok{background:var(--green)}
+.grades .at{outline:3px solid var(--text);outline-offset:1.5px;z-index:1}
+.bank .bar{margin-top:1.5rem}
+.one{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem 2rem;margin-top:2.75rem;max-width:66rem}
+.one>div{background:#fff;border-radius:2px;padding:1.4rem 1.6rem 1.5rem;box-shadow:0 1px 2px #0003,0 18px 28px -20px #0008;border-top:5px solid var(--red)}.one>div+div{border-top-color:var(--green)}
+.one h3{font-size:1.25rem}.one p:not(.hand,.fine){color:var(--soft);font-size:.95rem;margin-top:.9rem}.one .hand{position:relative;font-size:1.75rem;font-weight:700;line-height:1.3;padding-right:3.5rem;overflow-wrap:anywhere}
+.one .pen{position:absolute;right:0;top:-.15rem;width:2.9rem}.one .cross{width:2rem;right:.4rem;top:.1rem}.one .fine{margin-top:1rem}
+
 /* 5. The evidence */
 .results{background:var(--desk);color:#fff}.results>p,.results .fine{color:var(--pale);max-width:44rem;margin-top:1.1rem}.results a{color:#fff}.results h3{margin-top:5rem}
 .scraps{display:flex;align-items:center;gap:clamp(.8rem,3vw,2.5rem);margin:3rem 0 0;max-width:62rem}
@@ -142,7 +154,7 @@ section.how{font:400 1.0625rem/1.62 var(--ui);letter-spacing:-.01em;color:var(--
 footer{background:var(--desk);color:var(--pale);padding-block:4.5rem}.last{font-size:clamp(1.7rem,4vw,3rem);line-height:1.15;font-weight:650;letter-spacing:-.04em;color:#fff;margin-bottom:2.5rem}footer a{color:#fff}
 
 .tests{padding:2rem var(--side)}.tests p{margin-top:.8rem;max-width:44rem}.tests ol{padding-left:2rem;margin-top:1rem;display:grid;gap:.4rem}pre{background:var(--book);padding:1rem;overflow:auto}
-@media(max-width:48rem){body{font-size:1rem}.lead,.says>p{font-size:1.0625rem}header{min-height:4rem}nav a:last-child{display:none}.says>p{margin-top:1.4rem}.says .bar{margin-top:1.4rem}.answer-sheet{transform:rotate(-1.3deg)}.under-sheet{transform:translate(4px,6px) rotate(1.2deg)}
+@media(max-width:48rem){.grades>div{grid-template-columns:1fr;gap:.4rem}.grades p{display:flex;gap:.6rem;align-items:baseline}.grades i{width:9px;height:9px}.one .hand{font-size:1.45rem}body{font-size:1rem}.lead,.says>p{font-size:1.0625rem}header{min-height:4rem}nav a:last-child{display:none}.says>p{margin-top:1.4rem}.says .bar{margin-top:1.4rem}.answer-sheet{transform:rotate(-1.3deg)}.under-sheet{transform:translate(4px,6px) rotate(1.2deg)}
 .egs{margin-inline:-1.25rem;padding-inline:1.25rem}.live form{flex-direction:column}.live input{padding-block:.8rem}
 .guesses li{grid-template-columns:minmax(0,1fr) auto;padding-inline:.6rem;gap:.1rem .8rem}.guesses .how{grid-row:2}.got{grid-area:1/2/3/3;gap:.3rem}.got>.tick{width:2.3rem}.got>.cross{width:1.5rem}.how{font-size:1.35rem}.guesses .out .what{grid-column:1/-1}
 .ba{width:100%}.ba th,.ba td{padding:.5rem .6rem}.pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1.25rem;padding-inline:1.25rem}.ruler{--gap:2.25rem;height:6rem}.rulers{gap:1rem}
