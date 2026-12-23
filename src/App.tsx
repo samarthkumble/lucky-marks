@@ -81,7 +81,7 @@ type Shown = { by: 'us'; sets: Numbers[]; fix?: Fix } | { by: 'ai'; numbers: Num
 
 export function App() {
   const [open, setOpen] = useState('hcf');
-  const [own, setOwn] = useState<{ question: Question; rejected: Rejected[] } | null>(null);
+  const [own, setOwn] = useState<{ question: Question; rejected: Rejected[]; twice?: boolean } | null>(null);
   const ready = READY.find((r) => r.id === open);
   const q = open === 'own' && own ? own.question : (ready ?? READY[0]!).question;
   const [n, setN] = useState<Numbers>(() => original(q));
@@ -110,7 +110,7 @@ export function App() {
   async function ask() {
     setState({ busy: true });
     try {
-      const d = await send<{ question: Question; rejected: Rejected[] }>('/api/question', { question: typed });
+      const d = await send<{ question: Question; rejected: Rejected[]; twice?: boolean }>('/api/question', { question: typed });
       setOwn(d); show('own', d.question); setState({ busy: false });
       document.getElementById('page')?.scrollIntoView({ block: 'start' });
     } catch (e) { setState({ busy: false, error: (e as Error).message }); }
@@ -196,6 +196,7 @@ export function App() {
             <ul className="slips">{report.outcomes.filter((o) => o.method.source !== 'code' || o.lucky || atHome.has(o.method.id)).map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
             {open === 'own' && own && <div className="who">
               <p>AI read your question and wrote {q.methods.length - sums} wrong methods.{sums > 0 && ` Code then tried ${sums} one-step sums with the same numbers. One appears here only if it gets full marks.`} Check that they match mistakes you have seen.</p>
+              <p>{own.twice ? 'The right answer was read twice, separately, and both readings agree on other numbers too.' : 'The right answer was read only once, because the AI was busy. Please check it yourself.'}</p>
               {own.rejected.length > 0 && <><p><b>Thrown out by code:</b></p><ul>{own.rejected.map((r, i) => <li key={i}>{r.method.name}: {r.reason}</li>)}</ul></>}
             </div>}
           </div>
@@ -224,7 +225,7 @@ export function App() {
         <section className="how" id="how">
           <h2>How it works</h2>
           <ol>
-            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop.</li>
+            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. A second, separate reading must agree on the right answer.</li>
             <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
             <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method.</li>
             <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>

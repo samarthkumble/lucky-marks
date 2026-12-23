@@ -3,7 +3,7 @@ import { run, tryRun, parse } from '../src/engine/lang.js';
 import { Rat } from '../src/engine/rational.js';
 import { check, cover, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
-import { accept } from '../src/engine/ai.js';
+import { accept, agrees, tidy } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
 import { compare, PLAIN } from '../scripts/second-opinion.js';
 
@@ -158,4 +158,25 @@ describe('traps the AI misses', () => {
     expect(() => ask('What is {a} + 2.', [['a', '1.5']], 'a + 2', 'a', 'What is 1.5 + 2.')).not.toThrow();
   });
   it('throws out a method that is only a fixed number', () => { const q = ready('area').question; expect(screen({ ...q, methods: [{ id: 'z', name: 'z', working: '', code: '18', source: 'ai' }] }).rejected[0]!.reason).toMatch(/ignores/); });
+});
+
+describe('small slips and second readings', () => {
+  const ask = (o: object, typed: string) => accept({ ok: true, topic: 't', rules: [], methods: [{ name: 'x', working: '', code: 'a + 1' }], ...o }, typed).question;
+  it('reads ** as a power, and × ÷ as times and divide', () => { expect(tidy('a ** 2;')).toBe('a ^ 2'); expect(tidy('a × b ÷ c')).toBe('a * b / c'); });
+  it('builds a range when the AI forgets one or sends nonsense', () => {
+    const q = ask({ text: 'What is {a} squared?', slots: [{ name: 'a', value: 3 }], right: 'a ** 2' }, 'What is 3 squared?'), s = q.slots[0]!;
+    expect(+s.min).toBeLessThan(3); expect(+s.max).toBeGreaterThan(3); expect(repair(q)).not.toBeNull();
+    const d = ask({ text: 'What is {a} + 2?', slots: [{ name: 'a', value: '1.5', min: '9', max: '1', step: '0' }], right: 'a + 2' }, 'What is 1.5 + 2?').slots[0]!;
+    expect(d.step).toBe('0.1'); expect(+d.min).toBeLessThan(1.5); expect(+d.max).toBeGreaterThan(1.5);
+    const n = ask({ text: 'What is ({a}) + 2?', slots: [{ name: 'a', value: '-6' }], right: 'a + 2' }, 'What is (-6) + 2?').slots[0]!;
+    expect(+n.min).toBeLessThan(-6); expect(+n.max).toBeLessThan(0);
+  });
+  it('stops a method that is right only for these numbers', () => {
+    const slots = ['3', '7', '8'].map((value, i) => ({ name: 'abc'[i]!, value, min: '1', max: '20', step: '1' }));
+    const q = ask({ text: 'What is the median of {a}, {b} and {c}?', slots, right: 'b' }, 'What is the median of 3, 7 and 8?');
+    expect(agrees(q, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' })).toBe(false);
+    expect(agrees({ ...q, rules: ['a <= b', 'b <= c'] }, { right: 'a + b + c - min(a, b, c) - max(a, b, c)' })).toBe(true);
+  });
+  it('accepts the same method written another way', () => { const q = ready('average').question; expect(agrees(q, { right: 'a/3 + b/3 + c/3' })).toBe(true); expect(agrees(q, { right: 'b' })).toBe(false); });
+  it('does not take rubbish as a second reading', () => { for (const x of [null, {}, { right: 'process.exit()' }]) expect(() => agrees(ready('area').question, x)).toThrow(); });
 });

@@ -69,6 +69,25 @@ function* combos(q: Question, cap: number): Generator<Numbers> {
   }
 }
 
+/** Does another way of writing the right method agree with ours on up to 600 versions of the question? */
+export function sameMethod(q: Question, code: string): boolean {
+  let seen = 0;
+  const lists = q.slots.map((s) => { const all = choices(s, 2000), k = Math.max(1, Math.floor(all.length / 12)); return [s.value, ...all.filter((_, i) => i % k === 0)].slice(0, 13); });
+  const idx = lists.map(() => 0);
+  while (seen < 600) {
+    const env = envOf(Object.fromEntries(q.slots.map((s, i) => [s.name, lists[i]![idx[i]!]!])));
+    if (keepsRules(q, env)) {
+      seen++;
+      const a = tryRun(q.right, env), b = tryRun(code, env);
+      if ((a === null) !== (b === null) || (a !== null && !sameValue(a, b!))) return false;
+    }
+    let k = 0;
+    while (k < idx.length && ++idx[k]! >= lists[k]!.length) idx[k++] = 0;
+    if (k === idx.length) break;
+  }
+  return seen > 0;
+}
+
 const SIGN = { '+': '+', '-': '-', '*': '×', '/': '÷' } as const;
 /**
  * Every sum a child could do in one step with the numbers in front of them, and every number they could just copy.

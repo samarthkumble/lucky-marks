@@ -1,0 +1,24 @@
+{
+ "when": "2026-12-23T13:42:16.745Z",
+ "set": 2,
+ "note": "First fair score on unseen questions. Below the pass mark. No wrong answer was shown. 7 of the 8 misses said 'the AI is busy', but the log shows most were our own code refusing small slips in the AI's sums. Question 17 counts as handled, but the AI's method for the median only works when the numbers are written in order.",
+ "total": {
+  "handled": 12,
+  "of": 20,
+  "wrongAnswerShown": 0,
+  "trapFound": 4,
+  "trapOf": 9,
+  "methodsKept": 42,
+  "methodsRejected": 4
+ },
+ "missed": [
+  2,
+  4,
+  5,
+  9,
+  11,
+  12,
+  15,
+  16
+ ]
+}
