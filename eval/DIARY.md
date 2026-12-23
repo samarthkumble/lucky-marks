@@ -1,0 +1,8 @@
+# Bug diary
+
+Kept while building, worst news included.
+
+- **The 23% that was unfair.** We first compared the 45 of 64 with random pairs from 4 to 60 (23%). A reviewer asked for numbers of the same size as the real ones. That gives 38%. The finding holds, but the gap is smaller than we first said.
+- **4 of 20.** The first AI reading test failed because our own prompt made the AI send a rule as plain text and our check wanted a list. No wrong answer reached the screen, because the check refused everything.
+- **19 of 20 was not good enough.** Reading each reply showed that 1.5 had been split into a 1 and a 5, which works for this question and breaks on the next numbers. It also showed 4 missed traps, such as 3/4 of 16 being 16 take away 4. Now a split number is refused, and code tries every one-step sum itself.
+- **An unfair rival.** In the first run of plain AI against ours we marked the AI down for making the highest common factor 1, a rule it had never been told. We stopped after 9 questions, gave it the same rules we follow, and started again.

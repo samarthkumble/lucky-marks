@@ -126,7 +126,7 @@ describe('marking a repair made by plain AI', () => {
   it('names what still gets through', () => { const v = judge(q, { a: '15', b: '20' }); expect(v.kind === 'leaks' && v.methods.map((m) => m.id)).toEqual(['subtract']); });
   it('calls out numbers that break the question', () => { expect(judge(q, { a: '20', b: '12' }).kind).toBe('broken'); expect(judge(q, { a: '12', b: '900' }).kind).toBe('broken'); });
   it('refuses a reply without numbers', () => { for (const x of [null, {}, { numbers: { a: '12' } }, { numbers: { a: 'x', b: '1' } }]) expect(() => readPlain(x, q)).toThrow(); });
-  it('tells the AI the same facts we use', () => { const t = plainAsk(q, true); expect(t).toContain('16 and 24'); for (const m of q.methods) expect(t).toContain(m.name); expect(plainAsk(q, false)).not.toContain('Subtracts'); });
+  it('tells the AI the same facts we use', () => { const t = plainAsk(q, true); expect(t).toContain('16 and 24'); for (const m of q.methods) expect(t).toContain(m.name); expect(plainAsk(q, false)).not.toContain('Subtracts'); expect(plainAsk(q, false)).toContain('gcd(a, b) > 1'); });
 });
 
 describe('showing the danger', () => {

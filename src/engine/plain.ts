@@ -13,6 +13,8 @@ export function plainAsk(q: Question, told: boolean): string {
   return [
     `Question: ${fill(q.text, n)}`,
     `Numbers you may change: ${q.slots.map((s) => `${s.name} = ${s.value} (from ${s.min} to ${s.max}, in steps of ${s.step})`).join('; ')}`,
+    // The same rules our own search obeys, so a repair is never marked down for something it was not told.
+    ...(q.rules.length ? [`These must stay true: ${q.rules.join('; ')} (gcd is the highest common factor, mod is the remainder)`] : []),
     ...(told ? [`Wrong methods to stop: ${q.methods.map((m) => `${m.name} (${fill(m.working, n)})`).join('; ')}`] : []),
   ].join('\n');
 }
