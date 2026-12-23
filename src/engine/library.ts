@@ -13,7 +13,7 @@ export const READY: Ready[] = [
     id: 'hcf', title: 'Highest common factor',
     question: {
       topic: 'Highest common factor', text: 'What is the highest common factor of {a} and {b}?',
-      slots: [s('a', 12, 4, 60), s('b', 18, 4, 60)], right: 'gcd(a, b)', rules: ['a < b', 'gcd(a, b) > 1'],
+      slots: [s('a', 16, 4, 60), s('b', 24, 4, 60)], right: 'gcd(a, b)', rules: ['a < b', 'gcd(a, b) > 1'],
       methods: [
         m('subtract', 'Subtracts the numbers', '{b} - {a}', 'b - a'),
         m('smaller', 'Writes the smaller number', 'It must fit into {a}', 'min(a, b)'),

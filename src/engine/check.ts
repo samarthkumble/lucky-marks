@@ -185,6 +185,23 @@ export function repair(q: Question, keep: Keep = {}, cap = 40_000): Fix | null {
   const { n, report, score } = best as { n: Numbers; report: Report; score: number[] };
   return { numbers: n, report, changed: score[4]!, tellsApart: score[6] === 0 && report.lucky === 0, tried, proved: proved && report.lucky === 0 };
 }
+/** The nearest numbers that would let a wrong method through. Shown when a question is already fine, so the danger can be seen. */
+export function trap(q: Question): { numbers: Numbers; report: Report } | null {
+  let best: { numbers: Numbers; report: Report; far: number } | null = null;
+  for (let k = 1; k <= Math.min(2, q.slots.length) && !best; k++) {
+    let left = 20_000;
+    for (const n of changes(q, k, {}, k === 1 ? 2000 : 140)) {
+      if (left-- <= 0) break;
+      const env = envOf(n);
+      if (!keepsRules(q, env) || tryRun(q.right, env) === null) continue;
+      const far = distance(q, n);
+      if (best && far >= (best as { far: number }).far) continue;
+      const report = check(q, n);
+      if (report.lucky) best = { numbers: n, report, far };
+    }
+  }
+  return best;
+}
 function less(a: number[], b: number[]) {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! < b[i]!;
   return false;

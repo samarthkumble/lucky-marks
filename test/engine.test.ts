@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { run, tryRun, parse } from '../src/engine/lang.js';
 import { Rat } from '../src/engine/rational.js';
-import { check, cover, original, repair, screen, sheet, type Question } from '../src/engine/check.js';
+import { check, cover, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
 import { accept } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
@@ -36,7 +36,7 @@ describe('lucky marks', () => {
     const r = check(ready('cancel').question, original(ready('cancel').question));
     expect(String(r.answer)).toBe('1/4'); expect(r.outcomes.find((o) => o.method.id === 'cross')!.lucky).toBe(true);
   });
-  it('12 and 18: subtracting gets full marks', () => { const q = ready('hcf').question; expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.id)).toEqual(['subtract']); });
+  it('16 and 24: subtracting gets full marks', () => { const q = ready('hcf').question; expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.id)).toEqual(['subtract']); });
   it('3 by 6: perimeter equals area', () => { const q = ready('area').question; expect(check(q, original(q)).outcomes.find((o) => o.method.id === 'perimeter')!.lucky).toBe(true); });
   it('every ready question has at least one lucky method and passes its own screening', () => {
     for (const { id, question: q } of READY) { expect(check(q, original(q)).lucky, id).toBeGreaterThan(0); expect(screen(q).rejected.map((r) => r.reason), id).toEqual([]); }
@@ -125,5 +125,13 @@ describe('marking a repair made by plain AI', () => {
   it('names what still gets through', () => { const v = judge(q, { a: '15', b: '20' }); expect(v.kind === 'leaks' && v.methods.map((m) => m.id)).toEqual(['subtract']); });
   it('calls out numbers that break the question', () => { expect(judge(q, { a: '20', b: '12' }).kind).toBe('broken'); expect(judge(q, { a: '12', b: '900' }).kind).toBe('broken'); });
   it('refuses a reply without numbers', () => { for (const x of [null, {}, { numbers: { a: '12' } }, { numbers: { a: 'x', b: '1' } }]) expect(() => readPlain(x, q)).toThrow(); });
-  it('tells the AI the same facts we use', () => { const t = plainAsk(q, true); expect(t).toContain('12 and 18'); for (const m of q.methods) expect(t).toContain(m.name); expect(plainAsk(q, false)).not.toContain('Subtracts'); });
+  it('tells the AI the same facts we use', () => { const t = plainAsk(q, true); expect(t).toContain('16 and 24'); for (const m of q.methods) expect(t).toContain(m.name); expect(plainAsk(q, false)).not.toContain('Subtracts'); });
+});
+
+describe('showing the danger', () => {
+  it('finds the nearest numbers that let a wrong method through', () => {
+    const q = ready('hcf').question, safe = { ...q, slots: q.slots.map((s) => ({ ...s, value: s.name === 'b' ? '20' : '12' })) };
+    expect(check(safe, original(safe)).lucky).toBe(0);
+    const t = trap(safe)!; expect(t.report.lucky).toBeGreaterThan(0); expect(check(safe, t.numbers).lucky).toBe(t.report.lucky);
+  });
 });
