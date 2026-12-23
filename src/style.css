@@ -122,6 +122,7 @@ main>.opening{background:var(--desk);color:#fff;display:grid;gap:2.5rem clamp(2r
 .squares{list-style:none;padding:0;margin-top:1.5rem}.squares li{display:grid;grid-template-columns:12.5rem minmax(0,1fr) 10.5rem;gap:1.5rem;align-items:center;min-height:4.6rem;border-top:1px solid #3a424d}.squares li:last-child{border-bottom:1px solid #3a424d}.squares li:last-child p:first-child{font-weight:650}
 .squares div{display:flex;gap:clamp(2px,.3vw,4px)}.squares i{flex:1;aspect-ratio:1;border:1px solid #7b8592;border-radius:1px}.squares i.on{background:#65d6a0;border-color:#65d6a0}.squares+p{margin-top:2rem!important}.squares p:last-child{font-variant-numeric:tabular-nums;line-height:1.25;color:var(--pale)}.squares b{font-size:1.5rem;font-weight:600;color:#fff}.squares small{display:block;font-size:.875rem}
 
+.sure{padding-bottom:0!important}.sure p{max-width:46rem;margin-top:1rem;color:var(--soft)}
 /* 6. Behind the red pen */
 .how>ol{list-style:none;padding:0;margin:3rem 0 4rem;counter-reset:s;display:grid;gap:2.5rem;max-width:56rem;position:relative}.how>ol::before{content:'';position:absolute;left:1.45rem;top:1rem;bottom:3rem;width:1.5px;background:var(--text)}
 .how li h3+p{margin-top:.4rem;color:var(--soft);max-width:40rem}.how>ol>li{counter-increment:s;position:relative;padding-left:5.25rem}.how>ol>li::before{content:counter(s);position:absolute;left:0;top:-.35rem;width:3rem;background:#fff;font-size:3.1rem;line-height:1.1;font-weight:650;letter-spacing:-.05em;text-align:center}

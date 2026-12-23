@@ -39,7 +39,7 @@ export function Results() {
       <p className="fine">Fixed means that no wrong method on our list still gets full marks. Small AI: Gemini 3.1 and 3.5 Flash-Lite, one question at a time. ChatGPT: shown as 6.3 Astra Medium, all {of} in one message. Each was run once.</p>
 
       <h3>Can it read your question?</h3>
-      <p>We wrote 20 questions the AI had never seen and ran them once. It handled {unseen.total.handled}, and never showed a wrong answer. One of those {unseen.total.handled} was refused for the wrong reason, so call it 18: a lucky mark in our own test. An earlier unseen set scored only {before.total.handled}, which is how we found what to repair.</p>
+      <p>We wrote 20 questions the AI had never seen and ran them once. It handled {unseen.total.handled}, and never showed a wrong answer. One of those {unseen.total.handled} was refused for the wrong reason, so call it 18: a lucky mark in our own test. It found the trap we had in mind in 5 of 7 questions, one short of our own pass mark. An earlier unseen set scored only {before.total.handled}, which is how we found what to repair.</p>
       <p>Every score, including the bad ones, is in our <a href={`${REPO}/DIARY.md`}>bug diary</a>.</p>
     </section>
   );

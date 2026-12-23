@@ -10,7 +10,9 @@ export const EXAMPLES = saved.map((s) => s.typed);
 const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 type Shown = Reading & { savedOn?: string };
 
-type Line = { m: Method; out?: string };
+type Line = { m: Method; out?: string; also: string[] };
+/** Two guesses that always give the same answer are one method with two names, not a mistake by the AI. */
+const twin = (reason: string) => /^does the same as "(.+)"$/.exec(reason)?.[1];
 
 export function Live({ play }: { play: (r: Reading) => void }) {
   const [typed, setTyped] = useState('');
@@ -39,9 +41,9 @@ export function Live({ play }: { play: (r: Reading) => void }) {
     if (!r) return null;
     const q = r.question, home = original(q), report = check(q, home);
     const lines: Line[] = [
-      ...q.methods.filter((m) => m.source === 'ai').map((m) => ({ m })),
-      ...r.rejected.map((x) => ({ m: x.method, out: x.reason })),
-      ...report.outcomes.filter((o) => o.method.source === 'code' && o.lucky).map((o) => ({ m: o.method })),
+      ...q.methods.filter((m) => m.source === 'ai').map((m) => ({ m, also: r.rejected.filter((x) => twin(x.reason) === m.name).map((x) => x.method.name) })),
+      ...r.rejected.filter((x) => !q.methods.some((m) => m.source === 'ai' && m.name === twin(x.reason))).map((x) => ({ m: x.method, out: x.reason, also: [] })),
+      ...report.outcomes.filter((o) => o.method.source === 'code' && o.lucky).map((o) => ({ m: o.method, also: [] })),
     ];
     const f = report.lucky ? repair(q) : null, fixed = f && f.report.lucky === 0 ? [f.numbers] : report.lucky ? cover(q).sets : [];
     return { q, home, report, lines, fixed, danger: report.lucky ? null : trap(q), sums: q.methods.filter((m) => m.source === 'code').length };
@@ -80,13 +82,13 @@ export function Live({ play }: { play: (r: Reading) => void }) {
         <p className="asked"><Corrected q={view.q} n={home} /></p>
         <h3>AI guesses the mistakes. Code marks them.</h3>
         <ul className="guesses">
-          {view.lines.map(({ m, out }, i) => {
+          {view.lines.map(({ m, out, also }, i) => {
             const shown = step > i, marked = step > k + i, o = view.report.outcomes.find((x) => x.method.id === m.id);
             const code = m.source === 'code';
             if (!shown || (code && !marked)) return null;
             return (
               <li key={`${m.id}${out ?? ''}`} className={!marked ? '' : out ? 'out' : o?.lucky ? 'lucky' : 'caught'}>
-                <p className="what">{m.name}<small>{marked && out ? `Thrown out by code: ${out}` : code ? 'Found by code' : 'Guessed by AI'}</small></p>
+                <p className="what">{m.name}<small>{marked && out ? `Thrown out by code: ${out}` : code ? 'Found by code' : also.length ? `Guessed by AI, also as: ${also.join(', ')}` : 'Guessed by AI'}</small></p>
                 <p className="how">{working(m, home)}</p>
                 {marked && !out && <p className="got"><b>{o?.lucky && <Loop />}<Answer v={o?.answer ?? null} q={view.q} n={home} /></b>{o?.lucky ? <Tick v={i} label="Full marks" /> : <Cross v={i} label="Caught" />}</p>}
                 {marked && o?.lucky && !out && <p className="says-pen">Same answer. Wrong method.</p>}

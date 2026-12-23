@@ -2,19 +2,19 @@
 
 **Every test checks the student. This one checks the question.**
 
-Take 64 real school questions about highest common factors. Never work one out. Just subtract the small number from the big one. You score **45 out of 64**.
+Take 64 real word problems whose answer is a highest common factor, like sharing two kinds of things into equal kits. Never work one out. Just subtract the small number from the big one. You score **45 out of 64**.
 
-In an online quiz or a multiple-choice test, a child gives only the answer. Nobody sees the steps, so no teacher and no AI can spot the wrong method. Only the question can catch it.
+In an online quiz or a multiple-choice test, a child gives only the answer. Nobody sees the steps, and one right answer does not show how it was found. Only a better question can.
 
 Some maths questions give full marks to a wrong method. Lucky Marks finds them, shows which wrong methods get through, and changes the numbers as little as it can so that they fail.
 
 **Try it:** https://lucky-marks.vercel.app (no login)
 
-![The opening page: 64 real questions marked in red pen, 45 out of 64 right with the wrong method](docs/opening.jpg)
+![The opening page: 64 real word problems marked in red pen, 45 out of 64 right with the wrong method](docs/opening.jpg)
 
 ## In one minute
 
-1. Watch the 64 questions being marked.
+1. Watch the 64 answers being marked.
 2. Click the **perimeter** question. AI guesses what a child might do wrong, and code marks every guess. A child who works out the area by mistake still gets 18, and full marks. Then code changes one number.
 3. Make a question fair yourself: slide a ruler. Red values let a wrong method through, green ones are fair.
 4. Type your own question.
@@ -34,7 +34,7 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 
 ## Results, good and bad
 
-**The finding.** Subtracting gets 45 of 64 real questions right (70%). Random numbers of about the same size give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
+**The finding.** Subtracting gets 45 of 64 real word problems right (70%). One of them also has a third number; without it, 44 of 63, still 70%. Random numbers of about the same size give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
 
 **39 faulty questions, five ways to fix them**
 
@@ -84,7 +84,7 @@ To read new questions, run the `api` folder on Vercel with `GEMINI_API_KEY` set 
 
 ## Built on
 
-- The 64 questions: ASDiv (Miao, Liang and Su, ACL 2020, CC BY-NC 4.0). We publish the numbers, site names and ids, not the wording.
+- The 64 word problems: ASDiv (Miao, Liang and Su, ACL 2020, CC BY-NC 4.0). We publish the numbers, site names and ids, not the wording.
 - The idea that question writers should make this check: Imran and Bulathwela, [Catching the Correct Answer Trap](https://arxiv.org/abs/2605.23925).
 - Wrong methods as code, used to study students: [MalruleLib](https://arxiv.org/abs/2601.03217).
 - React, Vite, TypeScript, zod, Vercel, Google Gemini. Fonts: Lexend and Kalam.

@@ -4,7 +4,7 @@ import { READY } from './engine/library.js';
 import { Tick } from './Pen.js';
 
 const base = READY.find((r) => r.id === 'hcf')!;
-/** The first eight real questions as one worksheet, and what a child who only subtracts would score. */
+/** The number pairs of the first eight real problems as one plain worksheet, and what a child who only subtracts would score. */
 export function Worksheet() {
   const [fixed, setFixed] = useState(false);
   const better = useMemo<Numbers[]>(() => {
@@ -22,8 +22,8 @@ export function Worksheet() {
   const top = Math.max(...rows.map((r) => r.score));
   return (
     <section className="register" id="sheet">
-      <h2>{fixed ? `Same worksheet, new numbers: subtracting now gets ${rows[0]!.score} out of ${sets.length}` : `Eight real questions in a row: a child who only subtracts gets ${rows[0]!.score} right`}</h2>
-      <p className="lead">{fixed ? 'Code changed as few numbers as it could.' : 'These are the first eight of the 64, in their own order.'} Each one starts: {fill(base.question.text, sets[0]!)}</p>
+      <h2>{fixed ? `Same worksheet, new numbers: subtracting now gets ${rows[0]!.score} out of ${sets.length}` : `Test a whole worksheet: a child who only subtracts gets ${rows[0]!.score} of ${sets.length}`}</h2>
+      <p className="lead">{fixed ? 'Code changed as few numbers as it could.' : 'The number pairs come from the first eight of the 64, in their own order.'} The first one asks: {fill(base.question.text, sets[0]!)}</p>
       <div className="scroll" tabIndex={0} role="region" aria-label="Marks for each wrong method">
         <table>
           <thead><tr><th scope="col">Wrong method</th>{sets.map((s, i) => <th scope="col" key={i}>{s.a}<br />{s.b}</th>)}<th scope="col">Marks</th></tr></thead>

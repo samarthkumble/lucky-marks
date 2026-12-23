@@ -7,7 +7,7 @@ const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-red
 /** Small fixed tilts, so the handwriting looks written and stays the same on every visit. */
 const tilt = (i: number) => `rotate(${((i * 37) % 7) - 3}deg) translateY(${(i * 13) % 3}px)`;
 
-/** The whole idea in one picture: 64 real questions, one wrong rule, marked in front of you. */
+/** The whole idea in one picture: 64 real word problems, one wrong rule, marked in front of you. */
 export function Opening() {
   const rows = audit.rows, all = rows.length;
   const [done, setDone] = useState(() => (calm() ? all : 0));
@@ -22,7 +22,7 @@ export function Opening() {
     <section className="opening">
       <div className="says">
         <h1><span>The wrong </span><span>method <span className="under">passes<svg className="pen" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7C60 2 130 3 190 6" /><path d="M9 16C70 10 140 11 198 14" /></svg></span> </span><span>this test.</span></h1>
-        <p>We answered {all} real school questions with the same wrong method. In a quiz where you type just the answer, nobody would know.</p>
+        <p>We answered {all} real word problems with the same wrong method. In a quiz where you type just the answer, one right answer tells nobody how you got it.</p>
         <div className="bar">
           <a className="go" href="#live">Watch it test a question<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5L10 16l5.5-5.5" /></svg></a>
           {end && !calm() && <button className="quiet" onClick={() => setDone(0)}>Mark it again</button>}
@@ -35,7 +35,7 @@ export function Opening() {
             <div><p className="title">Highest common factor</p><p className="hand">I just subtracted them.</p></div>
             <div className="score" aria-hidden="true"><p className="hand">{score}/{all}</p><Loop on={end} /></div>
           </div>
-          <ol aria-label={`${all} real questions. Subtracting gives the right answer in ${audit.subtractGetsFullMarks}.`}>
+          <ol aria-label={`${all} real word problems whose answer is a highest common factor. Subtracting gives the right answer in ${audit.subtractGetsFullMarks}.`}>
             {rows.map((r, i) => (
               <li key={r.id} title={`${r.b} - ${r.a} = ${r.b - r.a}. Highest common factor: ${r.answer}`}>
                 <span>{r.a}, {r.b}</span><b className={r.b - r.a > 99 ? 'long' : ''} style={{ transform: tilt(i) }}>{r.b - r.a}</b>

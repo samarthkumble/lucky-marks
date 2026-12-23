@@ -192,9 +192,10 @@ export function App() {
 
         <section className="sure" id="sure">
           <h2>Is 45 out of 64 just luck?</h2>
-          <p>No. We gave the same shortcut random numbers of about the same size, and it passed about {Math.round(100 * audit.chance.allQuestions)}% of the time. On the real questions it passed {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. Subtracting works whenever the gap between two numbers goes into both of them, and the numbers people choose for these questions do that more often than chance.</p>
+          <p>No. We gave the same shortcut random numbers of about the same size, and it passed about {Math.round(100 * audit.chance.allQuestions)}% of the time. On the real problems it passed {Math.round(100 * audit.subtractGetsFullMarks / audit.questions)}%. Subtracting works whenever the gap between two numbers goes into both of them, and the numbers people choose for these problems do that more often than chance.</p>
           <p>Some of the 64 use the same pair of numbers. Counting each pair once, it is {audit.distinctPairsSubtract} of {audit.distinctPairs}, or {Math.round(100 * audit.distinctPairsSubtract / audit.distinctPairs)}%, against {Math.round(100 * audit.chance.distinctPairs)}%.</p>
-          <p>The questions come from ASDiv, a public research set built from school sites such as IXL and Khan Academy. We publish the numbers and not the wording.</p>
+          <p>These are word problems, such as sharing jugs of water and sports drink equally between stations. The answer to each is a highest common factor. They come from <a href="https://github.com/chaochun/nlu-asdiv-dataset">ASDiv</a>, a public research set built from school sites such as IXL and Khan Academy. We publish <a href="https://github.com/samarthkumble/lucky-marks/blob/main/data/hcf-audit.json">the numbers and the id of each one</a>, not the wording. One of the 64 also has a third number, which does not change its answer. Without it the score is 44 of 63, still 70%.</p>
+          <p>All 19 wrong answers are also just the difference. So a teacher who looks at the whole sheet can spot the shortcut. From a single right answer, nobody can.</p>
         </section>
 
         <section className="how" id="how">
