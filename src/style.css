@@ -57,3 +57,4 @@ footer{padding-block:4rem 2rem;color:var(--soft)}
 @media(max-width:40rem){nav{gap:1rem;font-size:.97rem}.pick{margin-inline:-1rem;padding-inline:1rem}.slip{min-height:0}.slip h3{min-height:0}.bar .go{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:48rem){.pick{flex-wrap:wrap;overflow:visible}}
+.tests{padding-block:2rem}.tests p{margin-top:.8rem;max-width:44rem}.tests ol{padding-left:2rem;margin-top:1rem;display:grid;gap:.4rem}pre{background:var(--wash);padding:1rem;border-radius:.4rem;overflow:auto}
