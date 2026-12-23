@@ -204,14 +204,14 @@ describe('the two questions behind 245 real lucky marks', () => {
 
 describe('the question bank', () => {
   const work = (f: { right: string; numbers: string[] }) => { const q = bankQuestion(f.right, f.numbers); q.methods = shortcuts(q); return q; };
-  it('has 180 faulty problems in 1,657, and every one can be repaired', () => {
-    expect(bank.flagged).toHaveLength(180); expect(Object.values(bank.grades).join('')).toHaveLength(1657); expect([...Object.values(bank.grades).join('')].filter((c) => c === '1')).toHaveLength(180);
+  it('has 171 problems in 1,657 that a shortcut passes, and every one can be repaired', () => {
+    expect(bank.flagged).toHaveLength(171); expect(Object.values(bank.grades).join('')).toHaveLength(1657); expect([...Object.values(bank.grades).join('')].filter((c) => c === '1')).toHaveLength(171);
     let one = 0;
     for (const f of bank.flagged) { const q = work(f); expect(check(q, original(q)).lucky, f.id).toBeGreaterThan(0); const r = repair(q)!; expect(r.report.lucky, f.id).toBe(0); if (r.changed === 1) one++; }
-    expect(one).toBe(162);
+    expect(one).toBe(153);
   });
   it('does not call 5 x 3 a shortcut for 5 + 5 + 5', () => { const q = work({ right: 'a + a + a', numbers: ['5', '3'] }); expect(check(q, original(q)).lucky).toBe(0); });
-  it('finds 11 + 5 in 11 - 5 + 10', () => { const q = work({ right: 'a - b + c', numbers: ['11', '5', '10'] }); expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.code)).toEqual(['a + b']); });
+  it('finds 3 + 4 in 3 x 4 - 5', () => { const q = work({ right: '(a * b) - c', numbers: ['3', '4', '5'] }); expect(check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.code)).toEqual(['a + b']); });
 });
 
 describe('writing a sum the way a person would', () => {

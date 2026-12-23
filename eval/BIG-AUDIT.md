@@ -29,26 +29,32 @@ Rules written on 24 December 2026, before the first run. Results are added below
 |---|---|
 | Problems in ASDiv | 2,305 |
 | Problems that fit rules 1 and 2 | 1,657 |
-| **A shortcut gets full marks** | **180 (10.9%)** |
-| of these, a wrong one-step sum | 139 |
-| of these, copying a number (some do both) | 69 |
-| Repaired | 180 of 180, 162 by changing one number |
-| Time to find the 180 repairs | about 0.6 s here, about 1 s in a browser |
-| Chance (rule 8) | real problems 10.9%, random numbers 12.7% |
+| **A shortcut gives the right answer** | **171 (10.3%)** |
+| of these, a one-step sum | 133 |
+| of these, copying a number (some do both) | 66 |
+| Common factor and multiple problems (HCF, LCM) | **93 of 136** |
+| All other problems | **78 of 1,521, about 1 in 20** |
+| Repaired | 171 of 171, 153 by changing one number |
+| Time to find the repairs | about 0.6 s here, 1 to 2 s in a browser |
+| Chance (rule 8) | real problems 10.3%, random numbers 12.5% |
 
-By grade: 9 of 190, 17 of 314, 35 of 735, 16 of 188, 7 of 55, and **96 of 175 in grade 6**, where most problems ask for a highest common factor or a lowest common multiple. Always multiplying the two numbers gets 32 of 58 two-number LCM problems right.
+By grade: 9 of 190, 14 of 314, 30 of 735, 16 of 188, 7 of 55 and 95 of 175. Always multiplying the two numbers gets 32 of 58 two-number LCM problems right.
 
-**So real problems are not luckier than random numbers.** Taken together the writers did not choose badly. The point is that about 1 problem in 10 needs this check. (Highest common factor problems are an exception: 70% against 38%, see the README.)
+**So real problems are not luckier than random numbers.** Taken together the writers did not choose badly. The point is that some questions need this check, above all those about common factors and multiples. (For HCF alone, subtracting does better than chance: 70% against 38%, see the README.)
 
-**The second program** (`scripts/big_audit_check.py`) uses the same problems, finds the same ones and agrees that all 180 repairs work.
+**In about 40 of the HCF and LCM problems the quick step is right for a child who knows why:** multiplying 5 and 7 works because they share no factor. The answer alone cannot show whether the child knew. They are counted, and this note is on the page.
+
+**The second program** (`scripts/big_audit_check.py`) uses the same problems, finds the same ones and agrees that all 171 repairs work. A reviewer wrote a third one and got the same counts.
 
 **What we changed after the first run, and why**
-1. The first run skipped every HCF and LCM problem because it read "12,18" as one number. Rule 1 includes them, so we fixed the reader. This raised the count from 98 to 191.
-2. Reading 50 flagged problems (rule 7) showed 4 false alarms: "5 + 5 + 5" and "5 x 3" are the same right working. We fixed this kind for all problems, and stopped counting "times 1". This lowered the count to 184.
-3. Claude then read all 184, not only 50. In 4 the shortcut is right thinking (zero fewer; four stamps at one price; twice as many bags). They are named in the script and not counted, which leaves 180.
+1. The first run skipped every HCF and LCM problem because it read "12,18" as one number. Rule 1 includes them, so we fixed the reader. The count went from 98 to 191.
+2. Reading 50 flagged problems (rule 7) showed 4 false alarms: "5 + 5 + 5" and "5 x 3" are the same right working. We fixed this kind for all problems, and stopped counting "times 1". The count went to 184.
+3. Claude read all 184 and took out 4 where the shortcut is right thinking. A second reader, also an AI, then took out 8 more and found one number we had read wrongly ("one hundred ten"). One of the 8 was the example we were most proud of: 11 - 5 + 10, where 11 + 5 is a sensible way to think. All 12 are named in the script with the reason. The count is 171.
 4. Six problems with a square in the formula were left out, because rule 1 does not include squares. None of them was flagged.
+5. We first wrote "more than 1 in 10 real problems". That was true and misleading, because more than half are HCF and LCM problems. The page now says where they are.
 
 **What this does not show**
-- That children use these shortcuts on these problems. Some, such as multiplying two numbers that have nothing to do with each other, are unlikely.
+- That children use these shortcuts on these problems. Some are sums that few children would try.
 - That Lucky Marks can read all these problems. The right sum came with each one, so no AI was used here.
 - That every repaired problem still makes a good story. A teacher should read each one.
+- No person has read the flagged list yet.

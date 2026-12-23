@@ -10,22 +10,27 @@ import { envOf, keepsRules } from '../src/engine/check.js';
 import { Rat } from '../src/engine/rational.js';
 import { dice } from './second-opinion.js';
 
-/** We read all 184 flagged problems. In these four the "shortcut" is right thinking, so they are not counted. */
+/** Every flagged problem was read, twice. In these the "shortcut" is right thinking, so they are not counted. */
 const RIGHT_AFTER_ALL: Record<string, string> = {
   'nluds-0018': 'zero fewer than a number is that number', 'nluds-0020': 'zero fewer than a number is that number',
   'nluds-0609': 'four stamps at one price is price times four', 'nluds-1698': 'four bags cost twice as much as two',
+  'nluds-2184': 'lose 5 and win 10 is up by 5', 'nluds-0687': '2 + 3 cancels the 5 taken out', 'nluds-0691': '2 + 3 cancels the 5 left',
+  'nluds-1003': 'the two halves cancel, which leaves the 16', 'nluds-1511': 'always true for squares with a side of 2',
+  'nluds-2226': 'the last step of the right working', 'nluds-2228': 'the last step of the right working', 'nluds-2259': 'the last step of the right working',
 };
 const SMALL = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = ' ,,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',').map((x) => x.trim());
-/** Every number in the text, as digits or as a word up to ninety-nine. */
+/** Every number in the text, as digits or as a word up to nine hundred ninety-nine. */
 export function numbersIn(text: string): string[] {
   const out: string[] = [];
   const word = `(?:${TENS.filter(Boolean).join('|')})(?:[- ](?:${SMALL.slice(1, 10).join('|')}))?|${[...SMALL].reverse().join('|')}`;
-  for (const m of text.toLowerCase().matchAll(new RegExp(`\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+|\\b(?:${word})\\b`, 'g'))) {
+  const hundreds = new RegExp(`\\b(${SMALL.slice(1, 10).join('|')}) hundred(?: (?:and )?(${word}))?\\b`, 'g');
+  const value = (t: string) => { const [x, y] = t.split(/[- ]/) as [string, string?]; return SMALL.includes(x) ? SMALL.indexOf(x) : TENS.indexOf(x) * 10 + (y ? SMALL.indexOf(y) : 0); };
+  const plain = text.toLowerCase().replace(hundreds, (_, h: string, rest?: string) => String(SMALL.indexOf(h) * 100 + (rest ? value(rest) : 0)));
+  for (const m of plain.matchAll(new RegExp(`\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+|\\b(?:${word})\\b`, 'g'))) {
     const t = m[0];
     if (/^[\d.]/.test(t)) { out.push(Rat.of(t.replace(/,(?=\d{3})/g, '').replace(/,$/, '').replace(/^\./, '0.')).toNumber().toString()); continue; }
-    const [x, y] = t.split(/[- ]/) as [string, string?];
-    out.push(String(SMALL.includes(x) ? SMALL.indexOf(x) : TENS.indexOf(x) * 10 + (y ? SMALL.indexOf(y) : 0)));
+    out.push(String(value(t)));
   }
   return [...new Set(out)];
 }
@@ -87,11 +92,15 @@ if (process.argv[1]?.endsWith('audit-all.ts')) {
     rows.push({ id: m[1]!, grade: +m[2]!, right: q.right, numbers: q.slots.map((s) => s.value), answer: String(r.answer), sums: lucky.filter((c) => c.length > 1), copies: lucky.filter((c) => c.length === 1), fix: ok ? q.slots.map((s) => f.numbers[s.name]!) : null, changed: ok ? f.changed : 0, chance: +chance(q, roll).toFixed(3) });
   }
   const n = rows.length, sum = rows.filter((r) => r.sums.length), copy = rows.filter((r) => r.copies.length), any = rows.filter((r) => r.sums.length || r.copies.length), fair = rows.filter((r) => r.chance >= 0);
-  const kind = (k: string) => rows.filter((r) => r.right.startsWith(k)), lcm = kind('lcm').filter((r) => r.right === 'lcm( a , b )' || r.right === 'lcm( a, b )' || /^lcm\( ?a ?, ?b ?\)$/.test(r.right));
+  const factor = rows.filter((r) => /gcd|lcm/.test(r.right)), red = (rs: Row[]) => rs.filter((r) => r.sums.length || r.copies.length).length;
+  // Times when the numbers share nothing, or copying when one number goes into the other, is right for a child who knows why.
+  const knows = factor.filter((r) => (r.sums.length || r.copies.length) && r.sums.every((c) => /^lcm/.test(r.right) && /\*/.test(c) && r.right.includes(c[0]!) && r.right.includes(c.at(-1)!)));
+  const lcm = factor.filter((r) => r.right.startsWith('lcm')).filter((r) => r.right === 'lcm( a , b )' || r.right === 'lcm( a, b )' || /^lcm\( ?a ?, ?b ?\)$/.test(r.right));
   const out = {
     source: 'ASDiv, Miao, Liang and Su, ACL 2020, https://github.com/chaochun/nlu-asdiv-dataset, CC BY-NC 4.0', rules: 'eval/BIG-AUDIT.md', problems: total, used: n, leftOut: left,
     wrongSumGetsFullMarks: sum.length, copyingGetsFullMarks: copy.length, either: any.length,
     byGrade: Object.fromEntries([1, 2, 3, 4, 5, 6].map((g) => [g, { used: rows.filter((r) => r.grade === g).length, either: any.filter((r) => r.grade === g).length, sum: sum.filter((r) => r.grade === g).length }])),
+    factorsAndMultiples: { used: factor.length, either: red(factor), rightIfTheChildKnowsWhy: knows.length }, allOthers: { used: n - factor.length, either: red(rows) - red(factor) },
     lcmOfTwoNumbers: { questions: lcm.length, multiplyingGetsFullMarks: lcm.filter((r) => r.sums.includes('a * b')).length },
     takenOutAfterReading: RIGHT_AFTER_ALL,
     repaired: any.filter((r) => r.fix).length, withOneNumber: any.filter((r) => r.changed === 1).length, notRepaired: any.filter((r) => !r.fix).map((r) => r.id),
@@ -100,7 +109,7 @@ if (process.argv[1]?.endsWith('audit-all.ts')) {
   };
   writeFileSync('data/big-audit.json', `${JSON.stringify({ ...out, rows: undefined }, null, 1).slice(0, -2)},\n "rows": [\n${rows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n ]\n}\n`);
   // The page needs only the flagged ones, and how many there are in each grade.
-  writeFileSync('data/bank.json', JSON.stringify({ problems: total, used: n, grades: Object.fromEntries([1, 2, 3, 4, 5, 6].map((g) => [g, rows.filter((r) => r.grade === g).map((r) => (r.sums.length || r.copies.length ? '1' : '0')).join('')])), chance: out.chance, lcm: out.lcmOfTwoNumbers,
+  writeFileSync('data/bank.json', JSON.stringify({ problems: total, used: n, grades: Object.fromEntries([1, 2, 3, 4, 5, 6].map((g) => [g, rows.filter((r) => r.grade === g).map((r) => (r.sums.length || r.copies.length ? '1' : '0')).join('')])), chance: out.chance, factors: out.factorsAndMultiples, others: out.allOthers,
     flagged: any.map((r) => ({ id: r.id, grade: r.grade, right: r.right, numbers: r.numbers })) }));
   console.log({ ...out, rows: undefined });
 }

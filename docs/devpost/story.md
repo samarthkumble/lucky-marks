@@ -27,11 +27,11 @@ I took 64 real word problems whose answer is a highest common factor, like shari
 
 Then I ran Lucky Marks on every problem in that public set whose answer is one calculation: **1,657 real school word problems.**
 
-**In 180 of them, more than 1 in 10, a child can use one wrong step, or just copy a number, and still get full marks.** For example, you have 11 tickets, use 5 and win 10 more. The answer is 16. So is 11 + 5.
+**In 171 of them, one quick step, or just copying a number, gives the right answer.** That is 93 of the 136 problems about common factors and multiples, and about 1 in 20 of the rest. For example: 3 packs of 4 cupcakes, 5 get eaten, 7 are left. So is 3 + 4. In about 40 of them the quick step is right if the child knows why, so the answer alone cannot tell you.
 
-Lucky Marks repaired all 180 in about a second, 162 of them by changing a single number. You can press the button and watch it happen on your own device. A second program, written in another language, found the same 180 and agreed with every repair.
+Lucky Marks repaired all 171 in a second or two, 153 of them by changing a single number. You can press the button and watch it happen on your own device. A second program, written in another language, found the same 171 and agreed with every repair.
 
-![1,657 squares, one for each real problem. 180 are red](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/9-question-bank.jpg)
+![1,657 squares, one for each real problem. 171 are red](https://raw.githubusercontent.com/samarthkumble/lucky-marks/main/docs/devpost/9-question-bank.jpg)
 
 ## What it does
 
@@ -48,7 +48,7 @@ It is for anyone who writes questions where only the answer is seen: teachers, q
 1. Open [lucky-marks.vercel.app](https://lucky-marks.vercel.app) and watch 64 answers being marked.
 2. Click **What is (-8) - (-5)?** and watch a shortcut get full marks. Then see the pair of questions that catches it.
 3. Slide a ruler until every red tick is gone.
-4. Press **Repair all 180** and watch a whole question bank turn green.
+4. Press **Repair all 171** and watch a whole question bank turn green.
 5. Type a question of your own.
 
 ## AI guesses. Code decides. A teacher has the last word.
@@ -110,7 +110,7 @@ A right answer is weak evidence. That is true for a student, for an AI, and for 
 ## Responsible use and limits
 
 - It judges questions, never students. Nothing you type is stored by me. It goes to Google Gemini to be read, so the page asks people to leave out names.
-- Random numbers would be about as bad as the 1,657 real problems (13% against 11%). So this is not about careless writers. It is a check that has to be done. Some of the 180 shortcuts are ones few children would try, and the right sums came with the problems, so no AI read them.
+- Random numbers would do about the same as the 1,657 real problems (13% against 10%). So this is not about careless writers. It is a check that has to be done. Some of the 171 shortcuts are ones few children would try, and the right sums came with the problems, so no AI read them.
 - "Fair" means fair against the wrong methods it tried. It can miss one (it found 5 of 7 known traps in my last unseen test), and a shortcut it flags can also be part of right working. So a teacher should look at each result.
 - It works for questions answered from their numbers, not proofs, drawings or essays.
 - So far it has been tested on real questions and tried by one teacher. It has not been used in a class yet.

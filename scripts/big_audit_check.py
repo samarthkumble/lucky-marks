@@ -8,6 +8,9 @@ U='zero one two three four five six seven eight nine ten eleven twelve thirteen 
 T=dict(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(),range(20,100,10)))
 def nums(t):
     t=t.lower().replace('\u2019',"'"); r=[]
+    one='|'.join(U[1:10]); ten='|'.join(T); teen='|'.join(reversed(U))
+    def val(w): p=re.split('[- ]',w); return U.index(p[0]) if p[0] in U else T[p[0]]+(U.index(p[1]) if len(p)>1 else 0)
+    t=re.sub(rf'\b({one}) hundred(?: (?:and )?((?:{ten})(?:[- ](?:{one}))?|{teen}))?\b',lambda m:str(U.index(m.group(1))*100+(val(m.group(2)) if m.group(2) else 0)),t)
     toks=re.findall(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+|\.\d+|[a-z]+',t); i=0
     while i<len(toks):
         w=toks[i]
@@ -89,8 +92,8 @@ print('python: used',used,'sum',len(S),'copy',len(C),'either',len(S|C))
 d=json.load(open(sys.argv[2])); J={r['id']:r for r in d['rows']}
 js=set(i for i,r in J.items() if r['sums']);jc=set(i for i,r in J.items() if r['copies'])
 print('ids only in one:',sorted(set(ids)^set(J))[:20],'sum diff',sorted(js^S)[:20],'copy diff',sorted(jc^C)[:20])
-out={'nluds-0018','nluds-0020','nluds-0609','nluds-1698'}
-print('after taking out 4: either',len((S|C)-out),'same set:',((S|C)-out)==(js|jc))
+out={'nluds-'+x for x in '0018 0020 0609 1698 2184 0687 0691 1003 1511 2226 2228 2259'.split()}
+print('after taking out',len(out),': either',len((S|C)-out),'same set:',((S|C)-out)==(js|jc))
 bad=[]
 for i,r in J.items():
     if not r['fix']: continue

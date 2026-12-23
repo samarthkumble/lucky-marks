@@ -39,9 +39,9 @@ It happens to real students. In 20,964 real answers from the Eedi platform, 343 
 
 ## Results, good and bad
 
-![1,657 squares, one for each real problem. 180 are red](docs/question-bank.jpg)
+![1,657 squares, one for each real problem. 171 are red](docs/question-bank.jpg)
 
-**A whole question bank.** We ran Lucky Marks on every ASDiv problem whose answer is one calculation: 1,657 real school word problems. In **180, more than 1 in 10,** one wrong step or just copying a number gets full marks. Example: 11 - 5 + 10 = 16, and so is 11 + 5. It repaired all 180, 162 of them by changing one number, in about a second. Random numbers would do about the same (13%), so this is not careless writing. It is a check that has to be done. A second program in Python found the same 180 and agreed with every repair. [Rules, written before the first run, and results](eval/BIG-AUDIT.md).
+**A whole question bank.** We ran Lucky Marks on every ASDiv problem whose answer is one calculation: 1,657 real school word problems. In **171**, one quick step or a copied number gives the right answer: **93 of the 136** problems about common factors and multiples, and about 1 in 20 of the rest. Example: 3 packs of 4 cupcakes, 5 eaten, 7 left. So is 3 + 4. In about 40 of them the quick step is right if the child knows why, so the answer alone cannot tell you. It repaired all 171, 153 of them by changing one number, in a second or two. Random numbers would do about the same (13% against 10%), so this is not careless writing. It is a check that has to be done. A second program in Python found the same 171 and agreed with every repair. [Rules, written before the first run, and results](eval/BIG-AUDIT.md).
 
 **The finding.** Subtracting gets 45 of 64 real word problems right (70%). One of them also has a third number; without it, 44 of 63, still 70%. Random pairs of about the same size that share a factor give 38%. Counting each pair of numbers once: 25 of 43 (58%) against 35%.
 

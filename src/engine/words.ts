@@ -8,7 +8,7 @@ export function asSum(code: string, n: Numbers): string | null {
   if (/\b(?!HCF|LCM|of|and)[a-zA-Z]{2,}\b|[<>=!"]/.test(s)) return null;
   s = s.replace(/\b([a-z])\b/g, (m, k: string) => (n[k] === undefined ? m : n[k]!.startsWith('-') ? `(${n[k]})` : n[k]!));
   s = s.replace(/\s*\*\s*/g, ' × ').replace(/\s*\/\s*/g, ' ÷ ').replace(/\s*\+\s*/g, ' + ').replace(/\s+-\s*|(?<=[\d)])-/g, ' - ').replace(/\s*\^\s*(\d)\b/g, (_, d: string) => UP[d]!);
-  s = s.replace(/^\(([^()]*)\)$/, '$1').trim();
+  s = s.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/^\(([^()]*)\)$/, '$1').trim();
   return s.length <= 34 ? s : null;
 }
 /** The child's working for one method: our own words for ready questions, the real sum for the rest. */
