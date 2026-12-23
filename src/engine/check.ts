@@ -105,6 +105,20 @@ export function simpleSums(q: Question): Method[] {
       add(s.code, s.show, { '+': 'Just adds two of the numbers', '-': 'Just subtracts two of the numbers', '*': 'Just multiplies two of the numbers', '/': 'Just divides two of the numbers' }[o]);
     }
   }));
+  // Minus signs have shortcuts of their own: drop them, or drop them and always put one back at the end.
+  const below = new Set(q.slots.filter((s) => +s.value < 0).map((s) => s.name));
+  names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
+    if (!below.has(a) && !below.has(b)) return;
+    const x = `abs(${a})`, y = `abs(${b})`;
+    for (const [code, show, doing] of [
+      [`max(${x}, ${y}) - min(${x}, ${y})`, `{big:${a},${b}} - {small:${a},${b}}`, 'takes the small one from the big one'],
+      [`${x} + ${y}`, `{size:${a}} + {size:${b}}`, 'adds'],
+      [`${x} * ${y}`, `{size:${a}} × {size:${b}}`, 'multiplies'],
+    ] as const) {
+      add(code, show, `Forgets the minus signs and ${doing}`);
+      add(`-(${code})`, `${show}, then a minus`, `Forgets the minus signs, ${doing}, always writes a minus in front`);
+    }
+  }));
   return out;
 }
 

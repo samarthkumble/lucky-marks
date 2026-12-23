@@ -13,7 +13,9 @@ export function asSum(code: string, n: Numbers): string | null {
 }
 /** The child's working for one method: our own words for ready questions, the real sum for the rest. */
 export function working(m: Method, n: Numbers): string {
-  const own = m.working.replace(/\{(\w+)\}/g, (x, k: string) => n[k] ?? x);
+  const size = (k: string) => (n[k] ?? '').replace(/^-/, '');
+  const own = m.working.replace(/\{(big|small|size):(\w)(?:,(\w))?\}/g, (_, how: string, a: string, b = a) => size((+size(a) >= +size(b)) === (how !== 'small') ? a : b))
+    .replace(/\{(\w+)\}/g, (x, k: string) => n[k] ?? x);
   if (m.source === 'library') return own;
   return asSum(m.code, n) ?? (/\w\(|[=<>]/.test(own) ? '' : own.replaceAll('*', '×').replaceAll('/', '÷'));
 }

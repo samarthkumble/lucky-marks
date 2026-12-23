@@ -13,6 +13,7 @@ import { Opening } from './Opening.js';
 import { Cross, Tick } from './Pen.js';
 import { Results } from './Results.js';
 import { Ruler } from './Ruler.js';
+import { Students } from './Students.js';
 import { Worksheet } from './Worksheet.js';
 
 function Slot({ q, n, name, set }: { q: Question; n: Numbers; name: string; set: (n: Numbers) => void }) {
@@ -96,6 +97,10 @@ export function App() {
     setOwn(r); setOpen('own'); setN(original(r.question)); setShown(null); setAi({ busy: false });
     document.getElementById('page')?.scrollIntoView({ block: 'start' });
   }, []);
+  const bench = (id: string) => { show(id, READY.find((r) => r.id === id)!.question); document.getElementById('fix')?.scrollIntoView({ block: 'start' }); };
+  // On a phone the topics sit in one long row, so bring the chosen one into sight.
+  const topics = useRef<HTMLDivElement>(null);
+  useEffect(() => { const row = topics.current, on = row?.querySelector<HTMLElement>('[aria-pressed=true]'); if (row && on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 20; }, [open]);
   async function plain() {
     setAi({ busy: true }); setN(home); setShown(null);
     const at = open;
@@ -151,11 +156,12 @@ export function App() {
       <main id="top">
         <Opening />
         <Live play={play} />
+        <Students open={bench} />
 
         <section className="turn" id="fix">
           <h2>Can you make the question fair?</h2>
           <p className="lead">Slide a ruler. On red, a wrong method still gets full marks. On green, every mistake we know is caught. Striped numbers do not fit the question.</p>
-          <div className="pick" role="group" aria-label="Choose a question">
+          <div className="pick" ref={topics} role="group" aria-label="Choose a question">
             {own && <button aria-pressed={open === 'own'} onClick={() => show('own', own.question)}>Your question</button>}
             {READY.map((r) => <button key={r.id} aria-pressed={open === r.id} onClick={() => show(r.id, r.question)}>{r.title}</button>)}
           </div>
@@ -202,7 +208,7 @@ export function App() {
           <h2>Behind the red pen</h2>
           <ol>
             <li><h3>AI reads</h3><p>Gemini finds the numbers in your question, then writes the right method and some wrong ones as short sums. If it changes your wording, we stop. A second, separate reading must give the same right answers. If the AI cannot answer twice, the page says so.</p></li>
-            <li><h3>Code marks</h3><p>Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</p></li>
+            <li><h3>Code marks</h3><p>Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, and the usual minus-sign shortcuts, in case the AI missed one.</p></li>
             <li><h3>Code repairs</h3><p>It tries every way to change one number, then two, and stops at the nearest version that catches every method and has a simple answer.</p></li>
             <li><h3>A second program checks</h3><p>It was written separately, and must agree on 10,000 random questions each time the code changes.</p></li>
           </ol>
@@ -211,10 +217,10 @@ export function App() {
             <ul>
               <li>"Caught" means caught among the wrong methods we tried. Children invent others.</li>
               <li>A one-step sum that code finds can also be the last step of right working, so a teacher should look at each one.</li>
-              <li>It does not say how many students use each method, and no teacher has tested it yet.</li>
+              <li>It does not say how many students use each method, and it has been tested on data, not yet in a classroom.</li>
               <li>It only works for questions answered from their numbers. It never sees or marks a student.</li>
             </ul>
-            <p>Researchers have asked question writers to make this check by hand (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>
+            <p>The idea of making this check comes from researchers (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>
           </div>
         </section>
       </main>

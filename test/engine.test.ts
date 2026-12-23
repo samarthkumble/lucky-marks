@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { run, tryRun, parse } from '../src/engine/lang.js';
 import { Rat } from '../src/engine/rational.js';
-import { check, cover, landscape, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
+import { check, cover, landscape, original, repair, screen, sheet, simpleSums, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
 import audit from '../data/hcf-audit.json';
 import saved from '../data/saved-readings.json';
-import { asSum } from '../src/engine/words.js';
+import { asSum, working } from '../src/engine/words.js';
 import { accept, agrees, tidy } from '../src/engine/ai.js';
 import { judge, plainAsk, readPlain } from '../src/engine/plain.js';
 import { compare, PLAIN } from '../scripts/second-opinion.js';
@@ -182,6 +182,22 @@ describe('small slips and second readings', () => {
   });
   it('accepts the same method written another way', () => { const q = ready('average').question; expect(agrees(q, { right: 'a/3 + b/3 + c/3' }).same).toBe(true); expect(agrees(q, { right: 'b' }).same).toBe(false); });
   it('does not take rubbish as a second reading', () => { for (const x of [null, {}, { right: 'process.exit()' }]) expect(() => agrees(ready('area').question, x)).toThrow(); });
+});
+
+describe('the two questions behind 245 real lucky marks', () => {
+  const minus = (a: string, b: string) => accept({ ok: true, text: 'What is ({a}) - ({b})?', slots: [{ name: 'a', value: a, min: '-20', max: '-1' }, { name: 'b', value: b, min: '-20', max: '-1' }], right: 'a - b', methods: [{ name: 'adds', working: '', code: 'a + b' }] }, `What is (${a}) - (${b})?`).question;
+  const through = (q: Question) => check(q, original(q)).outcomes.filter((o) => o.lucky).map((o) => o.method.name);
+  it('finds "take the small one away, then a minus" even when the AI does not think of it', () => {
+    const q = minus('-8', '-5'), m = check(q, original(q)).outcomes.find((o) => o.lucky)!.method;
+    expect(through(q)).toHaveLength(1); expect(m.source).toBe('code'); expect(working(m, original(q))).toBe('8 - 5, then a minus');
+  });
+  it('sees that turning the question round lets another mistake through, and writes a pair', () => {
+    expect(through(minus('-5', '-8'))).toEqual(['Forgets the minus signs and takes the small one from the big one']);
+    const q = minus('-8', '-5'); expect(repair(q)!.report.lucky).toBeGreaterThan(0);
+    const c = cover(q); expect(c.sets).toHaveLength(2); expect(c.missed).toEqual([]);
+  });
+  it('finds a lucky mark in ?/10 = 9/15 and fixes it with one number', () => { const q = ready('gap').question; expect(check(q, original(q)).lucky).toBe(1); expect(repair(q)!).toMatchObject({ changed: 1, report: { lucky: 0 } }); });
+  it('adds no minus-sign shortcuts when nothing is below zero', () => { expect(simpleSums(ready('hcf').question).some((m) => m.code.includes('abs'))).toBe(false); });
 });
 
 describe('writing a sum the way a person would', () => {
