@@ -10,7 +10,9 @@ import type { Reading } from './engine/ai.js';
 import { working } from './engine/words.js';
 import { Live } from './Live.js';
 import { Opening } from './Opening.js';
+import { Cross, Tick } from './Pen.js';
 import { Results } from './Results.js';
+import { Ruler } from './Ruler.js';
 import { Worksheet } from './Worksheet.js';
 
 function Slot({ q, n, name, set }: { q: Question; n: Numbers; name: string; set: (n: Numbers) => void }) {
@@ -45,20 +47,14 @@ function Crossed({ a, b }: { a: string; b: string }) {
   return <span className="frac"><span>{put(a)}</span><span>{put(b)}</span></span>;
 }
 
-const Mark = ({ ok }: { ok: boolean }) => (
-  <svg className={ok ? 'mark tick' : 'mark cross'} viewBox="0 0 48 48" role="img" aria-label={ok ? 'Marked right' : 'Marked wrong'} key={String(ok)}>
-    {ok ? <path d="M6 27c4 4 7 8 10 13C22 25 31 13 43 5" /> : <><path d="M9 8c9 9 19 20 30 32" /><path d="M38 7C28 18 19 28 8 41" /></>}
-  </svg>
-);
-
 function Slip({ m, q, n, v, lucky }: { m: Method; q: Question; n: Numbers; v: Value | null; lucky: boolean }) {
   const f = m.code === 'cancel(a, b)' && v !== null;
   return (
     <li className={lucky ? 'slip lucky' : 'slip'}>
-      <h3>{m.name}</h3>{m.source === 'code' && <p className="tag">Found by code</p>}{m.source === 'ai' && <p className="tag">Written by AI</p>}
+      <h3>{m.name}</h3>
       <div className={f ? 'work across' : 'work'}>{f ? <Crossed a={n.a!} b={n.b!} /> : <span className="how">{working(m, n)}</span>}<span className="ans">{f && '= '}<Answer {...{ v, q, n }} /></span></div>
-      <Mark ok={lucky} />
       <p className="verdict">{lucky ? 'Full marks' : v === null ? 'Gets stuck' : 'Caught'}</p>
+      <span className="mark" key={String(lucky)}>{lucky ? <Tick label="Marked right" /> : <Cross label="Marked wrong" />}</span>
     </li>
   );
 }
@@ -143,48 +139,49 @@ export function App() {
     const nearer = movedCount <= smallest!.changed && distance(q, n) < distance(q, smallest!.numbers) - 1e-9;
     note = <p>You fixed it. {nearer ? 'Yours is even nearer than ours. We passed over it because the answer is less simple.' : same ? (smallest!.proved ? 'No smaller change with a simple answer works: code has checked them all.' : 'It is as small as the best one we know.') : <>There is a smaller change: {nums(smallest!.numbers)}. <button className="link" onClick={fix}>Show it</button></>}</p>;
   } else if (byHand && report.lucky) note = <p>Still getting through: {list(through)}.</p>;
-  else if (!moved && report.lucky && winnable) note = <p><b>Your turn.</b> Drag one blue number until every red tick is gone.</p>;
-  else if (!moved && report.lucky) note = <p>Drag the blue numbers. This one is harder than it looks.</p>;
+  else if (!moved && report.lucky && winnable) note = <p><b>Your turn.</b> Slide a ruler until every red tick is gone.</p>;
+  else if (!moved && report.lucky) note = <p>Slide the rulers. This one is harder than it looks.</p>;
 
   return (
     <>
       <header>
-        <a className="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 27c4 4 7 8 10 13C22 25 31 13 43 5" /></svg>Lucky Marks</a>
-        <nav><a href="#live">Test a question</a><a href="#results">Results</a><a href="#how">How it works</a></nav>
+        <a className="brand" href="#top">Lucky Marks<Tick /></a>
+        <nav><a href="#live">Try it</a><a href="#results">Results</a><a href="#how">How it works</a></nav>
       </header>
       <main id="top">
         <Opening />
         <Live play={play} />
 
         <section className="turn" id="fix">
-          <h2>Your turn: make a question fair</h2>
+          <h2>Can you make the question fair?</h2>
+          <p className="lead">Slide a ruler. On red, a wrong method still gets full marks. On green, every mistake we know is caught. Striped numbers do not fit the question.</p>
           <div className="pick" role="group" aria-label="Choose a question">
             {own && <button aria-pressed={open === 'own'} onClick={() => show('own', own.question)}>Your question</button>}
             {READY.map((r) => <button key={r.id} aria-pressed={open === r.id} onClick={() => show(r.id, r.question)}>{r.title}</button>)}
           </div>
-          <div className="page" id="page">
+          <div className="bench" id="page">
             <Asked {...{ q, n }} set={change} />
-            <p className="right">Right answer: <b><Answer v={report.answer} {...{ q, n }} /></b></p>
+            <div className={q.slots.length > 2 ? 'rulers many' : 'rulers'}>{q.slots.map((s, i) => <Ruler key={s.name} {...{ q, n }} name={s.name} label={`Number ${i + 1}`} set={change} />)}</div>
             <p ref={status} tabIndex={-1} className={report.lucky ? 'count bad' : 'count good'} aria-live="polite">
-              {report.lucky ? `${say(report.lucky)} wrong ${report.lucky === 1 ? 'method gets' : 'methods get'} full marks` : `All ${report.outcomes.length} wrong methods we tried are caught`}
+              {report.lucky ? `${say(report.lucky)} wrong ${report.lucky === 1 ? 'method still gets' : 'methods still get'} full marks` : `Fair against all ${report.outcomes.length} wrong methods we tried`}
             </p>
+            <p className="right">Right answer: <b><Answer v={report.answer} {...{ q, n }} /></b></p>
             {note && <div className="note">{note}</div>}
+            <ul className="slips">{report.outcomes.filter((o) => o.method.source !== 'code' || o.lucky || atHome.has(o.method.id)).map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
             <div className="bar">
               {startLucky > 0 && <button className="go" onClick={fix}>{winnable ? 'Show the smallest fix' : 'Fix it with more than one question'}</button>}
               {startLucky === 0 && open === 'own' && <button className="go" onClick={danger}>Show numbers that would fail</button>}
               {ready && winnable && <button onClick={() => void plain()} disabled={ai.busy}>{ai.busy ? 'Plain AI is thinking' : 'Let plain AI try'}</button>}
-              {moved && <button className="plain" onClick={() => { setN(home); setShown(null); }}>Start again</button>}
+              {moved && <button className="link" onClick={() => { setN(home); setShown(null); }}>Reset numbers</button>}
             </div>
             {winnable && startLucky > 0 && <fieldset className="keep"><legend>When we fix it, keep</legend>
               {report.answer instanceof Rat && <label><input type="checkbox" checked={keep.answer} onChange={(e) => setKeep({ ...keep, answer: e.target.checked })} />the same answer</label>}
               <label><input type="checkbox" checked={keep.digits} onChange={(e) => setKeep({ ...keep, digits: e.target.checked })} />the number of digits</label>
             </fieldset>}
             {ai.error && <p className="error" role="alert">{ai.error}</p>}
-            <ul className="slips">{report.outcomes.filter((o) => o.method.source !== 'code' || o.lucky || atHome.has(o.method.id)).map((o) => <Slip key={o.method.id} m={o.method} {...{ q, n }} v={o.answer} lucky={o.lucky} />)}</ul>
             {open === 'own' && own && <div className="who">
               <p>AI read your question and wrote {q.methods.length - sums} wrong methods.{sums > 0 && ` Code then tried ${sums} one-step sums with the same numbers. One appears here only if it gets full marks.`} Check that they match mistakes you have seen.</p>
               <p>{own.twice ? 'The right answer was read twice, separately, and both readings agree on other numbers too.' : 'The right answer was read only once, because the AI could not answer twice just now. Please check it yourself.'}</p>
-              {own.rejected.length > 0 && <><p><b>Thrown out by code:</b></p><ul>{own.rejected.map((r, i) => <li key={i}>{r.method.name}: {r.reason}</li>)}</ul></>}
             </div>}
           </div>
         </section>
@@ -201,19 +198,29 @@ export function App() {
         </section>
 
         <section className="how" id="how">
-          <h2>How it works</h2>
+          <h2>Behind the red pen</h2>
           <ol>
-            <li><b>AI reads.</b> For your own question, Gemini finds the numbers and writes the right method and some wrong ones as short sums. If it changes your wording, we stop. Then a second, separate reading must give the same right answers. If the AI cannot answer twice, the page says so.</li>
-            <li><b>Code decides.</b> Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</li>
-            <li><b>Code searches.</b> It tries every way to change one number, then two, and stops at the nearest version that catches every method and has a simple answer.</li>
-            <li><b>A second program checks.</b> It was written separately and must agree on 10,000 random questions each time the code changes.</li>
+            <li><h3>AI reads</h3><p>Gemini finds the numbers in your question, then writes the right method and some wrong ones as short sums. If it changes your wording, we stop. A second, separate reading must give the same right answers. If the AI cannot answer twice, the page says so.</p></li>
+            <li><h3>Code marks</h3><p>Every method runs with exact fractions. Methods that break, repeat another, or are secretly right are thrown out. Code also tries every one-step sum with your numbers, in case the AI missed one.</p></li>
+            <li><h3>Code repairs</h3><p>It tries every way to change one number, then two, and stops at the nearest version that catches every method and has a simple answer.</p></li>
+            <li><h3>A second program checks</h3><p>It was written separately, and must agree on 10,000 random questions each time the code changes.</p></li>
           </ol>
-          <h3>What it cannot do</h3>
-          <p>"Caught" means caught among the wrong methods we tried. Children invent others. A one-step sum that code finds can also be the last step of right working, so a teacher should look at each one. It does not predict how many students use each one, no teacher has tested it yet, and it only works for questions answered from their numbers. It never sees or marks a student.</p>
-          <p>Researchers have asked question writers to make this check by hand (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>
+          <div className="limits">
+            <h3>What it cannot do</h3>
+            <ul>
+              <li>"Caught" means caught among the wrong methods we tried. Children invent others.</li>
+              <li>A one-step sum that code finds can also be the last step of right working, so a teacher should look at each one.</li>
+              <li>It does not say how many students use each method, and no teacher has tested it yet.</li>
+              <li>It only works for questions answered from their numbers. It never sees or marks a student.</li>
+            </ul>
+            <p>Researchers have asked question writers to make this check by hand (<a href="https://arxiv.org/abs/2605.23925">Catching the Correct Answer Trap</a>), and others have written wrong methods as code (<a href="https://arxiv.org/abs/2601.03217">MalruleLib</a>). Lucky Marks brings the two together and repairs the question.</p>
+          </div>
         </section>
       </main>
-      <footer>Made by Samarth Kumble for SLAY HACKS 2026, with help from Claude. <a href="https://github.com/samarthkumble/lucky-marks">Code</a></footer>
+      <footer>
+        <p className="last">Every test checks the student.<br />This one checks the question.</p>
+        <p>Made by Samarth Kumble for SLAY HACKS 2026, with help from Claude. <a href="https://github.com/samarthkumble/lucky-marks">See the code</a></p>
+      </footer>
     </>
   );
 }

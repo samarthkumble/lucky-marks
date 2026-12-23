@@ -304,3 +304,14 @@ export function nudge(q: Question, n: Numbers, slot: string, dir: 1 | -1): Numbe
   }
   return n;
 }
+
+export type Kind = 'fair' | 'unfair' | 'none';
+/** What happens to the question at every value of one number, while the others stay where they are. */
+export function landscape(q: Question, n: Numbers, name: string): { v: string; kind: Kind }[] {
+  const s = q.slots.find((x) => x.name === name)!;
+  return choices(s, 2000).sort((a, b) => +a - +b).map((v) => {
+    const x = { ...n, [name]: v }, env = envOf(x);
+    if (!keepsRules(q, env) || tryRun(q.right, env) === null) return { v, kind: 'none' as const };
+    return { v, kind: check(q, x).lucky ? ('unfair' as const) : ('fair' as const) };
+  });
+}

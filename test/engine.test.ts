@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { run, tryRun, parse } from '../src/engine/lang.js';
 import { Rat } from '../src/engine/rational.js';
-import { check, cover, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
+import { check, cover, landscape, original, repair, screen, sheet, trap, type Question } from '../src/engine/check.js';
 import { READY } from '../src/engine/library.js';
 import audit from '../data/hcf-audit.json';
 import saved from '../data/saved-readings.json';
@@ -195,5 +195,22 @@ describe('writing a sum the way a person would', () => {
 describe('saved readings', () => {
   it('still pass every check, and each has a trap that can be fixed', () => {
     for (const s of saved) { const { question: q } = accept(s.raw, s.typed); expect(check(q, original(q)).lucky, s.typed).toBeGreaterThan(0); const f = repair(q)!; expect(f.report.lucky, s.typed).toBe(0); expect(agrees(q, { right: s.second.code })).toMatchObject({ same: true, versions: s.second.versions }); }
+  });
+});
+
+describe('the rulers', () => {
+  it('colours every value the way the full check marks it', () => {
+    for (const { question: q } of READY) {
+      const n = original(q);
+      for (const s of q.slots) {
+        const marks = landscape(q, n, s.name);
+        expect(marks.some((m) => m.v === n[s.name] && m.kind !== 'none')).toBe(true);
+        for (const m of marks) if (m.kind !== 'none') expect(m.kind).toBe(check(q, { ...n, [s.name]: m.v }).lucky ? 'unfair' : 'fair');
+      }
+    }
+  });
+  it('shows that 15 is the nearest fair number to 16 when the other is 24', () => {
+    const q = READY.find((r) => r.id === 'hcf')!.question, fair = landscape(q, original(q), 'a').filter((m) => m.kind === 'fair').map((m) => +m.v);
+    expect(fair.sort((a, b) => Math.abs(a - 16) - Math.abs(b - 16))[0]).toBe(15);
   });
 });

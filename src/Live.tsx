@@ -2,20 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import saved from '../data/saved-readings.json';
 import { Answer } from './Answer.js';
 import { accept, type Reading } from './engine/ai.js';
-import { check, cover, original, repair, trap, type Method, type Numbers, type Question } from './engine/check.js';
+import { check, cover, fill, original, repair, trap, type Method } from './engine/check.js';
 import { working } from './engine/words.js';
+import { Corrected, Cross, Loop, Tick } from './Pen.js';
 
 export const EXAMPLES = saved.map((s) => s.typed);
 const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 type Shown = Reading & { savedOn?: string };
-
-/** The question with its numbers marked, and any number that changed marked differently. */
-function Filled({ q, n }: { q: Question; n: Numbers }) {
-  const home = original(q);
-  return <>{q.text.split(/(\{\w\})/g).map((p, i) => { const k = /^\{(\w)\}$/.exec(p)?.[1]; return k ? <mark key={i} className={n[k] === home[k] ? '' : 'new'}>{n[k]}</mark> : p; })}</>;
-}
-const Tick = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 27c4 4 7 8 10 13C22 25 31 13 43 5" /></svg>;
-const Cross = () => <svg viewBox="0 0 48 48" aria-hidden="true" className="no"><path d="M9 8c9 9 19 20 30 32M38 7C28 18 19 28 8 41" /></svg>;
 
 type Line = { m: Method; out?: string };
 
@@ -65,23 +58,26 @@ export function Live({ play }: { play: (r: Reading) => void }) {
 
   const k = view?.lines.length ?? 0;
   const home = view?.home ?? {};
+  const one = view?.fixed.length === 1 ? view.fixed[0]! : null;
+  const after = view && one ? check(view.q, one) : null;
+  const lucky = view?.report.outcomes.filter((o) => o.lucky) ?? [];
   return (
     <section className="live" id="live">
       <h2>Every test checks the student. This one checks the question.</h2>
-      <p>AI guesses what a child might do wrong. Code tries every guess, and marks it. Pick a question, or type your own.</p>
-      <div className="egs">{EXAMPLES.map((e) => <button key={e} disabled={!!busy} aria-pressed={busy === e} onClick={() => void test(e)}>{e}</button>)}</div>
+      <p className="lead">AI guesses what a child might do wrong. Code tries every guess and marks it. Pick a question, or type your own.</p>
+      <div className="egs">{EXAMPLES.map((e) => <button key={e} disabled={!!busy} aria-pressed={(busy || r?.question && fill(r.question.text, original(r.question))) === e} onClick={() => void test(e)}>{e}</button>)}</div>
       <form onSubmit={(e) => { e.preventDefault(); if (!busy && typed.trim().length > 4) void test(typed.trim()); }}>
         <label htmlFor="mine" className="sr">Your own maths question, with numbers in it</label>
-        <input id="mine" maxLength={300} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Type your own, with numbers in it" />
-        <button className="go" disabled={!!busy || typed.trim().length < 5}>Test it</button>
+        <input id="mine" maxLength={300} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Or type your own, with numbers in it" />
+        <button className="go" disabled={!!busy || typed.trim().length < 5}>Test question</button>
       </form>
       <p className="fine">Your question goes to Google Gemini to be read. Please leave out names and anything private.</p>
       {error && <p className="error" role="alert">{error}</p>}
-      {busy && <div className="page reading" role="status"><p className="asked">{busy}</p><p>AI is reading it. This usually takes about five seconds.</p></div>}
+      {busy && <div className="trial" role="status"><p className="asked">{busy}</p><p className="wait"><span />AI is reading it. This usually takes about five seconds.</p></div>}
 
-      {view && r && <div className="page" ref={top}>
+      {view && r && <div className="trial" ref={top}>
         {r.savedOn && <p className="tag">The AI could not answer just now, so this is a real reading we saved on {r.savedOn}. The code below still runs live.</p>}
-        <p className="asked"><Filled q={view.q} n={home} /></p>
+        <p className="asked"><Corrected q={view.q} n={home} /></p>
         <h3>AI guesses the mistakes. Code marks them.</h3>
         <ul className="guesses">
           {view.lines.map(({ m, out }, i) => {
@@ -90,30 +86,37 @@ export function Live({ play }: { play: (r: Reading) => void }) {
             if (!shown || (code && !marked)) return null;
             return (
               <li key={`${m.id}${out ?? ''}`} className={!marked ? '' : out ? 'out' : o?.lucky ? 'lucky' : 'caught'}>
-                <p className="who-did">{code ? 'Found by code' : 'Guessed by AI'}</p>
-                <p className="what">{m.name}</p>
+                <p className="what">{m.name}<small>{marked && out ? `Thrown out by code: ${out}` : code ? 'Found by code' : 'Guessed by AI'}</small></p>
                 <p className="how">{working(m, home)}</p>
-                {marked && !out && <p className="got"><b><Answer v={o?.answer ?? null} q={view.q} n={home} /></b>{o?.lucky ? <Tick /> : <Cross />}<span>{o?.lucky ? 'Full marks' : 'Caught'}</span></p>}
-                {marked && out && <p className="got">Thrown out by code: {out}</p>}
+                {marked && !out && <p className="got"><b>{o?.lucky && <Loop />}<Answer v={o?.answer ?? null} q={view.q} n={home} /></b>{o?.lucky ? <Tick v={i} label="Full marks" /> : <Cross v={i} label="Caught" />}</p>}
+                {marked && o?.lucky && !out && <p className="says-pen">Same answer. Wrong method.</p>}
               </li>
             );
           })}
         </ul>
-        {step > 2 * k && <div className="then">
-          <h3>Right answer: <Answer v={view.report.answer} q={view.q} n={home} /></h3>
-          <p>{r.twice ? <>A second reading, made without seeing the first, gives the same answer{r.second ? <> on {r.second.versions} versions of this question with other numbers</> : ' on other numbers too'}.</> : 'The AI could not read it a second time just now, so please check this answer yourself.'}</p>
-        </div>}
-        {step > 2 * k + 1 && <div className="then" role="status">
+        {step > 2 * k && <p className="second">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11v14H8zM5 17V3h11" /></svg>
+          <span><b>Right answer: <Answer v={view.report.answer} q={view.q} n={home} />.</b> {r.twice ? <>A second reading, made without seeing the first, gives the same answer{r.second ? <> on {r.second.versions} versions of this question with other numbers</> : ' on other numbers too'}.</> : 'The AI could not read it a second time just now, so please check this answer yourself.'}</span>
+        </p>}
+        {step > 2 * k + 1 && <div className="repair" role="status">
           {view.report.lucky > 0 ? <>
-            <h3>{view.fixed.length > 1 ? `One question cannot catch them all. ${view.fixed.length} together can.` : 'Fixed by code'}</h3>
-            {view.fixed.map((n, i) => <p className="asked small" key={i}><Filled q={view.q} n={n} /></p>)}
-            <p>Now all {view.report.outcomes.length} wrong methods fail: the ones AI guessed, and {view.sums} one-step sums that code tried by itself.</p>
+            <h3>{view.fixed.length > 1 ? `One question cannot catch them all. ${view.fixed.length} together can.` : 'Now the red pen marks the question'}</h3>
+            {view.fixed.map((n, i) => <p className="asked" key={i}><Corrected q={view.q} n={n} /></p>)}
+            {after && <table className="ba">
+              <thead><tr><td /><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Right answer</th><td><Answer v={view.report.answer} q={view.q} n={home} /></td><td><Answer v={after.answer} q={view.q} n={one!} /></td></tr>
+                {lucky.slice(0, 3).map((o) => <tr key={o.method.id} className="was"><th scope="row">{o.method.name}</th><td><Answer v={o.answer} q={view.q} n={home} /></td><td><Answer v={after.outcomes.find((x) => x.method.id === o.method.id)!.answer} q={view.q} n={one!} /></td></tr>)}
+              </tbody>
+            </table>}
+            <p className="now-fair">{view.fixed.length > 1 ? 'Together they are fair.' : 'Now the mistake shows.'}</p>
+            <p>None of the {view.report.outcomes.length} wrong methods we tried gets full marks any more: the ones AI guessed, and {view.sums} one-step sums that code tried by itself.</p>
           </> : <>
             <h3>This question is fair</h3>
-            <p>None of the {view.report.outcomes.length} wrong methods we tried gets full marks.{view.danger && <> With these numbers one would:</>}</p>
-            {view.danger && <p className="asked small"><Filled q={view.q} n={view.danger.numbers} /></p>}
+            <p>None of the {view.report.outcomes.length} wrong methods we tried gets full marks.{view.danger && <> With this change, one would:</>}</p>
+            {view.danger && <p className="asked"><Corrected q={view.q} n={view.danger.numbers} /></p>}
           </>}
-          <button className="go" onClick={() => play(r)}>Drag the numbers yourself</button>
+          <button className="go" onClick={() => play(r)}>Try the numbers yourself</button>
         </div>}
       </div>}
     </section>

@@ -10,11 +10,13 @@ Some maths questions give full marks to a wrong method. Lucky Marks finds them, 
 
 **Try it:** https://lucky-marks.vercel.app (no login)
 
+![The opening page: 64 real questions marked in red pen, 45 out of 64 right with the wrong method](docs/opening.jpg)
+
 ## In one minute
 
 1. Watch the 64 questions being marked.
 2. Click the **perimeter** question. AI guesses what a child might do wrong, and code marks every guess. A child who works out the area by mistake still gets 18, and full marks. Then code changes one number.
-3. Make a question fair yourself: drag a blue number until every red tick is gone.
+3. Make a question fair yourself: slide a ruler. Red values let a wrong method through, green ones are fair.
 4. Type your own question.
 
 ## What AI does and what code decides
@@ -85,4 +87,4 @@ To read new questions, run the `api` folder on Vercel with `GEMINI_API_KEY` set 
 - Wrong methods as code, used to study students: [MalruleLib](https://arxiv.org/abs/2601.03217).
 - React, Vite, TypeScript, zod, Vercel, Google Gemini. Fonts: Lexend and Kalam.
 
-Made by Samarth Kumble for SLAY HACKS 2026. Claude (Anthropic) helped research, write and test the code. ChatGPT was used as the strong AI in the comparison and to criticise the idea. Code: MIT.
+Made by Samarth Kumble for SLAY HACKS 2026. Claude (Anthropic) helped research, write and test the code. ChatGPT was used as the strong AI in the comparison, to criticise the idea, and to draft the design direction, which we then built in code. Code: MIT.
