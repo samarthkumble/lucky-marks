@@ -1,0 +1,19 @@
+{
+ "when": "2026-12-23T13:50:00Z",
+ "set": 2,
+ "note": "Practice run after repairs, on questions already used to find faults, so not a fair score. Two stops, both by the second reading; one of them was a method for the median that works only when the numbers are in order.",
+ "total": {
+  "handled": 18,
+  "of": 20,
+  "wrongAnswerShown": 0,
+  "trapFound": 6,
+  "trapOf": 9,
+  "readTwice": 15,
+  "methodsKept": 66,
+  "methodsRejected": 9
+ },
+ "missed": [
+  10,
+  17
+ ]
+}
